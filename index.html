@@ -77,8 +77,9 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more>summary::after{content:"+";font-size:22px;line-height:1;color:var(--pri);font-weight:400}
 details.more[open]>summary::after{content:"–"}
 details.more[open]>summary{margin-bottom:12px;border-style:solid;border-color:var(--line)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
+@media (max-width:360px){nav a{font-size:9.5px!important;letter-spacing:-.01em}}
+nav a{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:10.5px;font-weight:600}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{color:var(--pri)}
 nav a.plus span{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--pri);margin-top:-24px;box-shadow:0 8px 20px rgba(31,138,111,.38);border:4px solid var(--bg)}
@@ -346,6 +347,9 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
   <div id="stats"></div>
 </section>
 
+<section data-v="wissen">
+  <div id="wBox" style="margin-top:4px"></div>
+</section>
 <section data-v="werkzeuge">
   <button class="card stopcard" id="stopBig"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg><span><b style="font-size:18px">Impuls? Stopp-Übung</b><br><span class="small mute">Stopp · Denken · Prüfen · Handeln<br>Dauert etwa eine Minute.</span><br><span class="small" id="stopCount" style="color:var(--pri);font-weight:600"></span></span></button>
   <div class="card">
@@ -354,10 +358,6 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <p class="small" style="margin:16px 0 6px;font-weight:600">Bei sehr hoher Anspannung (8–10)</p>
     <p class="small mute" style="margin:0 0 6px">Dann hilft Reden oder Nachdenken kaum. Erst den Körper runterholen:</p>
     <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul>
-  </div>
-  <div class="card">
-    <h3 style="margin-bottom:12px">Wissen aus der Therapie</h3>
-    <div id="wBox"></div>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
@@ -404,7 +404,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · u</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · v</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -415,6 +415,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
   <a href="#woche" data-n="woche"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Woche</a>
   <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
   <a href="#auswertung" data-n="auswertung"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Auswertung</a>
+  <a href="#wissen" data-n="wissen"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>Wissen</a>
   <a href="#werkzeuge" data-n="werkzeuge"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3M4 13h16"/></svg>Tools</a>
 </nav>
 
@@ -699,7 +700,6 @@ function drawTools(){
   const gl=Object.keys(days).filter(k=>Array.isArray(days[k].grat)&&days[k].grat.some(x=>x.trim())).sort().reverse();
   $("#tGratList").innerHTML=gl.slice(0,7).map(k=>`<li data-gk="${k}"><div class="d">${esc(dayLabel(parseDay(k)))}</div><div class="gchips">${days[k].grat.map(x=>x.trim()?`<span>${esc(x)}</span>`:"").join("")}</div></li>`).join("")||`<li class="small mute">Noch nichts eingetragen.</li>`;
   $("#tGratList").querySelectorAll("[data-gk]").forEach(li=>li.onclick=()=>gratSheet(li.dataset.gk));
-  drawWissen();
 }
 $("#tGrat").onclick=()=>gratSheet();
 $("#stopTop").onclick=stopFlow;$("#stopBig").onclick=stopFlow;$("#calmStop").onclick=stopFlow;
@@ -769,7 +769,7 @@ function drawWissen(openId){const box=$("#wBox");
   box.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)box.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false})}));
   box.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>stopFlow());
 }
-function openTopic(id){const T=WTABS.find(t=>t.items.some(i=>i.id===id));if(!T)return;wTab=T.id;location.hash="werkzeuge";
+function openTopic(id){const T=WTABS.find(t=>t.items.some(i=>i.id===id));if(!T)return;wTab=T.id;location.hash="wissen";
   setTimeout(()=>{drawWissen(id);const el=$("#wi-"+id)||$("#wBox");el.scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>scrollBy(0,-110),350)},120)}
 let showAll=false;
 function impulsToday(){
@@ -1172,7 +1172,7 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={werkzeuge:["Tools",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Tools",""],wissen:["Wissen",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
@@ -1184,7 +1184,7 @@ function route(){
   render();window.scrollTo(0,0);
 }
 function render(){
-  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="werkzeuge")drawTools();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
+  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="werkzeuge")drawTools();else if(curView==="wissen")drawWissen();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
 }
 function drawInstall(){const el=$("#installNote");if(!el)return;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   el.innerHTML=standalone()?`<p class="hint" style="margin-top:10px">Läuft als App vom Home-Bildschirm. Funktioniert auch offline.</p>`:ios&&location.protocol==="https:"&&window.top===window?`<p class="hint" style="margin-top:10px"><b>Als App installieren:</b> In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p>`:""}
