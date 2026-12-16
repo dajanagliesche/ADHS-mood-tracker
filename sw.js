@@ -1,7 +1,7 @@
 /* Gefühlstagebuch – Service Worker
    Speichert nur die App-Dateien (Code, Logo, Schriften) für den Offline-Start.
    Deine Einträge liegen im Gerätespeicher der App und werden hier weder gelesen noch verschickt. */
-const VERSION = "gt-2026-12-16e";
+const VERSION = "gt-2026-12-16f";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
@@ -30,7 +30,7 @@ self.addEventListener("fetch", e => {
   // Seite: zuerst Netz (für Updates), sonst gespeicherte Version (offline)
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
         .catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
     );
