@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dajana · ADHS-App</title>
+<title>Dajana · ADHS</title>
 <meta name="claude:search" content="Ein privates Gefühlstagebuch für das Smartphone. Man hält in kurzen Einträgen Situation, Auslöser, Gefühle, Intensität, Körperreaktionen, Gedanken, Bedürfnisse und die eigene Reaktion fest. Dazu gibt es eine chronologische Liste, eine Wochenübersicht mit Zeitleiste, eine einfache Auswertung, einen kurzen Tages-Check mit Schlaf, Energie, Stress und Regulation, optional den Zyklustag zu jedem Eintrag, eine kurze Atemübung bei starken Gefühlen sowie den Export als PDF und CSV. Ein ruhiges, minimalistisches Stimmungs-Tracker- und Journal-Tool, das Daten nur lokal speichert.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -257,7 +257,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
 </style>
 </head>
 <body>
-<header><div><img class="logo" src="logo-mark-lg.png" alt="Dajana Logo"><div><h1 id="ttl">Dajana</h1><p class="hsub" id="tsub">ADHS-App</p></div><div class="hact"><button class="hbtn hstop" id="stopTop" aria-label="Stopp-Übung starten"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg></button><a class="hbtn" href="#export" id="expTop" aria-label="Export und Daten"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Export</a></div></div></header>
+<header><div><img class="logo" src="logo-mark-lg.png" alt="Dajana Logo"><div><h1 id="ttl">ADHS</h1></div><div class="hact"><button class="hbtn hstop" id="stopTop" aria-label="Stopp-Übung starten"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg></button><a class="hbtn" href="#export" id="expTop" aria-label="Export und Daten"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Export</a></div></div></header>
 <main>
 
 <section data-v="liste">
@@ -413,7 +413,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · x</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · y</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1182,7 +1182,7 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={werkzeuge:["Tools",""],wissen:["Wissen",""],liste:["Dajana","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Tools",""],wissen:["Wissen",""],liste:["ADHS","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
@@ -1190,7 +1190,7 @@ function route(){
   curView=v;
   document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.n===v));$("#expTop").classList.toggle("on",v==="export");
-  $("#ttl").textContent=TITLES[v][0];$("#tsub").hidden=v!=="liste";
+  $("#ttl").textContent=TITLES[v][0];
   render();window.scrollTo(0,0);
 }
 function render(){

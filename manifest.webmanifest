@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Dajana · ADHS-App",
+  "name": "Dajana · ADHS",
   "short_name": "Dajana",
-  "description": "Persönliche ADHS-App: Gefühle, Anspannung, Energie und Muster verstehen, Wissen aus der Therapie. Alle Daten bleiben auf dem Gerät.",
+  "description": "Persönliche ADHS-Begleitung: Gefühle, Anspannung, Energie und Muster verstehen, Wissen aus der Therapie. Alle Daten bleiben auf dem Gerät.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./#liste",
