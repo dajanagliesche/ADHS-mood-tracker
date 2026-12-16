@@ -204,6 +204,8 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .quad div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .quad b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
 .hint{font-size:13.5px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 0}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 8px;padding:15px 16px;border:0;border-radius:18px;color:#fff;font:inherit;text-align:left;cursor:pointer}.wtop b{display:block;font-size:17px}.wtop small{display:block;font-size:13px;opacity:.88;margin-top:2px;font-weight:500}.wtop .ch{flex:none;font-size:22px;line-height:1;transition:transform .2s}.wtop.on .ch{transform:rotate(90deg)}.wtop.on{margin-bottom:0;border-radius:18px 18px 0 0}
+.wpanel{margin:0 0 8px;padding:2px 14px 4px;border-radius:0 0 18px 18px;background:#f3faf7;border:2px solid;border-top:0}.wpanel .know{border-color:#dcebe3}
 .wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 4px;padding:2px 18px 8px;scrollbar-width:none}.wtabs::-webkit-scrollbar{display:none}
 .wtabs button{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-weight:600;font-size:14px;cursor:pointer}.wtabs button[aria-selected=true]{background:#2f6f80;border-color:#2f6f80;color:#fff}
 .wp{margin:0 0 12px;font-size:15px}
@@ -354,10 +356,8 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul>
   </div>
   <div class="card">
-    <h3 style="margin-bottom:10px">Wissen aus der Therapie</h3>
-    <div class="wtabs" id="wTabs" role="tablist"></div>
+    <h3 style="margin-bottom:12px">Wissen aus der Therapie</h3>
     <div id="wBox"></div>
-    <p class="small mute" style="margin:12px 0 0">In eigenen Worten aus Arbeitsblättern und Gruppe. Ersetzt keine Therapie.</p>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
@@ -365,7 +365,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div id="tCards"></div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Drei gute Dinge</h3><button class="btn link" id="tGrat">+ Heute</button></div>
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Dankbarkeit</h3><button class="btn link" id="tGrat">+ Heute</button></div>
     <p class="small mute" style="margin:4px 0 0">Jeden Abend drei Dinge, für die du dankbar bist. Der Rückblick hilft an schweren Tagen.</p>
     <ul class="gratlist" id="tGratList"></ul>
   </div>
@@ -404,7 +404,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · t</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · u</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -520,7 +520,7 @@ function gratHtml(d){const g=Array.isArray(d.grat)?d.grat:[];
   return `<p class="mute small" style="margin:0">Auch Kleines zählt. Es muss keine Leistung sein.</p><div class="grat2">${["Heute war schön …","Dankbar bin ich für …","Gut tat mir …"].map((ph,i)=>`<label><span class="ge">${i+1}</span><input type="text" id="gr${i}" maxlength="140" placeholder="${ph}" value="${esc(g[i]||"")}"></label>`).join("")}</div>`}
 function gratBind(d){[0,1,2].forEach(i=>{$("#gr"+i).addEventListener("input",e=>{const g=Array.isArray(d.grat)?d.grat.slice(0,3):[];while(g.length<3)g.push("");g[i]=e.target.value.trim()?e.target.value:"";if(g.some(x=>x.trim()))d.grat=g;else delete d.grat;saveDays()})})}
 function gratSheet(key){key=key||dLocal(new Date());const d=days[key]||(days[key]={});
-  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Drei gute Dinge · ${esc(dayLabel(parseDay(key)))}</h3><button class="btn link" id="grDone" style="flex:none">Fertig</button></div>${gratHtml(d)}`);
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Dankbarkeit · ${esc(dayLabel(parseDay(key)))}</h3><button class="btn link" id="grDone" style="flex:none">Fertig</button></div>${gratHtml(d)}`);
   gratBind(d);setTimeout(()=>{const f=$("#gr0");if(f&&!f.value)f.focus()},250);
   $("#grDone").onclick=()=>{closeSheet();render();toast(d.grat?"Gespeichert":"Nichts eingetragen")}}
 function dayCheck(key){
@@ -532,7 +532,7 @@ function dayCheck(key){
   <label class="lbl">ADHS-Medikament genommen?</label>${seg("dcMed",MED,d.med)}
   <p class="small" style="margin:18px 0 0;font-weight:600">Energie im Tagesverlauf</p><p class="mute small" style="margin:0">Trag ein, wann du daran denkst. Ein Wert reicht auch.</p>
   ${MET.map(([k,n,lo,hi,c],i)=>`${i===3?`<p class="small" style="margin:18px 0 0;font-weight:600">Belastung und Regulation</p>`:""}<label class="lbl" for="dc_${k}">${n}${i<3&&i===slotNow()&&key===dLocal(new Date())?` <b style="color:var(--pri)">· jetzt</b>`:""}</label><div class="range"><div style="flex:1"><input type="range" min="0" max="10" step="1" id="dc_${k}" value="${d[k]??5}" style="width:100%;--rc:${c};--p:${(d[k]??5)*10}%;${d[k]==null?"opacity:.45":""}"><div class="scale"><span>${lo}</span><span>${hi}</span></div></div><div class="bigv" style="min-width:2.6em"><output class="big" id="dco_${k}" style="--rc:${c};font-size:30px">${d[k]??"–"}</output></div></div>`).join("")}
-  <p class="small" style="margin:18px 0 0;font-weight:600">Drei gute Dinge</p>${gratHtml(d)}`);
+  <p class="small" style="margin:18px 0 0;font-weight:600">Dankbarkeit</p>${gratHtml(d)}`);
   gratBind(d);
   const upd=()=>{saveDays();render()};
   sheet.querySelectorAll("#dcSleep button").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;d.sleep=d.sleep===v?null:v;sheet.querySelectorAll("#dcSleep button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.v===d.sleep)));upd()});
@@ -738,35 +738,34 @@ const wqs=arr=>arr.map(t=>`<div class="wq">${t}</div>`).join("");
 const wtg=arr=>`<div class="wtags">${arr.map(t=>`<span>${t}</span>`).join("")}</div>`;
 const ONC=["#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
 const WTABS=[
- {id:"imp",n:"Impulse",items:[
+ {id:"imp",n:"Impulse",sub:"Zeit gewinnen · Drang aufhalten",items:[
   {id:"impulse",q:"Warum ist ein Impuls so schnell?",html:()=>`<p class="wp">Die gedankliche Steuerung fehlt während der Handlung. Sie ist lernbar, braucht aber viele bewusste Wiederholungen. Anfangs laut aussprechen.</p><div class="wflow"><span>Stopp</span><i>›</i><span>Denken</span><i>›</i><span>Prüfen</span><i>›</i><span>Tun</span></div><button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
   {id:"zeit",q:"Wie gewinne ich Zeit?",html:()=>wqs(["„Ich brauche einen Moment.“","„Ich denke kurz darüber nach und melde mich gleich.“"])+wtg(["Kurz raus","Wasser holen","Ort wechseln","Erst die Aufgabe, dann das Handy","Post-it als Erinnerung"])},
   {id:"drang",q:"Was tue ich bei starkem Drang?",html:()=>wst([["Drang benennen","„Da ist der Drang nach …“"],["Leichte Ablenkung","Aufräumen, tanzen, lesen, Kaugummi, kurz raus"],["Satz sagen","„Der Drang geht vorbei.“"]])}]},
- {id:"gef",n:"Gefühle",items:[
+ {id:"gef",n:"Gefühle",sub:"Wenn es emotional wird · Gefühlszwiebel",items:[
   {id:"emo",q:"Was mache ich, wenn es emotional wird?",html:()=>wst([["Körper zuerst","Ort wechseln, kaltes Wasser, Bewegung"],["Gefühl benennen","„Ich fühle mich …“ – ohne Wertung"],["Impuls benennen","„Ich hätte jetzt den Drang, …“"],["Langfristig sinnvoll?","Ja: handeln. Nein: abschwächen, Gegenteil tun"],["Andere Erklärung suchen","Was, wenn es nicht gegen mich gerichtet ist?"],["Akzeptieren","„Ich fühle mich …, weil …, und das ist in Ordnung.“"]])},
   {id:"zwiebel",q:"Was liegt unter dem Ärger?",html:()=>{const L=["Ärger","Frustration","Enttäuschung","Ohnmacht","Angst","Minderwertigkeit"];let h="";for(let k=L.length-1;k>=0;k--)h=`<div class="onion" style="background:${ONC[k]};${k===5?"color:#1f4d3c;padding:12px 8px":""}">${L[k]}${h}</div>`;return `<p class="wp">Ärger liegt oft obenauf. Darunter steckt meist mehr.</p>${h}<p class="wp" style="margin:12px 0 0">Frühwarnzeichen erkennen: Früh gegensteuern ist leicht.</p>`}},
   {id:"akzeptanz",q:"Wie nehme ich ein Gefühl an?",html:()=>`<div class="wflow"><span>Entspannen</span><i>›</i><span>Gefühl benennen</span><i>›</i><span>Auslöser benennen</span><i>›</i><span>Akzeptieren</span><i>›</i><span>Satz wiederholen</span></div>`+wqs(["„Hallo Gefühl, ich habe dich erwartet. Du gehst wieder vorbei.“"])}]},
- {id:"ged",n:"Gedanken",items:[
+ {id:"ged",n:"Gedanken",sub:"Wie mache ich mir das Leben schwer?",items:[
   {id:"denk",q:"Wie mache ich mir das Leben schwer?",html:()=>`<p class="wp">Diese Denkfehler passen zu mir:</p>${DENK.filter(d=>d.s).map(d=>`<div class="dcard"><b>${d.n}</b><div class="x">${d.nq?d.b:`„${d.b}“`}</div><div class="y">→ ${d.g}</div></div>`).join("")}<p class="wp" style="margin:14px 0 4px;font-weight:600">Weitere</p><div class="dlist">${DENK.filter(d=>!d.s).map(d=>`<div><b>${d.n}</b><span>${d.k}</span></div>`).join("")}</div>`},
   {id:"sgfv",q:"Was ist eigentlich passiert?",html:()=>`<div class="sgfv"><div><b>1 Situation</b><span>Nur Fakten</span></div><div><b>2 Gedanke</b><span>Was ging mir durch den Kopf?</span></div><div><b>3 Gefühl</b><span>Was, wie stark (0–100)?</span></div><div><b>4 Verhalten</b><span>Was habe ich getan?</span></div></div>`}]},
- {id:"ich",n:"Selbstwert",items:[
+ {id:"ich",n:"Selbstwert",sub:"Innerer Kritiker · Der Bus · Druck rausnehmen",items:[
   {id:"anteile",q:"Wer spricht gerade in mir?",html:()=>ANTEILE.map(a=>`<div class="acard" style="border-color:${a.c}"><div class="n">${a.n}</div><div class="v">${a.v}</div><div class="a">→ ${a.a}</div></div>`).join("")},
   {id:"reihe",q:"Was denke ich selbst darüber?",html:()=>wst([["Zuerst","Was denke ICH über mein Verhalten?"],["Dann erst","Gibt es echtes Feedback – oder ist das nur meine Vermutung?"]])+wqs(["Feedback ist Information, kein Urteil.","Auffallen heißt sichtbar sein, nicht falsch sein."])},
   {id:"bus",q:"Was, wenn ich falsch abgebogen bin?",html:()=>`<p class="wp">Es gibt viele Busse und viele Richtungen. Ich kann aussteigen und einen anderen nehmen.</p>`+wqs(["Meinen Wert nehme ich in jeden Bus mit.","Ein falscher Weg heißt nicht, dass ich falsch bin.","Wichtig sind die Menschen in meinem Bus."])},
   {id:"druck",q:"Wie nehme ich Druck raus?",html:()=>wqs(DRUCK)}]},
- {id:"vor",n:"Vorbeugen",items:[
+ {id:"vor",n:"Vorbeugen",sub:"Basic Needs · Trigger · ABC Gesund",items:[
   {id:"needs",q:"Bin ich gut versorgt?",html:()=>`<div class="needs" id="needs">${["gegessen","getrunken","bewegt","geschlafen","Pause gehabt"].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><p class="wp" id="needsRes" style="margin:0">Ein Nein? Erst das lösen, dann reden oder entscheiden.</p>`,
    bind:el=>{const bs=[...el.querySelectorAll("#needs button")];bs.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));el.querySelector("#needsRes").textContent=bs.every(x=>x.getAttribute("aria-pressed")==="true")?"Alles da. Gut vorbereitet.":"Ein Nein? Erst das lösen, dann reden oder entscheiden."})}},
   {id:"trigger",q:"Was sind meine Trigger?",html:()=>wtg(["Stress und Druck","Frust, wenn es nicht läuft wie geplant","Ungeduld","Angegriffen oder nicht gesehen","Müde, hungrig, zu wenig Bewegung","Langweilige Themen"])+`<button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
   {id:"abc",q:"Was hält mich gesund?",html:()=>`<div class="abcg">${[["A","Angenehmes sammeln"],["B","Beziehungen pflegen"],["C","Chaos vorbeugen"],["G","Bewegung"],["E","Essen und Trinken"],["S","Schlaf"],["UN","Behandlung, Medikamente"],["D","Drogen, Alkohol meiden"]].map(([l,t],k)=>`<div><span class="L" style="background:${ONC[k%5]}">${l}</span><b>${t}</b></div>`).join("")}</div>`}]},
- {id:"saetze",n:"Meine Sätze",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
-let wTab="imp";
-function drawWissen(openId){
-  $("#wTabs").innerHTML=WTABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===wTab}">${t.n}</button>`).join("");
-  $("#wTabs").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=b.dataset.t;drawWissen()});
-  const T=WTABS.find(t=>t.id===wTab),box=$("#wBox");
-  box.innerHTML=T.items.map(it=>it.flat?`<div style="padding-top:6px">${it.html()}</div>`:`<details class="know" id="wi-${it.id}"${it.id===openId?" open":""}><summary>${it.q}</summary><div style="padding:2px 0 12px">${it.html()}</div></details>`).join("");
-  T.items.forEach(it=>{if(it.bind)it.bind(box)});
+ {id:"saetze",n:"Meine Sätze",sub:"Acht Sätze für mich",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
+let wTab=null;
+function drawWissen(openId){const box=$("#wBox");
+  box.innerHTML=WTABS.map((t,k)=>{const c=ONC[k],dark=k>=5,on=t.id===wTab;
+    return `<button class="wtop${on?" on":""}" data-t="${t.id}" aria-expanded="${on}" style="background:${c};${dark?"color:#1f4d3c":""}"><span><b>${t.n}</b><small>${t.sub}</small></span><span class="ch">›</span></button>`+(on?`<div class="wpanel" style="border-color:${c}">${t.items.map(it=>it.flat?`<div style="padding:12px 0 6px">${it.html()}</div>`:`<details class="know" id="wi-${it.id}"${it.id===openId?" open":""}><summary>${it.q}</summary><div style="padding:2px 0 12px">${it.html()}</div></details>`).join("")}</div>`:"")}).join("");
+  box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=wTab===b.dataset.t?null:b.dataset.t;drawWissen();if(wTab){const e=box.querySelector(".wtop.on");const r=e.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.6)scrollBy({top:r.top-100,behavior:"smooth"})}});
+  const T=WTABS.find(t=>t.id===wTab);if(T)T.items.forEach(it=>{if(it.bind)it.bind(box)});
   box.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)box.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false})}));
   box.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>stopFlow());
 }
@@ -796,7 +795,7 @@ function drawList(){
   if(!q&&cyc.on&&!cyc.starts.includes(dLocal(t))&&(!cycDay(t)||cycDay(t)>=cycLen()-5))top+=`<div class="note row" style="justify-content:space-between"><span>Hat deine Periode heute begonnen?</span><button class="btn link" id="perToday" style="min-height:36px;padding:0">Ja, heute</button></div>`;
   if(!q&&(entries.length||hasDay(days[dLocal(t)]))){const td=days[dLocal(t)];top+=hasDay(td)?`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between"><b>Tages-Check heute</b><span class="small" style="color:var(--pri)">ändern</span></div><div class="dgrid">${td.sleep!=null?`<span>Schlaf <b>${SLEEP[td.sleep]}</b></span>`:""}${enAvg(td)!=null?`<span>Energie ${enMini(td)} <b>${enTxt(td)}</b></span>`:""}${td.stress!=null?`<span>Druck ${mini(td.stress,"#e07b39")}</span>`:""}${td.mask!=null?`<span>Maskieren ${mini(td.mask,"#8e6bb0")}</span>`:""}${td.reg!=null?`<span>Regulation ${mini(td.reg,"#3a7a96")}</span>`:""}${Array.isArray(td.grat)&&td.grat.some(x=>x.trim())?`<span>Dankbar <b>${td.grat.filter(x=>x.trim()).length}/3</b></span>`:""}</div>${td[EN[slotNow()][0]]==null?`<p class="small mute" style="margin:8px 0 0">Wie ist deine Energie jetzt am ${["Morgen","Mittag","Abend"][slotNow()]}?</p>`:td.reg==null&&slotNow()===2?`<p class="small mute" style="margin:8px 0 0">Wie gut konntest du dich heute regulieren?</p>`:""}</button>`:`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Tages-Check</b><br><span class="small mute">Schlaf, Energie, Druck, Regulation · 30 Sekunden</span></span><span class="btn pri" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Los</span></div></button>`;if(home&&!hasDay(td))top=top.replace(/<button class="card daycard" id="dayOpen">[\s\S]*$/,"")}
   if(home){const g=impulsToday();top+=`<button class="card impuls" id="impOpen" data-top="${g.top||""}"><span class="lbl">${g.own?"Aus meiner Therapie":g.k==="satz"?"Mein Satz für heute":g.k==="denk"?"Denkfehler des Tages":"Wer spricht gerade?"}</span>${g.k==="satz"?`<b class="isatz">${esc(g.b)}</b>`:`<b>${esc(g.t)}</b>${g.a?`<p class="ia">„${esc(g.a)}“</p><p class="ib">→ ${esc(g.b)}</p>`:g.b?`<p class="ib">${esc(g.b)}</p>`:""}`}</button>`;
-    const gt=days[tk]&&days[tk].grat;if(hr>=17&&!(gt&&gt.some(x=>x)))top+=`<button class="card gratcta" id="gratHome"><span><b>Drei gute Dinge</b><br><span class="small mute">Was war heute schön?</span></span><span class="btn" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Eintragen</span></button>`}
+    const gt=days[tk]&&days[tk].grat;if(hr>=17&&!(gt&&gt.some(x=>x)))top+=`<button class="card gratcta" id="gratHome"><span><b>Dankbarkeit</b><br><span class="small mute">Wofür bist du heute dankbar?</span></span><span class="btn" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Eintragen</span></button>`}
   if(demo)top+=`<div class="note">Du siehst Beispieldaten. Entfernen kannst du sie unter Export → Daten verwalten.</div>`;
   if(!entries.length)html+=`<div class="empty card"><img src="logo-mark-lg.png" alt="Dajana Logo" style="width:130px;height:auto;display:block;margin:0 auto 6px"><h2>Willkommen</h2><p class="mute">Halte fest, was dich gerade bewegt. Ein Eintrag dauert etwa zwei Minuten – nur Gefühl und Stärke reichen auch.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#neu" style="text-decoration:none;display:grid;place-items:center;flex:1 1 140px">Ersten Eintrag anlegen</a><button class="btn" id="demoEmpty">Beispiele ansehen</button></div><p class="small mute" style="margin:14px 0 0">Schon Einträge woanders, z. B. in Safari? <a href="#export" style="color:var(--pri)">Sicherung laden</a></p></div>`;
   else if(!list.length)html+=`<p class="mute" style="text-align:center;margin-top:24px">Keine Treffer.</p>`;
