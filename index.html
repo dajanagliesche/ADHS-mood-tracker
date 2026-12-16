@@ -404,7 +404,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · v</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · w</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -746,8 +746,8 @@ const WTABS=[
   {id:"emo",q:"Was mache ich, wenn es emotional wird?",html:()=>wst([["Körper zuerst","Ort wechseln, kaltes Wasser, Bewegung"],["Gefühl benennen","„Ich fühle mich …“ – ohne Wertung"],["Impuls benennen","„Ich hätte jetzt den Drang, …“"],["Langfristig sinnvoll?","Ja: handeln. Nein: abschwächen, Gegenteil tun"],["Andere Erklärung suchen","Was, wenn es nicht gegen mich gerichtet ist?"],["Akzeptieren","„Ich fühle mich …, weil …, und das ist in Ordnung.“"]])},
   {id:"zwiebel",q:"Was liegt unter dem Ärger?",html:()=>{const L=["Ärger","Frustration","Enttäuschung","Ohnmacht","Angst","Minderwertigkeit"];let h="";for(let k=L.length-1;k>=0;k--)h=`<div class="onion" style="background:${ONC[k]};${k===5?"color:#1f4d3c;padding:12px 8px":""}">${L[k]}${h}</div>`;return `<p class="wp">Ärger liegt oft obenauf. Darunter steckt meist mehr.</p>${h}<p class="wp" style="margin:12px 0 0">Frühwarnzeichen erkennen: Früh gegensteuern ist leicht.</p>`}},
   {id:"akzeptanz",q:"Wie nehme ich ein Gefühl an?",html:()=>`<div class="wflow"><span>Entspannen</span><i>›</i><span>Gefühl benennen</span><i>›</i><span>Auslöser benennen</span><i>›</i><span>Akzeptieren</span><i>›</i><span>Satz wiederholen</span></div>`+wqs(["„Hallo Gefühl, ich habe dich erwartet. Du gehst wieder vorbei.“"])}]},
- {id:"ged",n:"Gedanken",sub:"Wie mache ich mir das Leben schwer?",items:[
-  {id:"denk",q:"Wie mache ich mir das Leben schwer?",html:()=>`<p class="wp">Diese Denkfehler passen zu mir:</p>${DENK.filter(d=>d.s).map(d=>`<div class="dcard"><b>${d.n}</b><div class="x">${d.nq?d.b:`„${d.b}“`}</div><div class="y">→ ${d.g}</div></div>`).join("")}<p class="wp" style="margin:14px 0 4px;font-weight:600">Weitere</p><div class="dlist">${DENK.filter(d=>!d.s).map(d=>`<div><b>${d.n}</b><span>${d.k}</span></div>`).join("")}</div>`},
+ {id:"ged",n:"Gedanken",sub:"Wie ich mir das Leben schwer denke",items:[
+  {id:"denk",q:"Wie ich mir das Leben schwer denke",html:()=>`<p class="wp">Diese Denkfehler passen zu mir:</p>${DENK.filter(d=>d.s).map(d=>`<div class="dcard"><b>${d.n}</b><div class="x">${d.nq?d.b:`„${d.b}“`}</div><div class="y">→ ${d.g}</div></div>`).join("")}<p class="wp" style="margin:14px 0 4px;font-weight:600">Weitere</p><div class="dlist">${DENK.filter(d=>!d.s).map(d=>`<div><b>${d.n}</b><span>${d.k}</span></div>`).join("")}</div>`},
   {id:"sgfv",q:"Was ist eigentlich passiert?",html:()=>`<div class="sgfv"><div><b>1 Situation</b><span>Nur Fakten</span></div><div><b>2 Gedanke</b><span>Was ging mir durch den Kopf?</span></div><div><b>3 Gefühl</b><span>Was, wie stark (0–100)?</span></div><div><b>4 Verhalten</b><span>Was habe ich getan?</span></div></div>`}]},
  {id:"ich",n:"Selbstwert",sub:"Innerer Kritiker · Der Bus · Druck rausnehmen",items:[
   {id:"anteile",q:"Wer spricht gerade in mir?",html:()=>ANTEILE.map(a=>`<div class="acard" style="border-color:${a.c}"><div class="n">${a.n}</div><div class="v">${a.v}</div><div class="a">→ ${a.a}</div></div>`).join("")},
