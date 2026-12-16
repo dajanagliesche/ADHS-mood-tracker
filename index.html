@@ -206,7 +206,8 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .hbtn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hbtn.on{color:var(--pri)}
 .hstop svg{width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(214,69,69,.35))}
-header h1{font-size:clamp(21px,6.4vw,27px)}
+header h1{font-size:clamp(21px,6.4vw,27px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
 .oct{display:block;width:min(82vw,330px);margin:6px auto 10px;filter:drop-shadow(0 8px 18px rgba(214,69,69,.3))}
 .stopcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,var(--card),color-mix(in srgb,#d64545 8%,var(--card)))}
 .stopcard svg{width:104px;height:104px;flex:none}
@@ -379,7 +380,7 @@ header h1{font-size:clamp(21px,6.4vw,27px)}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · n</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · o</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1052,7 +1053,7 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={werkzeuge:["Tools",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Tools",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
