@@ -201,11 +201,30 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .quad b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
 .hint{font-size:13.5px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 0}
 .foot{text-align:center;margin:28px 0 8px;color:var(--mute);font-size:13px}.foot img{width:120px;height:auto;display:block;margin:0 auto 8px}
+.hact{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+.hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:46px;min-height:46px;border:0;background:none;color:var(--mute);font-size:10.5px;font-weight:600;text-decoration:none;cursor:pointer;padding:0;border-radius:12px}
+.hbtn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hbtn.on{color:var(--pri)}
+.hstop svg{width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(214,69,69,.35))}
+header h1{font-size:clamp(21px,6.4vw,27px)}
+.oct{display:block;width:min(46vw,190px);margin:6px auto 10px;filter:drop-shadow(0 8px 18px rgba(214,69,69,.3))}
+.stopcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,var(--card),color-mix(in srgb,#d64545 8%,var(--card)))}
+.stopcard svg{width:74px;height:74px;flex:none}
+.steps{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}.steps i{width:28px;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:#d64545}
+.stepT{font-size:30px;text-align:center;margin:4px 0 2px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+.stepS{text-align:center;color:var(--mute);margin:0 0 14px}
+.qlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}.qlist li{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.mini-breath{display:grid;place-items:center;height:150px;position:relative}.mini-breath i{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--mint),var(--fill));animation:breath 10s ease-in-out infinite;box-shadow:0 0 0 12px var(--soft)}
+.tcard{display:block;width:100%;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:15px}
+.tcard b{display:block}.tcard span{color:var(--mute);font-size:14px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.know summary{font-weight:600;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between}.know summary::-webkit-details-marker{display:none}.know summary::after{content:"+";color:var(--pri);font-size:20px;line-height:1}.know[open] summary::after{content:"–"}
+.know{border-top:1px solid var(--line)}.know:first-of-type{border-top:0}.know p{margin:0 0 12px;font-size:15px}
+.bigsense{display:grid;gap:8px}.bigsense div{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px}.bigsense b{font-size:28px;color:var(--fill);width:1.2em;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><div><img class="logo" src="logo-mark-lg.png" alt="Dajana Logo"><div><h1 id="ttl">Mood Tracker</h1></div></div></header>
+<header><div><img class="logo" src="logo-mark-lg.png" alt="Dajana Logo"><div><h1 id="ttl">Mood Tracker</h1></div><div class="hact"><button class="hbtn hstop" id="stopTop" aria-label="Stopp-Übung starten"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg></button><a class="hbtn" href="#export" id="expTop" aria-label="Export und Daten"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Export</a></div></div></header>
 <main>
 
 <section data-v="liste">
@@ -238,7 +257,7 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
     <div class="card">
       <h3><span class="n">3</span>Wie stark ist das Gefühl?</h3>
       <div class="range"><div style="flex:1"><input type="range" id="int" min="0" max="10" step="1" value="5" aria-label="Intensität" style="width:100%"><div class="scale"><span>kaum spürbar</span><span>sehr stark</span></div></div><div class="bigv"><output class="big" id="intOut">5</output><small id="intWord">deutlich</small></div></div>
-      <div class="calm" id="calm" hidden><span>Ganz schön intensiv. Erst kurz runterfahren?</span><button type="button" class="btn" id="calmBtn">1 Minute atmen</button></div>
+      <div class="calm" id="calm" hidden><span>Ganz schön intensiv. Erst kurz runterfahren?</span><span class="row" style="gap:8px"><button type="button" class="btn" id="calmStop" style="color:#c43c3c">Stopp-Übung</button><button type="button" class="btn" id="calmBtn">1 Minute atmen</button></span></div>
     </div>
     <div class="card">
       <h3><span class="n">4</span>Wie bin ich gerade drauf?</h3>
@@ -303,6 +322,30 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
   <div id="stats"></div>
 </section>
 
+<section data-v="werkzeuge">
+  <button class="card stopcard" id="stopBig"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg><span><b style="font-size:18px">Impuls? Stopp-Übung</b><br><span class="small mute">Stopp · Denken · Prüfen · Handeln<br>Dauert etwa eine Minute.</span><br><span class="small" id="stopCount" style="color:var(--pri);font-weight:600"></span></span></button>
+  <div class="card">
+    <h3>Schnell runterfahren</h3>
+    <div class="row"><button class="btn pri" id="tBreathe">1 Minute atmen</button><button class="btn" id="tSense">5-4-3-2-1 Sinne</button></div>
+    <p class="small" style="margin:16px 0 6px;font-weight:600">Bei sehr hoher Anspannung (8–10)</p>
+    <p class="small mute" style="margin:0 0 6px">Dann hilft Reden oder Nachdenken kaum. Erst den Körper runterholen:</p>
+    <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
+    <p class="small mute" style="margin:4px 0 0">Halte fest, was du in der Therapie lernst: einen Satz, der dir hilft, einen Skill oder ein Thema für die nächste Stunde.</p>
+    <div id="tCards"></div>
+  </div>
+  <div class="card">
+    <h3>Kurz erklärt</h3>
+    <details class="know"><summary>Warum Impulse so schnell sind</summary><p>Bei ADHS arbeitet die innere „Bremse“ langsamer: Zwischen Gefühl und Handlung ist oft kaum Zeit. Das ist keine Charakterschwäche. Die gute Nachricht: Diese Lücke lässt sich üben. Jedes Mal, wenn du kurz stoppst, auch nur für ein paar Sekunden, trainierst du sie.</p></details>
+    <details class="know"><summary>Die Anspannungskurve</summary><p>Anspannung steigt wie eine Welle an und fällt von selbst wieder ab, wenn man nicht nachlegt. Ab etwa 7 von 10 denkt der Kopf schlechter, der Körper ist im Alarm. Darum gilt: erst runterfahren, dann reden oder entscheiden.</p></details>
+    <details class="know"><summary>Innere Unruhe und Maskieren</summary><p>Hyperaktivität zeigt sich bei Erwachsenen oft nach innen: als Getriebensein, Anspannung oder Reizbarkeit. Wer sich den ganzen Tag zusammenreißt, damit es niemand merkt, verbraucht viel Energie. Das zeigt sich oft abends als Erschöpfung oder schnellere Reizbarkeit.</p></details>
+    <details class="know"><summary>Energie einteilen</summary><p>Energie ist kein unendlicher Vorrat. Kleine Pausen über den Tag (Bewegung, Reize runter, kurz allein sein) schützen den Abend. Hilfreich ist, die Pause einzuplanen, bevor die Energie leer ist, nicht erst danach.</p></details>
+    <p class="small mute" style="margin:8px 0 0">Allgemeine Informationen zur Selbsthilfe. Sie ersetzen keine Therapie.</p>
+  </div>
+</section>
+
 <section data-v="export">
   <div class="card">
     <h3>Für die Therapiestunde exportieren</h3>
@@ -336,7 +379,7 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · k</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · l</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -347,7 +390,7 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
   <a href="#woche" data-n="woche"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Woche</a>
   <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
   <a href="#auswertung" data-n="auswertung"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Auswertung</a>
-  <a href="#export" data-n="export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Export</a>
+  <a href="#werkzeuge" data-n="werkzeuge"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3M4 13h16"/></svg>Werkzeuge</a>
 </nav>
 
 <div id="ov" role="dialog" aria-modal="true"><div id="sheet"></div></div>
@@ -501,6 +544,7 @@ function fillForm(){
   drawForm();
 }
 function startForm(entry){
+  if(!entry&&pre){editId=null;tsEdited=false;f=norm({...blank(),...pre});pre=null;$("#draftNote").innerHTML=`<div class="note">Aus der Stopp-Übung übernommen. Ergänze, was passt.</div>`;fillForm();saveDraft();return}
   editId=entry?entry.id:null;tsEdited=false;
   const dr=!entry&&load(DKEY,null);
   f=norm({...blank(),...(entry?JSON.parse(JSON.stringify(entry)):(dr&&dr.f?dr.f:{}))});if(f.imp==="held")f.imp=f.pause==="part"?"partly":"paused";
@@ -569,6 +613,58 @@ function breathe(){
   $("#bClose").onclick=()=>{clearInterval(bT);closeSheet()};
 }
 $("#calmBtn").onclick=breathe;
+
+/* ---------- Werkzeuge: Stopp-Übung, Merkkarten ---------- */
+const TOOLKEY="gefuehlstagebuch.tools";
+let tools=load(TOOLKEY,{cards:[],stops:[]});if(!tools||typeof tools!=="object")tools={};if(!Array.isArray(tools.cards))tools.cards=[];if(!Array.isArray(tools.stops))tools.stops=[];
+const saveTools=()=>{if(!save(TOOLKEY,tools))toast("Speichern im Gerät nicht möglich")};
+const OCTSVG=`<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg>`;
+const ACTS=[["later","Später reagieren"],["pause","Raum verlassen / Pause"],["say","Ruhig sagen, was ich brauche"],["move","Bewegen"],["breathe","1 Minute atmen"],["call","Jemanden anrufen"]];
+const ACT2HELP={pause:"Pause / Rückzug",move:"Bewegung",breathe:"Atmen",call:"Reden"};
+let pre=null;
+function stopFlow(){
+  const st={ts:new Date().toISOString(),int:null,want:"",act:null};let step=0;
+  const dots=()=>`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+  const head=`<div class="row" style="justify-content:flex-end"><button class="btn link" id="sfX" style="min-height:36px;flex:none">Schließen</button></div>`;
+  const draw=()=>{let h=head+dots();
+    if(step===0)h+=`<div class="oct">${OCTSVG}</div><p class="stepT">Stopp.</p><p class="stepS">Erst mal nichts sagen, nichts schreiben, nichts tun.</p><div class="mini-breath"><i></i></div><p class="stepS">Atme dreimal langsam aus. Länger aus als ein.</p><button class="btn pri" id="sfN" style="width:100%">Ich habe gestoppt</button>`;
+    else if(step===1)h+=`<p class="stepT">Denken</p><p class="stepS">Einen Schritt zurück. Was ist gerade los?</p><span class="q">Wie stark ist das Gefühl gerade?</span><div class="range"><div style="flex:1"><input type="range" id="sfI" min="0" max="10" value="${st.int??5}" style="width:100%"><div class="scale"><span>kaum</span><span>sehr stark</span></div></div><div class="bigv"><output class="big" id="sfIO">${st.int??"–"}</output></div></div><span class="q">Was würde ich am liebsten sofort tun? <span class="opt">optional</span></span><input type="text" id="sfW" value="${esc(st.want)}" placeholder="z. B. „zurückschreien“, „sofort antworten“"><button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Weiter</button>`;
+    else if(step===2)h+=`<p class="stepT">Prüfen</p><p class="stepS">Kurz ehrlich mit dir selbst:</p><ul class="qlist"><li>Ist das ein <b>Fakt</b> oder meine <b>Deutung</b>?</li><li>Was ist mir hier <b>langfristig</b> wichtig?</li><li>Würde ich das in <b>einer Stunde</b> auch noch so tun?</li><li>Was würde ich einer <b>guten Freundin</b> raten?</li></ul>${(st.int??0)>=7?`<p class="hint">Dein Gefühl ist gerade bei ${st.int}. Dann zuerst den Körper runterfahren, danach reden.</p>`:""}<button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Weiter</button>`;
+    else if(step===3)h+=`<p class="stepT">Handeln</p><p class="stepS">Was ist jetzt der hilfreichste nächste Schritt?</p><div class="chips" id="sfA">${ACTS.map(([k,n])=>`<button type="button" class="chip" data-a="${k}" aria-pressed="${st.act===k}">${n}</button>`).join("")}</div>${tools.cards.length?`<p class="small mute" style="margin:14px 0 0">Aus deiner Therapie: <b>${esc(tools.cards[0].t)}</b></p>`:""}<button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Fertig</button>`;
+    else h+=`<div class="oct" style="width:110px">${OCTSVG}</div><p class="stepT">Gut gemacht.</p><p class="stepS">Du hast die Lücke zwischen Gefühl und Handlung genutzt. Genau das trainiert die innere Bremse.</p><div class="row"><button class="btn pri" id="sfE">Als Eintrag festhalten</button><button class="btn" id="sfC">Schließen</button></div>`;
+    openSheet(h);
+    $("#sfX").onclick=()=>{if(step>=1)logStop();closeSheet()};
+    const n=$("#sfN");if(n)n.onclick=()=>{if(step===1)st.want=$("#sfW").value.trim().slice(0,140);step++;if(step===4)logStop();draw()};
+    const r=$("#sfI");if(r){const u=()=>{st.int=+r.value;$("#sfIO").textContent=st.int;r.style.setProperty("--p",st.int*10+"%");r.style.setProperty("--rc",`hsl(${152-14*st.int} 45% 46%)`)};r.style.setProperty("--p",(st.int??5)*10+"%");r.addEventListener("input",u)}
+    const a=$("#sfA");if(a)a.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;st.act=st.act===b.dataset.a?null:b.dataset.a;a.querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.a===st.act)))};
+    if($("#sfC"))$("#sfC").onclick=()=>{closeSheet();if(st.act==="breathe")breathe()};
+    if($("#sfE"))$("#sfE").onclick=()=>{closeSheet();pre={int:st.int??5,imp:"paused",pause:"yes",react:[st.want?`Impuls: ${st.want}`:"",st.act?`Stattdessen: ${lab(ACTS,st.act)}`:"","(Stopp-Übung genutzt)"].filter(Boolean).join(" · "),help:ACT2HELP[st.act]?[ACT2HELP[st.act]]:[]};location.hash="neu";if(curView==="neu")route()};
+  };
+  let logged=false;const logStop=()=>{if(logged)return;logged=true;tools.stops.push({ts:st.ts,int:st.int,act:st.act});saveTools();if(curView==="werkzeuge")drawTools()};
+  draw();
+}
+function senses(){
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">5-4-3-2-1 Sinne</h3><button class="btn link" id="seX">Fertig</button></div><p class="mute small" style="margin:4px 0 12px">Holt dich ins Hier und Jetzt. Langsam, eins nach dem anderen.</p><div class="bigsense"><div><b>5</b>Dinge, die ich sehe</div><div><b>4</b>Dinge, die ich höre</div><div><b>3</b>Dinge, die ich spüre</div><div><b>2</b>Dinge, die ich rieche</div><div><b>1</b>Ding, das ich schmecke</div></div>`);
+  $("#seX").onclick=closeSheet;
+}
+function cardEdit(id){
+  const c=tools.cards.find(x=>x.id===id)||{id:null,t:"",x:""};
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${c.id?"Merkkarte":"Neue Merkkarte"}</h3><button class="btn link" id="ceX">Abbrechen</button></div>
+  <label class="lbl" for="ceT">Titel</label><input type="text" id="ceT" maxlength="80" value="${esc(c.t)}" placeholder="z. B. „Erst atmen, dann antworten“">
+  <label class="lbl" for="ceB">Notiz</label><textarea id="ceB" placeholder="Was habe ich gelernt? Wie wende ich es an?">${esc(c.x)}</textarea>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="ceS">Speichern</button>${c.id?`<button class="btn warn" id="ceD">Löschen</button>`:""}</div>`);
+  $("#ceX").onclick=closeSheet;
+  $("#ceS").onclick=()=>{const t=$("#ceT").value.trim(),x=$("#ceB").value.trim();if(!t&&!x)return toast("Bitte einen Titel oder eine Notiz eingeben");if(c.id){c.t=t;c.x=x}else tools.cards.unshift({id:uid(),t,x,ts:new Date().toISOString()});saveTools();closeSheet();drawTools();toast("Merkkarte gespeichert")};
+  if($("#ceD"))$("#ceD").onclick=async()=>{if(await ask("Diese Merkkarte löschen?","Löschen")){tools.cards=tools.cards.filter(x=>x.id!==c.id);saveTools();drawTools()}};
+}
+function drawTools(){
+  const wk0=weekStart(new Date()),n=tools.stops.filter(x=>new Date(x.ts)>=wk0).length;
+  $("#stopCount").textContent=n?`Diese Woche ${n}× genutzt`:"";
+  $("#tCards").innerHTML=tools.cards.length?tools.cards.map(c=>`<button class="tcard" data-card="${esc(c.id)}"><b>${esc(c.t||"Notiz")}</b>${c.x?`<span>${esc(c.x)}</span>`:""}</button>`).join(""):"";
+  $("#tCards").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>cardEdit(b.dataset.card));
+}
+$("#stopTop").onclick=stopFlow;$("#stopBig").onclick=stopFlow;$("#calmStop").onclick=stopFlow;
+$("#tBreathe").onclick=breathe;$("#tSense").onclick=senses;$("#tAdd").onclick=()=>cardEdit(null);
 
 /* ---------- Liste ---------- */
 const entryCard=e=>{const d=new Date(e.ts);const emo=e.emo.map(k=>`<span class="pill"><i style="background:${EM[k]?.c||"#999"}"></i>${esc(emoName(e,k))}</span>`).join("");
@@ -906,7 +1002,7 @@ function drawCyc(){
 $("#cycOn").addEventListener("change",e=>{cyc.on=e.target.checked;saveCyc();drawCyc()});
 
 /* ---------- Sicherung ---------- */
-$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:2,exported:new Date().toISOString(),customTrig,cycle:cyc,days,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
+$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
 const BKEY="gefuehlstagebuch.lastBackup";
 const standalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 function drawBk(){const l=load(BKEY,null),el=$("#bkInfo");if(!el)return;const days_=l?Math.floor((Date.now()-new Date(l))/864e5):null;
@@ -917,6 +1013,7 @@ $("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.
     for(const x of list){if(!x||typeof x.ts!=="string"||ids.has(x.id))continue;entries.push(norm({...blank(),...x,id:x.id||uid()}));added++}
     if(d.days&&typeof d.days==="object")for(const [k,v] of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object"&&!hasDay(days[k]))days[k]=v;saveDays();
     if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
+    if(d.tools&&typeof d.tools==="object"){const ci=new Set(tools.cards.map(x=>x.id)),si=new Set(tools.stops.map(x=>x.ts));for(const c of d.tools.cards||[])if(c&&c.id&&!ci.has(c.id))tools.cards.push({id:c.id,t:String(c.t||""),x:String(c.x||""),ts:c.ts});for(const x of d.tools.stops||[])if(x&&x.ts&&!si.has(x.ts))tools.stops.push(x);saveTools()}
     if(Array.isArray(d.customTrig))for(const t of d.customTrig)if(typeof t==="string"&&!customTrig.includes(t))customTrig.push(t);
     persist();save(TKEY,customTrig);toast(`${added} Einträge übernommen`);render();
   }catch(err){toast("Die Datei konnte nicht gelesen werden")}});
@@ -955,19 +1052,19 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Werkzeuge",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
   if(v==="neu"&&(curView!=="neu"||pendingEdit)){startForm(pendingEdit);pendingEdit=null}
   curView=v;
   document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
-  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.n===v));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.n===v));$("#expTop").classList.toggle("on",v==="export");
   $("#ttl").textContent=TITLES[v][0];
   render();window.scrollTo(0,0);
 }
 function render(){
-  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
+  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="werkzeuge")drawTools();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
 }
 function drawInstall(){const el=$("#installNote");if(!el)return;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   el.innerHTML=standalone()?`<p class="hint" style="margin-top:10px">Läuft als App vom Home-Bildschirm. Funktioniert auch offline.</p>`:ios&&location.protocol==="https:"&&window.top===window?`<p class="hint" style="margin-top:10px"><b>Als App installieren:</b> In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p>`:""}
