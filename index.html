@@ -207,7 +207,7 @@ main{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<header><div><img class="logo" src="logo-mark.png" alt="Dajana Logo"><div><h1 id="ttl">Gefühlstagebuch</h1></div></div></header>
+<header><div><img class="logo" src="logo-mark.png" alt="Dajana Logo"><div><h1 id="ttl">Mood Tracker</h1></div></div></header>
 <main>
 
 <section data-v="liste">
@@ -339,7 +339,7 @@ main{position:relative;z-index:1}
   </div>
   <img src="logo-mark-lg.png" alt="Dajana Logo" style="width:84px;height:auto;display:block;margin:20px auto 4px">
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · f</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · g</p>
 </section>
 
 </main>
@@ -957,7 +957,7 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={liste:["Gefühlstagebuch","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
