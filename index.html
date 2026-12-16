@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gefühlstagebuch</title>
+<meta name="claude:search" content="Ein privates Gefühlstagebuch für das Smartphone. Man hält in kurzen Einträgen Situation, Auslöser, Gefühle, Intensität, Körperreaktionen, Gedanken, Bedürfnisse und die eigene Reaktion fest. Dazu gibt es eine chronologische Liste, eine Wochenübersicht mit Zeitleiste, eine einfache Auswertung, einen kurzen Tages-Check mit Schlaf, Energie, Stress und Regulation, optional den Zyklustag zu jedem Eintrag, eine kurze Atemübung bei starken Gefühlen sowie den Export als PDF und CSV. Ein ruhiges, minimalistisches Stimmungs-Tracker- und Journal-Tool, das Daten nur lokal speichert.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gefühle">
+<meta name="theme-color" content="#f4faf7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1a16" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="description" content="Privates Gefühlstagebuch: Gefühle, Grundanspannung, Energie und Reaktionsmuster verstehen. Alle Daten bleiben auf dem Gerät.">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{color-scheme:light;--bg:#f4faf7;--card:#fff;--ink:#161e27;--mute:#5c6b7d;--line:#dcebe3;--pri:#3a7a96;--pri2:#2f6880;--fill:#6dba96;--onfill:#10241b;--mint:#a8d5be;--on:#fff;--soft:#e4f4ec;--acc:#3a7a96;--glass:rgba(244,250,247,.85);--shadow:0 1px 2px rgba(22,30,39,.04),0 10px 28px rgba(58,122,150,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a16;--card:#17241f;--ink:#e8f3ee;--mute:#9fb2aa;--line:#263a32;--pri:#8ab8cc;--pri2:#a8cfe0;--fill:#7fcaa5;--onfill:#0c1f17;--mint:#2f6b55;--on:#0b1820;--soft:#1b3a2e;--acc:#8ab8cc;--glass:rgba(15,26,22,.85);--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a16;--card:#17241f;--ink:#e8f3ee;--mute:#9fb2aa;--line:#263a32;--pri:#8ab8cc;--pri2:#a8cfe0;--fill:#7fcaa5;--onfill:#0c1f17;--mint:#2f6b55;--on:#0b1820;--soft:#1b3a2e;--acc:#8ab8cc;--glass:rgba(15,26,22,.85);--shadow:none}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
+header>div{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header .logo{width:38px;height:38px;border-radius:11px;flex:none;background:var(--pri);display:grid;place-items:center}
+header .logo svg{width:22px;height:22px}
+header h1{margin:0;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+header p{margin:1px 0 0;font-size:13.5px;color:var(--mute)}
+main{max-width:680px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right))}
+section[data-v]{display:none}section[data-v].on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:6px 0 10px;line-height:1.2;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 12px;line-height:1.3;letter-spacing:-.01em;font-weight:650}
+h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--pri);font-size:13px;font-weight:700;margin-right:8px;vertical-align:1px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,transform .1s}
+.chip:active{transform:scale(.96)}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--pri);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--pri)}
+textarea,input[type=text],input[type=search],input[type=date],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px;transition:border-color .15s,background .15s}
+textarea:focus,input[type=text]:focus,input[type=search]:focus{outline:none;border-color:var(--pri);background:var(--card);box-shadow:0 0 0 4px var(--soft)}
+textarea{min-height:84px;resize:vertical}
+label.lbl{display:block;font-size:14px;color:var(--mute);margin:14px 0 8px;font-weight:500}
+.opt{font-weight:400;color:var(--mute);font-size:13px}
+.btn{border:0;border-radius:16px;min-height:50px;padding:12px 18px;font-weight:600;font-size:16px;cursor:pointer;background:var(--soft);color:var(--ink);transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--pri);color:var(--on)}
+.btn.warn{background:transparent;color:#c4553a;border:1px solid currentColor}
+.btn.link{background:none;color:var(--pri);padding:6px 4px;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1 1 140px}
+.range{display:flex;align-items:center;gap:16px}
+.range input{flex:1;-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(to right,var(--pri) var(--p,50%),var(--line) var(--p,50%));margin:17px 0}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(16,60,48,.25)}
+.range input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(16,60,48,.25)}
+.bigv{text-align:center;min-width:4.4em}
+.big{display:block;font-size:36px;line-height:1;font-weight:750;color:var(--pri);font-variant-numeric:tabular-nums}
+.bigv small{font-size:12.5px;color:var(--mute)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-8px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:54px;font-size:13px;line-height:1.2;padding:4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--soft);border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
+.when{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.when b{font-size:17px}
+.savebar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));padding-top:8px;z-index:3}
+.savebar .btn{width:100%;box-shadow:0 10px 24px rgba(31,138,111,.28)}
+details.more{margin-bottom:12px}
+details.more>summary{list-style:none;cursor:pointer;padding:16px 18px;border-radius:22px;background:var(--card);border:1px dashed var(--mint);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:22px;line-height:1;color:var(--pri);font-weight:400}
+details.more[open]>summary::after{content:"–"}
+details.more[open]>summary{margin-bottom:12px;border-style:solid;border-color:var(--line)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600}
+nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--pri)}
+nav a.plus span{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--pri);margin-top:-24px;box-shadow:0 8px 20px rgba(31,138,111,.38);border:4px solid var(--bg)}
+nav a.plus svg{stroke:var(--on);width:26px;height:26px;stroke-width:2.4}
+.hello{margin:4px 4px 16px}.hello h2{margin:0;font-size:26px}.hello p{margin:2px 0 0;color:var(--mute)}
+.day{font-size:13px;font-weight:650;color:var(--mute);margin:20px 6px 8px;letter-spacing:.01em}
+.entry{display:block;width:100%;text-align:left;cursor:pointer;position:relative;padding-left:22px;overflow:hidden}
+.entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ec,var(--mint))}
+.entry .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.entry .top b{font-size:15px}
+.dots{display:inline-flex;gap:3px;align-items:center}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--pri)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{font-size:13.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:8px;background:var(--soft);color:var(--pri2)}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.empty{text-align:center;padding:32px 20px}
+.empty svg{width:150px;height:100px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.bar .tr{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.bar .tr b{display:block;height:100%;border-radius:5px;background:var(--pri)}
+.bar span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.weeknav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--pri)}
+.weeknav div{text-align:center}
+.tl{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px 10px;align-items:center}
+.tl .lane{position:relative;height:30px;border-radius:10px;background:var(--bg)}
+.tl .lane i{position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--card)}
+.tl .ax{position:relative;height:16px;font-size:11.5px;color:var(--mute)}
+.tl .ax span{position:absolute;transform:translateX(-50%)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;line-height:1.1;color:var(--ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.kpi:first-child{background:var(--pri);border-color:var(--pri)}.kpi:first-child b,.kpi:first-child span{color:var(--on)}
+ul.obs{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.obs li{padding-left:18px;position:relative}
+ul.obs li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--soft)}
+.stack-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 12px;gap:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%}
+.seltabs{display:flex;gap:4px;margin-bottom:14px;background:var(--soft);padding:4px;border-radius:14px}
+.seltabs .chip{flex:1;justify-content:center;border:0;background:none;min-height:38px;border-radius:11px;box-shadow:none}
+.seltabs .chip[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.note{font-size:13.5px;color:var(--ink);background:var(--soft);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+#ov{position:fixed;inset:0;background:rgba(8,30,24,.4);z-index:20;display:none;align-items:flex-end;justify-content:center}
+#ov.on{display:flex}
+#sheet{background:var(--card);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px max(20px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain;animation:up .25s ease}
+#sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+#sheet dl{margin:0}#sheet dt{font-size:13px;color:var(--mute);margin-top:14px;font-weight:500}#sheet dd{margin:2px 0 0;white-space:pre-wrap}
+#toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;font-weight:500;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.addrow{display:flex;gap:8px;margin-top:10px}.addrow input{flex:1}.addrow .btn{flex:none;min-height:46px;padding:0 14px}
+
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
+body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header h1,.hello h2,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:0}
+header h1{font-size:27px;line-height:1}
+header p{font-size:12.5px;letter-spacing:.01em}
+.hello h2{font-size:34px;line-height:1.05}
+h2{font-size:28px}
+header .logo{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
+header .logo svg{width:28px;height:28px}
+.btn.pri{background:var(--fill);color:var(--onfill)}
+.savebar .btn{box-shadow:0 10px 24px rgba(109,186,150,.4)}
+nav a.plus span{background:var(--fill)}
+nav a.plus svg{stroke:var(--onfill)}
+nav a.plus span{box-shadow:0 8px 20px rgba(109,186,150,.5)}
+.kpi:first-child{background:var(--fill);border-color:var(--fill)}.kpi:first-child b,.kpi:first-child span{color:var(--onfill)}
+.bar .tr b{background:var(--fill)}
+.dots i.f{background:var(--fill)}
+h3 .n{background:var(--mint);color:var(--onfill)}
+.chip[aria-pressed=true]{border-color:var(--fill);box-shadow:inset 0 0 0 1px var(--fill)}
+.seg button[aria-pressed=true]{border-color:var(--fill);box-shadow:inset 0 0 0 1px var(--fill)}
+details.more>summary::after{color:var(--pri)}
+.range input{background:linear-gradient(to right,var(--rc,var(--fill)) var(--p,50%),var(--line) var(--p,50%))}
+.big{color:var(--rc,var(--pri))}
+#cEmo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cEmo .chip{border-radius:16px;justify-content:flex-start;min-height:50px;padding:10px 12px;font-weight:500}
+#cEmo .chip i{width:14px;height:14px}
+#cEmo .chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,var(--card));border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);color:var(--ink)}
+#cEmo .chip[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card)}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.tip svg{flex:none;width:20px;height:20px;stroke:var(--pri);fill:none;stroke-width:2;stroke-linecap:round}
+.calm{margin-top:14px;background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}
+.calm .btn{min-height:42px;padding:8px 14px;background:var(--card);color:var(--pri);font-size:14.5px}
+.todo{font-size:12.5px;font-weight:600;color:var(--pri);background:var(--card);border:1px dashed var(--pri);border-radius:8px;padding:2px 8px}
+.star{width:16px;height:16px;fill:#e0a400;stroke:none;vertical-align:-2px}
+.breath{display:grid;place-items:center;height:250px;position:relative}
+.breath i{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--mint),var(--fill));animation:breath 10s ease-in-out infinite;box-shadow:0 0 0 18px var(--soft)}
+.breath b{position:absolute;font-size:20px;color:var(--onfill)}
+@keyframes breath{0%{transform:scale(.75)}40%{transform:scale(1.55)}100%{transform:scale(.75)}}
+ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--fill)}
+.cyc{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:7px;color:var(--ink);background:color-mix(in srgb,var(--pc) 22%,var(--card));vertical-align:2px}
+.daycard{display:block;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,var(--card),var(--soft))}
+.dgrid{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px}
+.mm{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-weight:600}.mm>span{display:inline-block;width:38px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.mm b{display:block;height:100%;border-radius:4px}
+.tf{display:grid;grid-template-columns:2.6em repeat(4,minmax(0,1fr));gap:8px 6px;align-items:center;font-size:13px}.tf>span:nth-child(-n+5){color:var(--mute);font-size:12px}
+.tfd{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:36px;font-size:13px;cursor:pointer}
+.tf .mm>span{width:min(38px,6vw)}
+.spark{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;height:56px;align-items:end}.spark span{height:100%;display:flex;align-items:flex-end;background:var(--bg);border-radius:4px}.spark b{display:block;width:100%;border-radius:4px}
+.enm{display:inline-flex;align-items:flex-end;gap:2px;height:18px;width:26px;vertical-align:-3px}.enm b{flex:1;border-radius:2px;min-height:0}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.s5 button,.seg.s4 button{font-size:12.5px;hyphens:auto;-webkit-hyphens:auto}
+.unset input{opacity:.4}.unset .big{color:var(--mute)!important}
+.sub{font-size:14px;font-weight:600;margin:18px 0 0}.sub:first-of-type{margin-top:4px}
+.q{display:block;font-size:14px;color:var(--ink);margin:16px 0 8px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag.t2{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.tag.imp{background:color-mix(in srgb,#e07b39 16%,var(--card));color:var(--ink)}
+.tag.pau{background:color-mix(in srgb,#3a7a96 16%,var(--card));color:var(--ink)}
+.sc{width:100%;height:auto;display:block;overflow:visible}
+.sc text{font-size:9.5px;fill:var(--mute);font-family:inherit}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.quad div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.quad b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
+.hint{font-size:13.5px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div><img class="logo" src="logo-mark.png" alt="Dajana Logo"><div><h1 id="ttl">Gefühlstagebuch</h1></div></div></header>
+<main>
+
+<section data-v="liste">
+  <div id="listTools" class="row" style="margin-bottom:4px"><input type="search" id="q" placeholder="Einträge durchsuchen" aria-label="Einträge durchsuchen"></div>
+  <div id="list"></div>
+</section>
+
+<section data-v="neu">
+  <form id="form" autocomplete="off">
+    <div id="draftNote"></div>
+    <div class="tip" id="quickTip"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Schnell-Eintrag:</b> Gefühl + Stärke antippen und speichern reicht. Den Rest kannst du später ergänzen.</span></div>
+    <div class="card">
+      <div class="when"><div><span class="mute small">Zeitpunkt</span><br><b id="whenTxt"></b><br><span class="small" id="whenCyc" style="color:var(--pri)"></span></div><button type="button" class="btn link" id="whenEdit">Ändern</button></div>
+      <input type="datetime-local" id="ts" hidden aria-label="Datum und Uhrzeit">
+    </div>
+    <div class="card">
+      <h3><span class="n">1</span>Was ist passiert?</h3>
+      <textarea id="sit" placeholder="Kurz die Situation, z. B. „Meeting wurde spontan vorverlegt“"></textarea>
+      <label class="lbl">In welchem Zusammenhang?</label>
+      <div class="chips" id="cCtx"></div>
+      <label class="lbl">Was war der konkrete Auslöser? <span class="opt">(mehrere möglich)</span></label>
+      <div class="chips" id="cTrig"></div>
+      <div class="addrow"><input type="text" id="trigNew" placeholder="Eigener Auslöser"><button type="button" class="btn" id="trigAdd">Hinzufügen</button></div>
+    </div>
+    <div class="card">
+      <h3><span class="n">2</span>Was fühle ich?</h3>
+      <div class="chips" id="cEmo"></div>
+      <input type="text" id="emoText" placeholder="Anderes Gefühl" hidden style="margin-top:10px">
+    </div>
+    <div class="card">
+      <h3><span class="n">3</span>Wie stark ist das Gefühl?</h3>
+      <div class="range"><div style="flex:1"><input type="range" id="int" min="0" max="10" step="1" value="5" aria-label="Intensität" style="width:100%"><div class="scale"><span>kaum spürbar</span><span>sehr stark</span></div></div><div class="bigv"><output class="big" id="intOut">5</output><small id="intWord">deutlich</small></div></div>
+      <div class="calm" id="calm" hidden><span>Ganz schön intensiv. Erst kurz runterfahren?</span><button type="button" class="btn" id="calmBtn">1 Minute atmen</button></div>
+    </div>
+    <div class="card">
+      <h3><span class="n">4</span>Wie bin ich gerade drauf?</h3>
+      <p class="mute small" style="margin:-6px 0 4px">Dein Grundzustand, unabhängig vom Gefühl. Schieb den Regler, wenn du ihn erfassen magst.</p>
+      <span class="q">Innere Grundanspannung</span>
+      <div class="range unset" id="tenBox"><div style="flex:1"><input type="range" id="ten" min="0" max="10" step="1" value="5" aria-label="Innere Grundanspannung" style="width:100%"><div class="scale"><span>innerlich ruhig</span><span>am Limit</span></div></div><div class="bigv"><output class="big" id="tenOut">–</output><small id="tenWord">schieben</small></div></div>
+      <span class="q" style="margin-top:6px">Woher kommt die Anspannung gerade? <span class="opt">optional</span></span>
+      <div class="chips" id="cSrc"></div>
+      <span class="q">Energie gerade</span>
+      <div class="range unset" id="enBox"><div style="flex:1"><input type="range" id="en" min="0" max="10" step="1" value="5" aria-label="Energie gerade" style="width:100%"><div class="scale"><span>leer</span><span>voller Energie</span></div></div><div class="bigv"><output class="big" id="enOut">–</output><small id="enWord">schieben</small></div></div>
+    </div>
+    <div class="card">
+      <h3><span class="n">5</span>Was spürt mein Körper? <span class="opt">optional</span></h3>
+      <div class="chips" id="cBody"></div>
+      <input type="text" id="bodyText" placeholder="Andere Körperreaktion" hidden style="margin-top:10px">
+    </div>
+    <details class="more" id="moreA"><summary><span>Gedanken &amp; Bedürfnisse <span class="opt">optional</span></span></summary>
+      <div class="card">
+        <h3>Was ging mir durch den Kopf?</h3>
+        <textarea id="thoughts" placeholder="z. B. „Das schaffe ich nie rechtzeitig“"></textarea>
+        <label class="lbl">Was hätte ich gebraucht?</label>
+        <div class="chips" id="cNeed"></div>
+        <input type="text" id="needsText" placeholder="Eigene Worte (optional)" style="margin-top:10px">
+      </div>
+    </details>
+    <details class="more" id="moreC"><summary><span>Mein Umgang damit <span class="opt">optional</span></span></summary>
+      <div class="card">
+        <span class="q" style="margin-top:0">Hatte ich den Impuls, sofort etwas zu sagen oder zu tun – und konnte ich eine Pause schaffen?</span>
+        <div class="seg s4" id="cImp"></div>
+        <span class="q">Habe ich das Gefühl ausgehalten oder schnell verändert?</span>
+        <div class="seg s3" id="cCope"></div>
+        <span class="q">Wie habe ich reagiert?</span>
+        <textarea id="react" placeholder="z. B. „Kurz rausgegangen, dann zurück“"></textarea>
+      </div>
+    </details>
+    <details class="more" id="moreB"><summary><span>Danach <span class="opt">optional</span></span></summary>
+      <div class="card">
+        <span class="q" style="margin-top:0">Was hat mir geholfen?</span>
+        <div class="chips" id="cHelp"></div>
+        <input type="text" id="helpText" placeholder="Eigene Worte (optional)" style="margin-top:10px">
+        <span class="q">Was hat es schlimmer gemacht?</span>
+        <div class="chips" id="cWorse"></div>
+        <input type="text" id="worseText" placeholder="Eigene Worte (optional)" style="margin-top:10px">
+        <span class="q">Wie lange, bis ich wieder runter war?</span>
+        <div class="seg s5" id="cDur"></div>
+        <span class="q">Wie ging es mir danach?</span>
+        <div class="seg" id="cAfter"></div>
+        <input type="text" id="afterText" placeholder="Notiz zu danach (optional)" style="margin-top:10px">
+      </div>
+    </details>
+    <div class="savebar"><button class="btn pri" type="submit" id="saveBtn">Eintrag speichern</button></div>
+  </form>
+</section>
+
+<section data-v="woche">
+  <div class="weeknav"><button id="wPrev" aria-label="Vorherige Woche">‹</button><div><b id="wTitle"></b><br><span class="mute small" id="wRange"></span></div><button id="wNext" aria-label="Nächste Woche">›</button></div>
+  <div id="week"></div>
+</section>
+
+<section data-v="auswertung">
+  <div class="seltabs chips" id="period"></div>
+  <div id="stats"></div>
+</section>
+
+<section data-v="export">
+  <div class="card">
+    <h3>Für die Therapiestunde exportieren</h3>
+    <div class="row" style="gap:10px">
+      <div style="flex:1 1 140px"><label class="lbl" for="exFrom" style="margin-top:0">Von</label><input type="date" id="exFrom"></div>
+      <div style="flex:1 1 140px"><label class="lbl" for="exTo" style="margin-top:0">Bis</label><input type="date" id="exTo"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="exMark"> Nur für die Therapie gemerkte Einträge</label>
+    <p class="mute small" id="exCount"></p>
+    <div class="row"><button class="btn pri" id="exPdf">PDF erstellen</button><button class="btn" id="exCsv">CSV erstellen</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn link" id="exCopy">CSV in Zwischenablage kopieren</button></div>
+  </div>
+  <div class="card">
+    <h3>Datenschutz</h3>
+    <p class="small" style="margin:0 0 8px">Alle Einträge werden ausschließlich lokal auf diesem Gerät im Browser-Speicher abgelegt. Die App sendet nichts an Server, nutzt keine Analyse-Dienste und lädt keine externen Skripte oder Schriften. Exporte erstellst nur du selbst und entscheidest, wem du sie gibst.</p>
+    <p class="small mute" style="margin:0">Wichtig auf dem iPhone: Die App auf dem Home-Bildschirm hat einen <b>eigenen Speicher</b>, getrennt von Safari. Wenn du schon in Safari Einträge hast: erst „Sicherung speichern“, dann in der Home-Bildschirm-App „Sicherung laden“. Speichere ab und zu eine Sicherung, z. B. in der Dateien-App.</p>
+    <div id="installNote"></div>
+  </div>
+  <div class="card" id="cycCard">
+    <h3>Zyklus</h3>
+    <label class="chk"><input type="checkbox" id="cycOn"> Zyklus im Tagebuch berücksichtigen</label>
+    <div id="cycBody"></div>
+  </div>
+  <div class="card">
+    <h3>Sicherung</h3>
+    <p class="small" id="bkInfo" style="margin:-4px 0 10px"></p>
+    <div class="row"><button class="btn" id="bkSave">Sicherung speichern</button><label class="btn" style="display:flex;align-items:center;justify-content:center;flex:1 1 140px">Sicherung laden<input type="file" id="bkLoad" accept=".json,application/json" hidden></label></div>
+  </div>
+  <div class="card">
+    <h3>Daten verwalten</h3>
+    <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
+  </div>
+  <img src="logo-mark-lg.png" alt="Dajana Logo" style="width:84px;height:auto;display:block;margin:20px auto 4px">
+  <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
+</section>
+
+</main>
+
+<nav id="nav">
+  <a href="#liste" data-n="liste"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Tagebuch</a>
+  <a href="#woche" data-n="woche"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Woche</a>
+  <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
+  <a href="#auswertung" data-n="auswertung"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Auswertung</a>
+  <a href="#export" data-n="export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Export</a>
+</nav>
+
+<div id="ov" role="dialog" aria-modal="true"><div id="sheet"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Stammdaten ---------- */
+const EMO=[["wut","Wut","#d64545"],["aerger","Ärger","#e07b39"],["frust","Frust","#c9922e"],["enttaeuschung","Enttäuschung","#5f8fb0"],["trauer","Traurigkeit","#4a7bc8"],["verletzt","Verletztheit","#a2689e"],["angst","Angst","#7d5ba6"],["unsicher","Unsicherheit","#9b8a66"],["scham","Scham","#b0557a"],["anspannung","Innere Anspannung","#2a9a9a"],["ueberf","Überforderung","#55687c"],["langeweile","Langeweile","#8fa3a8"],["freude","Freude","#e3b100"],["euphorie","Euphorie","#e0609f"],["erleichterung","Erleichterung","#5fae6e"],["andere","Andere","#8a96a0"]];
+const EM=Object.fromEntries(EMO.map(([k,n,c])=>[k,{n,c}]));
+const TRIG=["Kritik","Ungerechtigkeit","Fehlende Wertschätzung","Zeitdruck","Überforderung","Kontrollverlust","Konflikt","Unterbrechung","Planänderung","Warten","Reizüberflutung","Viele Aufgaben","Vergessen/Verlegt","Müdigkeit","Hunger","Handy/Social Media","Lob/Erfolg"];
+const CTX=["Arbeit","Privat","Beziehung","Familie","Freunde","Alltag","Sport","Unterwegs"];
+const LEGCTX={"Arbeit":"Arbeit","Familie":"Familie","Partnerschaft":"Beziehung"};
+const ctxOf=e=>e.ctx&&e.ctx.length?e.ctx:[...new Set(e.trig.map(t=>LEGCTX[t]).filter(Boolean))];
+const SRC=[["aussen","Druck von außen"],["innen","von innen, ohne klaren Grund"],["reize","zu viele Reize"],["maske","Maskieren / Zusammenreißen"],["koerper","Körper (Hunger, Müdigkeit, Zyklus)"],["unklar","weiß nicht"]];
+const SRCN=Object.fromEntries(SRC);
+const TQ=["innerlich ruhig","unruhig","Bewegungsdrang","reizbar","unter Druck","erschöpft","überreizt"];
+const IMP=[["none","kein Impuls"],["paused","Pause geschafft"],["partly","teilweise gebremst"],["acted","Impuls nachgegeben"],["held","Impuls gehalten"]];
+const IMP2PAUSE={paused:"yes",partly:"part",acted:"no"};
+const PAUSE=[["yes","ja"],["part","ein bisschen"],["no","nein"]];
+const COPE=[["hold","ausgehalten"],["change","schnell verändert"],["both","beides"]];
+const HELP=["Atmen","Bewegung","Raus an die Luft","Pause / Rückzug","Kaltes Wasser","Reden","Musik","Aufschreiben","Ablenkung","Essen / Trinken","Schlafen"];
+const WORSE=["Weiter diskutiert","Grübeln","Handy / Scrollen","Zeitdruck","Lärm / Reize","Allein sein","Hunger / Müdigkeit","Vorwürfe an mich"];
+const DUR=[[1,"unter 10 Min"],[2,"10–30 Min"],[3,"½–1 Std"],[4,"1–3 Std"],[5,"länger"]];
+const lab=(arr,v)=>(arr.find(x=>x[0]===v)||["",""])[1];
+const BODY=["Muskelanspannung","Herzklopfen","Innere Unruhe","Bewegungsdrang","Druckgefühl","Erschöpfung","Hibbeligkeit","Lachen","Weinen","Hitze/Erröten","Kloß im Hals","Druck im Magen","Schwitzen","Zittern","Andere"];
+const NEED=["Ruhe","Pause","Bewegung","Struktur/Klarheit","Verständnis","Nähe","Abstand","Anerkennung","Hilfe","Schlaf/Essen"];
+const AFTER=[[-2,"viel schlechter"],[-1,"schlechter"],[0,"gleich"],[1,"besser"],[2,"viel besser"]];
+const AFT=Object.fromEntries(AFTER);
+const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const TOD=[["Morgen",5,11],["Mittag",11,14],["Nachmittag",14,18],["Abend",18,22],["Nacht",22,29]];
+const PRAISE=["Gespeichert. Gut, dass du hingeschaut hast.","Gespeichert. Hinschauen ist schon ein Schritt.","Gespeichert. Danke dir für den ehrlichen Blick.","Gespeichert. Das hilft dir, Muster zu erkennen."];
+const STAR=`<svg class="star" viewBox="0 0 24 24" aria-label="gemerkt"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
+const KEY="gefuehlstagebuch.v1",DKEY="gefuehlstagebuch.draft",TKEY="gefuehlstagebuch.trigs";
+
+/* ---------- Speicher ---------- */
+let storeOK=true;
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){storeOK=false;return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storeOK=false;return false}};
+let entries=load(KEY,[]);if(!Array.isArray(entries))entries=[];
+const ARRF=["trig","emo","body","needs","ctx","tq","src","help","worse"];
+const norm=x=>{for(const k of ARRF)x[k]=Array.isArray(x[k])?x[k]:x[k]?[].concat(x[k]):[];if(typeof x.int!=="number")x.int=+x.int||0;return x};
+entries=entries.filter(x=>x&&typeof x.ts==="string").map(norm);
+let customTrig=load(TKEY,[]);
+const CKEY="gefuehlstagebuch.cycle";
+let cyc=load(CKEY,{on:false,starts:[]});if(!Array.isArray(cyc.starts))cyc.starts=[];
+const DAYKEY="gefuehlstagebuch.days";
+let days=load(DAYKEY,{});if(typeof days!=="object"||Array.isArray(days)||!days)days={};
+const saveDays=()=>{if(!save(DAYKEY,days))toast("Speichern im Gerät nicht möglich")};
+const saveCyc=()=>{cyc.starts=[...new Set(cyc.starts)].sort();save(CKEY,cyc)};
+const persist=()=>{if(!save(KEY,entries))toast("Speichern im Gerät nicht möglich – bitte Sicherung exportieren")};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dLocal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dtLocal=d=>`${dLocal(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const parseDay=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtTime=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtDate=d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+const sod=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const weekStart=d=>{const x=sod(d);return addDays(x,-((x.getDay()+6)%7))};
+const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
+const dayLabel=d=>{const t=sod(new Date()),x=sod(d),diff=Math.round((t-x)/864e5);if(diff===0)return"Heute";if(diff===1)return"Gestern";return`${WD[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}${d.getFullYear()!==t.getFullYear()?" "+d.getFullYear():""}`};
+const todOf=d=>{let h=d.getHours();if(h<5)h+=24;return TOD.find(t=>h>=t[1]&&h<t[2])[0]};
+const emoName=(e,k)=>k==="andere"&&e.emoText?e.emoText:EM[k]?.n||k;
+const bodyList=e=>e.body.map(b=>b==="Andere"&&e.bodyText?e.bodyText:b);
+const fmt1=n=>n.toFixed(1).replace(".",",");
+const sorted=()=>[...entries].sort((a,b)=>b.ts.localeCompare(a.ts));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)};
+const count=(list,fn)=>{const m=new Map();for(const e of list)for(const k of fn(e))m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>b[1]-a[1])};
+const bars=(rows,max,fmtR)=>rows.length?`<div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r.label)}</span><span class="tr"><b style="width:${max?Math.max(3,r.v/max*100):0}%;${r.c?"background:"+r.c:""}"></b></span><span>${esc(fmtR(r))}</span></div>`).join("")}</div>`:`<p class="mute small">Noch keine Daten.</p>`;
+
+/* ---------- Zyklus ---------- */
+const cycLen=()=>{const st=cyc.starts.map(parseDay),d=[];for(let i=1;i<st.length;i++){const x=Math.round((st[i]-st[i-1])/864e5);if(x>=20&&x<=45)d.push(x)}return d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):28};
+const cycDay=ts=>{if(!cyc.on||!cyc.starts.length)return null;const d=sod(new Date(ts));let best=null;for(const s of cyc.starts){const x=parseDay(s);if(x<=d)best=x}if(!best)return null;const n=Math.round((d-best)/864e5)+1;return n<=45?n:null};
+const PHASES=["Periode","Follikelphase","Eisprung","Lutealphase","Vor der Periode"];
+const PHC={"Periode":"#d9637a","Follikelphase":"#6dba96","Eisprung":"#e0b100","Lutealphase":"#7a9eb5","Vor der Periode":"#8e6bb0"};
+const cycPhase=n=>{if(n==null)return null;const L=cycLen();if(n<=5)return"Periode";if(n>=L-4)return"Vor der Periode";if(n>=L-16&&n<=L-12)return"Eisprung";if(n<L-16)return"Follikelphase";return"Lutealphase"};
+const cycTxt=ts=>{const n=cycDay(ts);return n?`Zyklustag ${n} · ${cycPhase(n)}`:""};
+
+/* ---------- Tages-Check ---------- */
+const SLEEP=["schlecht","okay","gut"];
+const MED=[["ja","ja"],["nein","nein"],["keins","nehme keins"]];
+const EN=[["energy","morgens","#8fd0b2"],["energyM","mittags","#6dba96"],["energyA","abends","#3f9a76"]];
+const slotNow=()=>{const h=new Date().getHours();return h<11?0:h<17?1:2};
+const enAvg=d=>{const v=EN.map(([k])=>d[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const enDrop=d=>d.energy!=null&&d.energyA!=null?d.energy-d.energyA:null;
+const enTxt=d=>EN.map(([k])=>d[k]??"–").join(" → ");
+const enMini=d=>`<span class="enm" role="img" aria-label="Energie morgens ${d.energy??"–"}, mittags ${d.energyM??"–"}, abends ${d.energyA??"–"}">${EN.map(([k,,c])=>`<b style="height:${d[k]==null?0:Math.max(8,d[k]*10)}%;background:${c}"></b>`).join("")}</span>`;
+const MET=[...EN.map(([k,n,c])=>[k,"Energie "+n,"leer","voller Energie",c]),["stress","Druck von außen (Termine, Anforderungen, Menschen)","wenig","sehr viel","#e07b39"],["mask","Wie sehr musste ich mich zusammenreißen / maskieren?","gar nicht","den ganzen Tag","#8e6bb0"],["reg","Wie gut konnte ich mich regulieren?","gar nicht","sehr gut","#3a7a96"]];
+const dayOf=ts=>days[dLocal(new Date(ts))]||null;
+const hasDay=d=>!!d&&(d.sleep!=null||!!d.med||MET.some(m=>d[m[0]]!=null));
+const dayTxt=d=>{if(!hasDay(d))return"";const p=[];if(d.sleep!=null)p.push("Schlaf "+SLEEP[d.sleep]);if(d.med)p.push("Medikament "+(MED.find(m=>m[0]===d.med)||["",""])[1]);if(enAvg(d)!=null)p.push(`Energie ${enTxt(d)}`);if(d.stress!=null)p.push(`Druck von außen ${d.stress}/10`);if(d.mask!=null)p.push(`Maskieren ${d.mask}/10`);if(d.reg!=null)p.push(`Regulation ${d.reg}/10`);return p.join(" · ")};
+const lvl=v=>v==null?null:v<=3?"niedrig":v<=6?"mittel":"hoch";
+function dayCheck(key){
+  key=key||dLocal(new Date());const d=days[key]||(days[key]={});const dd=parseDay(key);
+  const seg=(id,opts,cur)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))" id="${id}">${opts.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${n}</button>`).join("")}</div>`;
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Tages-Check · ${esc(dayLabel(dd))}</h3><button class="btn link" id="dcDone">Fertig</button></div>
+  <p class="mute small" style="margin:2px 0 6px">Alles optional. Regulation kannst du auch abends nachtragen. Wird sofort gespeichert.</p>
+  <label class="lbl">Wie habe ich letzte Nacht geschlafen?</label>${seg("dcSleep",SLEEP.map((n,i)=>[i,n]),d.sleep)}
+  <label class="lbl">ADHS-Medikament genommen?</label>${seg("dcMed",MED,d.med)}
+  <p class="small" style="margin:18px 0 0;font-weight:600">Energie im Tagesverlauf</p><p class="mute small" style="margin:0">Trag ein, wann du daran denkst. Ein Wert reicht auch.</p>
+  ${MET.map(([k,n,lo,hi,c],i)=>`${i===3?`<p class="small" style="margin:18px 0 0;font-weight:600">Belastung und Regulation</p>`:""}<label class="lbl" for="dc_${k}">${n}${i<3&&i===slotNow()&&key===dLocal(new Date())?` <b style="color:var(--pri)">· jetzt</b>`:""}</label><div class="range"><div style="flex:1"><input type="range" min="0" max="10" step="1" id="dc_${k}" value="${d[k]??5}" style="width:100%;--rc:${c};--p:${(d[k]??5)*10}%;${d[k]==null?"opacity:.45":""}"><div class="scale"><span>${lo}</span><span>${hi}</span></div></div><div class="bigv" style="min-width:2.6em"><output class="big" id="dco_${k}" style="--rc:${c};font-size:30px">${d[k]??"–"}</output></div></div>`).join("")}`);
+  const upd=()=>{saveDays();render()};
+  sheet.querySelectorAll("#dcSleep button").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;d.sleep=d.sleep===v?null:v;sheet.querySelectorAll("#dcSleep button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.v===d.sleep)));upd()});
+  sheet.querySelectorAll("#dcMed button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;d.med=d.med===v?null:v;sheet.querySelectorAll("#dcMed button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===d.med)));upd()});
+  for(const [k] of MET){const r=$("#dc_"+k);r.addEventListener("input",()=>{d[k]=+r.value;r.style.opacity=1;r.style.setProperty("--p",d[k]*10+"%");$("#dco_"+k).textContent=d[k];upd()})}
+  $("#dcDone").onclick=()=>{closeSheet();toast(hasDay(d)?"Tages-Check gespeichert":"Kein Wert gesetzt")};
+}
+const mini=(v,c)=>v==null?`<span class="mute small">–</span>`:`<span class="mm"><span><b style="width:${v*10}%;background:${c}"></b></span>${v}</span>`;
+
+/* ---------- Sheet / Dialog ---------- */
+const ov=$("#ov"),sheet=$("#sheet");
+const openSheet=html=>{sheet.innerHTML=html;ov.classList.add("on");sheet.scrollTop=0};
+const closeSheet=()=>ov.classList.remove("on");
+ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
+const ask=(msg,okTxt)=>new Promise(res=>{openSheet(`<h3>${esc(msg)}</h3><div class="row" style="margin-top:16px"><button class="btn" id="aNo">Abbrechen</button><button class="btn warn" id="aYes">${esc(okTxt)}</button></div>`);$("#aNo").onclick=()=>{closeSheet();res(false)};$("#aYes").onclick=()=>{closeSheet();res(true)}});
+
+/* ---------- Formular ---------- */
+let f=null,editId=null,tsEdited=false;
+const blank=()=>({ts:dtLocal(new Date()),sit:"",ctx:[],trig:[],emo:[],emoText:"",int:5,ten:null,src:[],tq:[],en:null,body:[],bodyText:"",thoughts:"",needs:[],needsText:"",imp:null,pause:null,cope:null,react:"",help:[],helpText:"",worse:[],worseText:"",dur:null,after:null,afterText:""});
+const chipHTML=(items,sel,color)=>items.map(it=>{const [k,n,c]=Array.isArray(it)?it:[it,it];return`<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${sel.includes(k)}"${color&&c?` style="--c:${c}"`:""}>${color&&c?`<i style="background:${c}"></i>`:""}${esc(n)}</button>`}).join("");
+const allTrig=()=>[...TRIG,...customTrig.filter(t=>!TRIG.includes(t))];
+function drawForm(){
+  $("#cTrig").innerHTML=chipHTML([...allTrig(),...f.trig.filter(t=>!allTrig().includes(t))],f.trig);
+  $("#cEmo").innerHTML=chipHTML(EMO.filter(x=>x[0]!=="anspannung"||f.emo.includes("anspannung")),f.emo,true);
+  $("#cBody").innerHTML=chipHTML(BODY,f.body);
+  $("#cNeed").innerHTML=chipHTML(NEED,f.needs);
+  $("#cAfter").innerHTML=AFTER.map(([v,n])=>`<button type="button" data-k="${v}" aria-pressed="${f.after===v}">${n}</button>`).join("");
+  $("#cCtx").innerHTML=chipHTML([...CTX,...f.ctx.filter(t=>!CTX.includes(t))],f.ctx);
+  $("#cSrc").innerHTML=chipHTML(SRC,f.src);
+  $("#cHelp").innerHTML=chipHTML(HELP,f.help);
+  $("#cWorse").innerHTML=chipHTML(WORSE,f.worse);
+  const segH=(arr,cur)=>arr.map(([v,n])=>`<button type="button" data-k="${v}" aria-pressed="${cur===v}">${n}</button>`).join("");
+  $("#cImp").innerHTML=segH(IMP.slice(0,4),f.imp);$("#cCope").innerHTML=segH(COPE,f.cope);$("#cDur").innerHTML=segH(DUR,f.dur);
+  $("#emoText").hidden=!f.emo.includes("andere");$("#bodyText").hidden=!f.body.includes("Andere");
+  const d=new Date(f.ts);$("#whenTxt").textContent=`${dayLabel(d)}, ${fmtTime(d)} Uhr`;$("#whenCyc").textContent=cycTxt(f.ts);
+}
+function fillForm(){
+  for(const k of["sit","emoText","bodyText","thoughts","needsText","react","afterText","helpText","worseText"])$("#"+k).value=f[k]||"";
+  setInt(f.int);setTen(f.ten);setEn(f.en);$("#ts").value=f.ts;
+  $("#ts").hidden=!tsEdited&&!editId;
+  $("#moreA").open=!!(f.thoughts||f.needs.length||f.needsText);$("#moreC").open=!!(f.react||f.imp||f.pause||f.cope||openAfter);$("#moreB").open=!!(f.after!==null||f.afterText||f.help.length||f.helpText||f.worse.length||f.worseText||f.dur||openAfter);if(openAfter)setTimeout(()=>$("#moreC").scrollIntoView({block:"start"}),60);openAfter=false;$("#quickTip").hidden=!!editId;
+  $("#saveBtn").textContent=editId?"Änderungen speichern":"Eintrag speichern";
+  drawForm();
+}
+function startForm(entry){
+  editId=entry?entry.id:null;tsEdited=false;
+  const dr=!entry&&load(DKEY,null);
+  f=norm({...blank(),...(entry?JSON.parse(JSON.stringify(entry)):(dr&&dr.f?dr.f:{}))});if(f.imp==="held")f.imp=f.pause==="part"?"partly":"paused";
+  if(!entry&&!(dr&&dr.f))f.ts=dtLocal(new Date());
+  if(dr&&dr.f&&!entry){tsEdited=!!dr.tsEdited;if(!tsEdited)f.ts=dtLocal(new Date());$("#draftNote").innerHTML=`<div class="note row" style="justify-content:space-between">Entwurf wiederhergestellt <button type="button" class="btn link" id="drop">Verwerfen</button></div>`;$("#drop").onclick=()=>{save(DKEY,null);$("#draftNote").innerHTML="";f=blank();fillForm()}}
+  else $("#draftNote").innerHTML=entry?`<div class="note">Du bearbeitest einen Eintrag.</div>`:"";
+  fillForm();
+}
+const WORD=["keine","leicht","leicht","spürbar","spürbar","deutlich","deutlich","stark","stark","sehr stark","sehr stark"];
+const setInt=v=>{const r=$("#int");r.value=v;r.style.setProperty("--p",v*10+"%");const rc=`hsl(${152-14*v} 45% ${v>6?50:46}%)`;r.style.setProperty("--rc",rc);$("#intOut").style.setProperty("--rc",rc);calmUpd();$("#intOut").textContent=v;$("#intWord").textContent=WORD[v]};
+const TENW=v=>v<=1?"ruhig":v<=3?"eher ruhig":v<=5?"etwas angespannt":v<=7?"angespannt":v<=9?"stark angespannt":"am Limit";
+const ENW=v=>v<=1?"leer":v<=3?"wenig":v<=6?"mittel":v<=8?"gut":"voll";
+const tenCol=v=>`hsl(${195-17*v} 42% ${v>6?48:44}%)`,enCol=v=>`hsl(152 ${22+4*v}% ${58-2*v}%)`;
+const setSl=(id,v,col,word)=>{const r=$("#"+id),box=$("#"+id+"Box");box.classList.toggle("unset",v==null);const x=v??5;r.value=x;r.style.setProperty("--p",x*10+"%");const rc=v==null?"var(--line)":col(v);r.style.setProperty("--rc",rc);$("#"+id+"Out").style.setProperty("--rc",rc);$("#"+id+"Out").textContent=v??"–";$("#"+id+"Word").textContent=v==null?"schieben":word(v)};
+const setTen=v=>{setSl("ten",v,tenCol,TENW);calmUpd()},setEn=v=>setSl("en",v,enCol,ENW);
+const calmUpd=()=>{if(f)$("#calm").hidden=!(f.int>=7||(f.ten??0)>=8)};
+const saveDraft=()=>{if(!editId)save(DKEY,{f,tsEdited})};
+const toggle=(arr,k)=>{const i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1)};
+$("#form").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b)return;
+  const box=b.parentElement.id,k=b.dataset.k;
+  if(box==="cTrig")toggle(f.trig,k);else if(box==="cEmo")toggle(f.emo,k);else if(box==="cBody")toggle(f.body,k);else if(box==="cNeed")toggle(f.needs,k);
+  else if(box==="cCtx")toggle(f.ctx,k);else if(box==="cTq")toggle(f.tq,k);else if(box==="cSrc")toggle(f.src,k);else if(box==="cHelp")toggle(f.help,k);else if(box==="cWorse")toggle(f.worse,k);
+  else if(box==="cImp"){f.imp=f.imp===k?null:k;f.pause=IMP2PAUSE[f.imp]||null}else if(box==="cCope")f.cope=f.cope===k?null:k;
+  else if(box==="cDur"){const v=+k;f.dur=f.dur===v?null:v}
+  else if(box==="cAfter"){const v=+k;f.after=f.after===v?null:v}
+  drawForm();saveDraft();
+  if(box==="cEmo"&&k==="andere"&&f.emo.includes("andere"))$("#emoText").focus();
+  if(box==="cBody"&&k==="Andere"&&f.body.includes("Andere"))$("#bodyText").focus();
+});
+$("#form").addEventListener("input",e=>{
+  const id=e.target.id;
+  if(id==="int"){f.int=+e.target.value;setInt(f.int)}
+  else if(id==="ten"){f.ten=+e.target.value;setTen(f.ten)}
+  else if(id==="en"){f.en=+e.target.value;setEn(f.en)}
+  else if(id==="ts"){if(e.target.value){f.ts=e.target.value;tsEdited=true;drawForm()}}
+  else if(id in f)f[id]=e.target.value;
+  saveDraft();
+});
+$("#whenEdit").onclick=()=>{const t=$("#ts");t.hidden=!t.hidden;if(!t.hidden)t.focus()};
+const addTrig=()=>{const v=$("#trigNew").value.trim().slice(0,40);if(!v)return;if(!allTrig().includes(v)){customTrig.push(v);save(TKEY,customTrig)}if(!f.trig.includes(v))f.trig.push(v);$("#trigNew").value="";drawForm();saveDraft()};
+$("#trigAdd").onclick=addTrig;
+$("#trigNew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addTrig()}});
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!f.emo.length&&!f.sit.trim()){toast("Wähle mindestens ein Gefühl oder beschreibe kurz die Situation");return}
+  const rec={...f,sit:f.sit.trim()};
+  if(!editId&&!tsEdited)rec.ts=dtLocal(new Date());
+  if(editId){const i=entries.findIndex(x=>x.id===editId);if(i>=0)entries[i]={...entries[i],...rec}}
+  else entries.push({...rec,id:uid(),created:new Date().toISOString()});
+  if(rec.en!=null){const k=dLocal(new Date(rec.ts)),h=new Date(rec.ts).getHours(),sk=EN[h<11?0:h<17?1:2][0];const d=days[k]||(days[k]={});if(d[sk]==null){d[sk]=rec.en;saveDays()}}
+  persist();save(DKEY,null);toast(editId?"Änderungen gespeichert":PRAISE[Math.floor(Math.random()*PRAISE.length)]);
+  editId=null;f=null;location.hash="liste";
+});
+
+/* ---------- Runterfahren ---------- */
+let bT=null;
+function breathe(){
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Kurz runterfahren</h3><button class="btn link" id="bClose">Fertig</button></div>
+  <p class="mute small" style="margin:4px 0 0">Atme mit dem Kreis: ein, wenn er wächst, langsam aus, wenn er kleiner wird.</p>
+  <div class="breath"><i></i><b id="bTxt">Einatmen</b></div>
+  <p style="text-align:center;margin:0 0 14px" class="mute small" id="bLeft">noch 60 Sekunden</p>
+  <div class="card" style="margin:0"><h3 style="margin-bottom:4px">Schnelle Helfer</h3><ul class="help small"><li>Kaltes Wasser über Hände und Handgelenke</li><li>Bewegen: 10 Kniebeugen oder kurz raus an die Luft</li><li>5 Dinge sehen, 4 hören, 3 fühlen</li><li>Raum wechseln, bevor du antwortest</li></ul></div>`);
+  let t=0;clearInterval(bT);
+  bT=setInterval(()=>{t++;const ph=t%10;const el=$("#bTxt");if(!el){clearInterval(bT);return}el.textContent=ph<4?"Einatmen":"Ausatmen";const left=60-t;$("#bLeft").textContent=left>0?`noch ${left} Sekunden`:"Gut gemacht. Wie fühlst du dich jetzt?";if(left<=0)clearInterval(bT)},1000);
+  $("#bClose").onclick=()=>{clearInterval(bT);closeSheet()};
+}
+$("#calmBtn").onclick=breathe;
+
+/* ---------- Liste ---------- */
+const entryCard=e=>{const d=new Date(e.ts);const emo=e.emo.map(k=>`<span class="pill"><i style="background:${EM[k]?.c||"#999"}"></i>${esc(emoName(e,k))}</span>`).join("");
+  const dots=Array.from({length:10},(_,i)=>`<i class="${i<e.int?"f":""}"></i>`).join("");
+  return`<button class="card entry" data-id="${esc(e.id)}" style="--ec:${EM[e.emo[0]]?.c||"var(--mint)"}"><div class="top"><b>${fmtTime(d)} Uhr ${e.mark?STAR:""}${cycDay(e.ts)?` <span class="cyc" style="--pc:${PHC[cycPhase(cycDay(e.ts))]}">ZT ${cycDay(e.ts)}</span>`:""}</b><span class="dots" role="img" aria-label="Intensität ${e.int} von 10">${dots}</span></div>
+  ${emo?`<div class="pills">${emo}</div>`:""}${e.sit?`<div class="clip">${esc(e.sit)}</div>`:""}
+  ${e.trig.length||e.ctx.length?`<div class="pills">${e.ctx.map(t=>`<span class="tag t2">${esc(t)}</span>`).join("")}${e.trig.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+  ${e.ten!=null||e.en!=null||e.imp==="acted"||e.pause==="yes"||e.pause==="part"?`<div class="tags">${e.ten!=null?`<span class="mm small" style="font-weight:500">Anspannung <span><b style="width:${e.ten*10}%;background:${tenCol(e.ten)}"></b></span>${e.ten}</span>`:""}${e.en!=null?`<span class="mm small" style="font-weight:500">Energie <span><b style="width:${e.en*10}%;background:${enCol(e.en)}"></b></span>${e.en}</span>`:""}${e.imp==="acted"?`<span class="tag imp">Impuls nachgegeben</span>`:""}${e.pause==="yes"?`<span class="tag pau">Pause geschafft</span>`:e.pause==="part"?`<span class="tag pau">teilweise gebremst</span>`:""}</div>`:""}${e.after==null&&!e.react&&!e.imp&&!e.demo&&Date.now()-new Date(e.ts)<7*864e5?`<div style="margin-top:8px"><span class="todo">Danach noch ergänzen</span></div>`:""}</button>`};
+function drawList(){
+  const q=$("#q").value.trim().toLowerCase();
+  let list=sorted();
+  if(q)list=list.filter(e=>[e.sit,e.thoughts,e.react,e.afterText,e.needsText,e.emoText,e.bodyText,e.helpText,e.worseText,...e.ctx,...e.tq,...e.src.map(k=>SRCN[k]||k),...e.help,...e.worse,...e.trig,...e.emo.map(k=>EM[k]?.n),...e.body,...e.needs].join(" ").toLowerCase().includes(q));
+  $("#listTools").hidden=!entries.length;
+  const demo=entries.some(e=>e.demo);
+  let html=!storeOK?`<div class="note">Der Browser-Speicher ist in dieser Ansicht nicht verfügbar. Einträge gehen beim Schließen verloren – nutze „Sicherung speichern“.</div>`:"";
+  const t=new Date(),hr=t.getHours();if(entries.length&&!q)html+=`<div class="hello"><h2>${hr<11?"Guten Morgen":hr<18?"Hallo":"Guten Abend"}</h2><p>${WD[t.getDay()]}, ${t.getDate()}. ${MON[t.getMonth()]}${cycDay(t)?` · Zyklustag ${cycDay(t)}`:""}</p></div>`;
+  if(cyc.on&&!cyc.starts.includes(dLocal(t))&&(!cycDay(t)||cycDay(t)>=cycLen()-5))html+=`<div class="note row" style="justify-content:space-between"><span>Hat deine Periode heute begonnen?</span><button class="btn link" id="perToday" style="min-height:36px;padding:0">Ja, heute</button></div>`;
+  if(entries.length||hasDay(days[dLocal(t)])){const td=days[dLocal(t)];html+=hasDay(td)?`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between"><b>Tages-Check heute</b><span class="small" style="color:var(--pri)">ändern</span></div><div class="dgrid">${td.sleep!=null?`<span>Schlaf <b>${SLEEP[td.sleep]}</b></span>`:""}${enAvg(td)!=null?`<span>Energie ${enMini(td)} <b>${enTxt(td)}</b></span>`:""}${td.stress!=null?`<span>Druck ${mini(td.stress,"#e07b39")}</span>`:""}${td.mask!=null?`<span>Maskieren ${mini(td.mask,"#8e6bb0")}</span>`:""}${td.reg!=null?`<span>Regulation ${mini(td.reg,"#3a7a96")}</span>`:""}</div>${td[EN[slotNow()][0]]==null?`<p class="small mute" style="margin:8px 0 0">Wie ist deine Energie jetzt am ${["Morgen","Mittag","Abend"][slotNow()]}?</p>`:td.reg==null&&slotNow()===2?`<p class="small mute" style="margin:8px 0 0">Wie gut konntest du dich heute regulieren?</p>`:""}</button>`:`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Tages-Check</b><br><span class="small mute">Schlaf, Energie, Druck, Regulation · 30 Sekunden</span></span><span class="btn pri" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Los</span></div></button>`}
+  if(demo)html+=`<div class="note">Du siehst Beispieldaten. Entfernen kannst du sie unter Export → Daten verwalten.</div>`;
+  if(!entries.length)html+=`<div class="empty card"><img src="logo-mark-lg.png" alt="Dajana Logo" style="width:130px;height:auto;display:block;margin:0 auto 6px"><h2>Willkommen</h2><p class="mute">Halte fest, was dich gerade bewegt. Ein Eintrag dauert etwa zwei Minuten – nur Gefühl und Stärke reichen auch.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#neu" style="text-decoration:none;display:grid;place-items:center;flex:1 1 140px">Ersten Eintrag anlegen</a><button class="btn" id="demoEmpty">Beispiele ansehen</button></div><p class="small mute" style="margin:14px 0 0">Schon Einträge woanders, z. B. in Safari? <a href="#export" style="color:var(--pri)">Sicherung laden</a></p></div>`;
+  else if(!list.length)html+=`<p class="mute" style="text-align:center;margin-top:24px">Keine Treffer.</p>`;
+  let last="";
+  for(const e of list){const d=new Date(e.ts),k=dLocal(d);if(k!==last){html+=`<div class="day">${esc(dayLabel(d))}</div>`;last=k}html+=entryCard(e)}
+  $("#list").innerHTML=html;
+  const de=$("#demoEmpty");if(de)de.onclick=loadDemo;
+  const pt=$("#perToday");if(pt)pt.onclick=periodToday;
+  const dop=$("#dayOpen");if(dop)dop.onclick=()=>dayCheck();
+}
+$("#q").addEventListener("input",drawList);
+document.addEventListener("click",e=>{const c=e.target.closest(".entry");if(c)showEntry(c.dataset.id)});
+function showEntry(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;const d=new Date(e.ts);
+  const rows=[["Zyklus",cycTxt(e.ts)],["Tagesform",dayTxt(dayOf(e.ts))],["Situation",e.sit],["Zusammenhang",e.ctx.join(", ")],["Auslöser",e.trig.join(", ")],["Gefühle",e.emo.map(k=>emoName(e,k)).join(", ")],["Intensität",e.int+" / 10"],["Grundanspannung",e.ten!=null?`${e.ten} / 10 · ${TENW(e.ten)}`:""],["Anspannung kommt",e.src.map(k=>SRCN[k]||k).join(", ")],["Zustand",e.tq.join(", ")],["Energie",e.en!=null?e.en+" / 10":""],["Körper",bodyList(e).join(", ")],["Gedanken",e.thoughts],["Bedürfnisse",[...e.needs,e.needsText].filter(Boolean).join(", ")],["Impuls",lab(IMP,e.imp)],["Pause geschafft",e.imp==="held"||!e.imp?lab(PAUSE,e.pause):""],["Umgang",lab(COPE,e.cope)],["Reaktion",e.react],["Hat geholfen",[...e.help,e.helpText].filter(Boolean).join(", ")],["Hat verschlimmert",[...e.worse,e.worseText].filter(Boolean).join(", ")],["Wieder runter nach",lab(DUR,e.dur)],["Danach",[e.after!=null?AFT[e.after]:"",e.afterText].filter(Boolean).join(" – ")]].filter(r=>r[1]);
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(dayLabel(d))}, ${fmtTime(d)} Uhr</h3><button class="btn link" id="shClose">Schließen</button></div>
+  <dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  <div class="row" style="margin-top:20px"><button class="btn" id="shMark">${e.mark?STAR+" Gemerkt für die Therapie":"Für die Therapie merken"}</button>${e.after==null&&!e.react&&!e.imp?`<button class="btn pri" id="shAfter">Umgang &amp; Danach ergänzen</button>`:""}</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="shEdit">Bearbeiten</button><button class="btn warn" id="shDel">Löschen</button></div>`);
+  $("#shMark").onclick=()=>{e.mark=!e.mark;persist();render();showEntry(id);toast(e.mark?"Für die Therapie gemerkt":"Markierung entfernt")};
+  if($("#shAfter"))$("#shAfter").onclick=()=>{closeSheet();pendingEdit=e;openAfter=true;location.hash="neu";if(curView==="neu")route()};
+  $("#shClose").onclick=closeSheet;
+  $("#shEdit").onclick=()=>{closeSheet();pendingEdit=e;location.hash="neu";if(curView==="neu")route()};
+  $("#shDel").onclick=async()=>{if(await ask("Diesen Eintrag wirklich löschen?","Löschen")){entries=entries.filter(x=>x.id!==id);persist();toast("Eintrag gelöscht");render()}};
+}
+let pendingEdit=null,openAfter=false;
+
+/* ---------- Analyse ---------- */
+const enOf=e=>{if(e.en!=null)return e.en;const d=dayOf(e.ts);if(!d)return null;const h=new Date(e.ts).getHours();return d[EN[h<11?0:h<17?1:2][0]]??null};
+const pct=v=>Math.round(v)+" %";
+function scatter(a){
+  const pts=a.withT,W=330,H=250,L=30,B=30,T=8,R=8,x=v=>L+v*(W-L-R)/10,y=v=>H-B-v*(H-B-T)/10;
+  const jit=(id,i)=>{let h=0;for(const c of String(id)+i)h=(h*31+c.charCodeAt(0))|0;return((h&1023)/1023-.5)*0.5};
+  let g=`<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Streudiagramm: Gefühlsstärke gegen Grundanspannung, ${pts.length} Einträge">`;
+  g+=`<rect x="${x(5)}" y="${y(10)}" width="${x(10)-x(5)}" height="${y(5)-y(10)}" rx="8" style="fill:color-mix(in srgb,#e07b39 10%,transparent)"/>`;
+  g+=`<rect x="${x(0)}" y="${y(10)}" width="${x(5)-x(0)}" height="${y(5)-y(10)}" rx="8" style="fill:color-mix(in srgb,#d9637a 7%,transparent)"/>`;
+  g+=`<rect x="${x(0)}" y="${y(5)}" width="${x(5)-x(0)}" height="${y(0)-y(5)}" rx="8" style="fill:var(--soft);opacity:.6"/>`;
+  for(const v of[0,5,10]){g+=`<line x1="${x(v)}" y1="${y(0)}" x2="${x(v)}" y2="${y(10)}" style="stroke:var(--line)"/><line x1="${x(0)}" y1="${y(v)}" x2="${x(10)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${x(v)}" y="${H-B+13}" text-anchor="middle">${v}</text><text x="${L-6}" y="${y(v)+3}" text-anchor="end">${v}</text>`}
+  g+=`<text x="${x(0)+6}" y="${y(10)+13}">ruhig · starkes Gefühl</text><text x="${x(10)-6}" y="${y(10)+13}" text-anchor="end">angespannt · starkes Gefühl</text><text x="${x(0)+6}" y="${y(0)-6}">ruhig · mild</text><text x="${x(10)-6}" y="${y(0)-6}" text-anchor="end">angespannt · mild</text>`;
+  g+=`<text x="${(x(0)+x(10))/2}" y="${H-2}" text-anchor="middle" style="fill:var(--ink);font-weight:600">Grundanspannung →</text><text transform="translate(9 ${(y(0)+y(10))/2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-weight:600">Gefühlsstärke →</text>`;
+  pts.forEach((e,i)=>{const c=EM[e.emo[0]]?.c||"#8a96a0";g+=`<circle cx="${x(Math.min(10,Math.max(0,e.ten+jit(e.id,1))))}" cy="${y(Math.min(10,Math.max(0,e.int+jit(e.id,2))))}" r="6.5" style="fill:${c};fill-opacity:.82;stroke:${e.imp==="acted"?"var(--ink)":"var(--card)"};stroke-width:${e.imp==="acted"?2:1.5}"><title>${esc(fmtDate(new Date(e.ts)))}: ${esc(e.emo.map(k=>emoName(e,k)).join(", "))} · Gefühl ${e.int}, Anspannung ${e.ten}</title></circle>`});
+  return g+`</svg>`;
+}
+function analyse(list){
+  const n=list.length;
+  const emo=count(list,e=>e.emo).map(([k,v])=>{const sub=list.filter(e=>e.emo.includes(k));return{k,label:EM[k]?.n||k,v,c:EM[k]?.c,avg:sub.reduce((s,e)=>s+e.int,0)/sub.length}});
+  const trig=count(list,e=>e.trig).map(([k,v])=>({label:k,v,avg:list.filter(e=>e.trig.includes(k)).reduce((s,e,_,a)=>s+e.int/a.length,0)}));
+  const body=count(list,e=>e.body.filter(b=>b!=="Andere")).map(([k,v])=>({label:k,v}));
+  const pairs=count(list,e=>e.trig.flatMap(t=>e.emo.map(m=>t+"\u0001"+m))).filter(p=>p[1]>=2).map(([k,v])=>{const[t,m]=k.split("\u0001");return{label:`${t} → ${EM[m]?.n||m}`,v,c:EM[m]?.c}});
+  const tod=TOD.map(([name])=>{const sub=list.filter(e=>todOf(new Date(e.ts))===name);return{label:name,v:sub.length,avg:sub.length?sub.reduce((s,e)=>s+e.int,0)/sub.length:0}});
+  const wd=[1,2,3,4,5,6,0].map(i=>{const sub=list.filter(e=>new Date(e.ts).getDay()===i);return{label:WD[i],v:sub.length,avg:sub.length?sub.reduce((s,e)=>s+e.int,0)/sub.length:0}});
+  const withAfter=list.filter(e=>e.after!=null);
+  const after=AFTER.map(([v,n])=>({label:n,v:withAfter.filter(e=>e.after===v).length}));
+  const avg=n?list.reduce((s,e)=>s+e.int,0)/n:0;
+  const helpful=list.filter(e=>e.after>0&&e.react).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const withC=list.filter(e=>cycDay(e.ts));
+  const phase=PHASES.map(ph=>{const sub=withC.filter(e=>cycPhase(cycDay(e.ts))===ph);return{label:ph,v:sub.length,c:PHC[ph],avg:sub.length?sub.reduce((s,e)=>s+e.int,0)/sub.length:0,top:count(sub,e=>e.emo)[0]}});
+  const grp=(fn,names)=>names.map(nm=>{const sub=list.filter(e=>{const d=dayOf(e.ts);return d&&fn(d)===nm});return{label:nm,v:sub.length?sub.reduce((s,e)=>s+e.int,0)/sub.length:0,cnt:sub.length}});
+  const cmp={sleep:grp(d=>d.sleep==null?null:SLEEP[d.sleep],SLEEP),med:grp(d=>d.med==="ja"?"mit Medikament":d.med==="nein"?"ohne Medikament":null,["mit Medikament","ohne Medikament"]),stress:grp(d=>lvl(d.stress),["niedrig","mittel","hoch"]),energy:grp(d=>lvl(enAvg(d)==null?null:Math.round(enAvg(d))),["niedrig","mittel","hoch"]),drop:grp(d=>enDrop(d)==null?null:enDrop(d)>=4?"starker Abfall":"wenig Abfall",["wenig Abfall","starker Abfall"]),dropEve:(()=>{const ev=list.filter(e=>new Date(e.ts).getHours()>=17);const g=nm=>{const sub=ev.filter(e=>{const d=dayOf(e.ts);return d&&enDrop(d)!=null&&(enDrop(d)>=4?"starker Abfall":"wenig Abfall")===nm});return{label:nm,v:sub.length?sub.reduce((s,e)=>s+e.int,0)/sub.length:0,cnt:sub.length}};return[g("wenig Abfall"),g("starker Abfall")]})(),reg:grp(d=>lvl(d.reg),["niedrig","mittel","hoch"])};
+  const avgI=l=>l.length?l.reduce((s,e)=>s+e.int,0)/l.length:0;
+  const LV=["niedrig (0–3)","mittel (4–6)","hoch (7–10)"],lv=v=>v==null?null:LV[v<=3?0:v<=6?1:2];
+  const byLv=fn=>LV.map(nm=>{const sub=list.filter(e=>lv(fn(e))===nm);return{label:nm,v:avgI(sub),cnt:sub.length,sub}});
+  const withT=list.filter(e=>e.ten!=null);
+  const tenG=byLv(e=>e.ten);
+  const withE=list.filter(e=>enOf(e)!=null);
+  const enG=byLv(enOf);
+  const irr=e=>e.tq.includes("reizbar")||e.tq.includes("überreizt")||e.emo.some(k=>["wut","aerger","frust"].includes(k));
+  const irrG=enG.map(g=>({label:g.label,v:g.cnt?g.sub.filter(irr).length/g.cnt*100:0,cnt:g.cnt}));
+  const hot=(keys)=>{const m=new Map();for(const e of list)for(const k of keys(e)){const r=m.get(k)||{label:k,n:0,hi:0,s:0};r.n++;r.s+=e.int;if(e.int>=8)r.hi++;m.set(k,r)}return[...m.values()].filter(r=>r.n>=2).map(r=>({...r,v:r.hi/r.n*100,avg:r.s/r.n})).sort((a,b)=>b.v-a.v||b.avg-a.avg)};
+  const hotT=hot(e=>e.trig),hotC=hot(ctxOf);
+  const ctx=count(list,ctxOf).map(([k,v])=>({label:k,v,avg:avgI(list.filter(e=>ctxOf(e).includes(k)))}));
+  const withI=list.filter(e=>e.imp);
+  const imp=IMP.map(([k,n])=>({k,label:n,v:withI.filter(e=>e.imp===k).length}));
+  const actRate=keys=>{const m=new Map();for(const e of withI)for(const k of keys(e)){const r=m.get(k)||{label:k,n:0,a:0};r.n++;if(e.imp==="acted")r.a++;m.set(k,r)}return[...m.values()].filter(r=>r.n>=2&&r.a).map(r=>({...r,v:r.a/r.n*100})).sort((a,b)=>b.v-a.v||b.n-a.n)};
+  const actT=actRate(e=>[...e.trig,...ctxOf(e)]);
+  const withP=list.filter(e=>e.pause);
+  const pauseG=LV.map(nm=>{const sub=withP.filter(e=>lv(e.ten)===nm);return{label:nm,v:sub.length?sub.filter(e=>e.pause!=="no").length/sub.length*100:0,cnt:sub.length}});
+  const helpC=count(list,e=>e.help).map(([k,v])=>{const sub=list.filter(e=>e.help.includes(k)&&e.after!=null);return{label:k,v,aft:sub.length?sub.reduce((s,e)=>s+e.after,0)/sub.length:null}});
+  const worseC=count(list,e=>e.worse).map(([k,v])=>({label:k,v,c:"#e07b39"}));
+  const withD=list.filter(e=>e.dur);
+  const dur=DUR.map(([k,n])=>({label:n,v:withD.filter(e=>e.dur===k).length}));
+  const durMed=sub=>{const x=sub.map(e=>e.dur).sort((a,b)=>a-b);return x.length?lab(DUR,x[Math.floor((x.length-1)/2)]):null};
+  const durT={lo:durMed(withD.filter(e=>e.ten!=null&&e.ten<=3)),hi:durMed(withD.filter(e=>e.ten!=null&&e.ten>=7)),nlo:withD.filter(e=>e.ten!=null&&e.ten<=3).length,nhi:withD.filter(e=>e.ten!=null&&e.ten>=7).length};
+  const avgT=l=>l.length?l.reduce((s,e)=>s+e.ten,0)/l.length:0;
+  const withS=list.filter(e=>e.src.length);
+  const src=SRC.map(([k,n])=>{const sub=withS.filter(e=>e.src.includes(k));const st=sub.filter(e=>e.ten!=null);return{k,label:n,v:sub.length,avgT:st.length?avgT(st):null}}).filter(r=>r.v).sort((a,b)=>b.v-a.v);
+  const tenByDay=(fn)=>LV.map(nm=>{const sub=withT.filter(e=>{const d=dayOf(e.ts);return d&&lv(fn(d))===nm});return{label:nm,v:avgT(sub),cnt:sub.length}});
+  const tenStress=tenByDay(d=>d.stress),tenMask=tenByDay(d=>d.mask);
+  const dk=[...new Set(list.map(e=>dLocal(new Date(e.ts))))].map(k=>days[k]).filter(d=>d&&d.mask!=null&&enDrop(d)!=null);
+  const maskDrop=LV.map(nm=>{const sub=dk.filter(d=>lv(d.mask)===nm);return{label:nm,v:sub.length?sub.reduce((s,d)=>s+enDrop(d),0)/sub.length:0,cnt:sub.length}});
+  const avgTen=withT.length?withT.reduce((s,e)=>s+e.ten,0)/withT.length:null;
+  return{n,emo,trig,body,pairs,tod,wd,after,withAfter,avg,helpful,withC,phase,cmp,withT,tenG,withE,enG,irrG,hotT,hotC,ctx,withI,imp,actT,withP,pauseG,helpC,worseC,withD,dur,durT,avgTen,list,withS,src,tenStress,tenMask,maskDrop};
+}
+function observations(a,prev){
+  const o=[];if(!a.n)return o;
+  if(a.emo[0])o.push(`Am häufigsten notiert: <b>${esc(a.emo[0].label)}</b> (${a.emo[0].v}×, Ø Intensität ${fmt1(a.emo[0].avg)}).`);
+  if(a.trig[0])o.push(`Häufigster Auslöser: <b>${esc(a.trig[0].label)}</b> (${a.trig[0].v}×).`);
+  if(a.pairs[0])o.push(`Wiederkehrende Verbindung: <b>${esc(a.pairs[0].label)}</b> (${a.pairs[0].v}×).`);
+  const strong=a.tod.filter(t=>t.v>=2).sort((x,y)=>y.avg-x.avg)[0];
+  if(strong)o.push(`Die stärksten Gefühle lagen eher am <b>${strong.label}</b> (Ø ${fmt1(strong.avg)}).`);
+  {const ph=a.phase.filter(p=>p.v>=2).sort((x,y)=>y.avg-x.avg)[0];if(ph&&a.withC.length>=4)o.push(`Im Zyklus waren die Gefühle am stärksten in der Phase <b>${ph.label}</b> (Ø ${fmt1(ph.avg)}).`)}
+  {const c=a.cmp.sleep,b=c[0],g=c[2];if(b.cnt&&g.cnt&&Math.abs(b.v-g.v)>=0.5)o.push(`Nach <b>schlechtem Schlaf</b> waren deine Gefühle im Schnitt ${b.v>g.v?"stärker":"schwächer"} (Ø ${fmt1(b.v)} statt ${fmt1(g.v)}).`)}
+  {const c=a.cmp.dropEve;if(c[0].cnt&&c[1].cnt&&c[1].v-c[0].v>=0.5)o.push(`Wenn deine <b>Energie bis abends stark abfiel</b>, waren deine Gefühle abends stärker (Ø ${fmt1(c[1].v)} statt ${fmt1(c[0].v)}).`)}
+  {const c=a.cmp.stress,lo=c[0].cnt?c[0]:c[1],hi=c[2];if(hi.cnt&&lo.cnt&&hi.v-lo.v>=0.5)o.push(`An Tagen mit <b>viel Druck von außen</b> waren deine Gefühle intensiver (Ø ${fmt1(hi.v)} statt ${fmt1(lo.v)}).`)}
+  {const c=a.cmp.med;if(c[0].cnt&&c[1].cnt&&Math.abs(c[0].v-c[1].v)>=0.5)o.push(`<b>Ohne Medikament</b> lag die Intensität bei Ø ${fmt1(c[1].v)}, mit bei Ø ${fmt1(c[0].v)}.`)}
+  {const g=a.tenG,lo=g[0].cnt?g[0]:g[1],hi=g[2];if(hi.cnt>=2&&lo.cnt>=2&&lo!==hi&&Math.abs(hi.v-lo.v)>=0.5)o.push(`Bei <b>hoher Grundanspannung</b> waren deine Gefühle im Schnitt ${hi.v>lo.v?"stärker":"schwächer"} (Ø ${fmt1(hi.v)} statt ${fmt1(lo.v)}).`)}
+  {const g=a.irrG;if(g[0].cnt>=2&&g[2].cnt>=2&&g[0].v-g[2].v>=15)o.push(`Bei <b>wenig Energie</b> kamen Ärger, Wut, Frust oder Reizbarkeit öfter vor (${pct(g[0].v)} statt ${pct(g[2].v)} der Einträge).`)}
+  {const p=a.withP.filter(e=>e.pause!=="no").length;if(a.withP.length)o.push(`In ${p} von ${a.withP.length} Situationen konntest du zumindest ein bisschen <b>Pause</b> zwischen Gefühl und Handlung schaffen.`)}
+  if(a.src[0]&&a.src[0].v>=2)o.push(`Deine Anspannung kam am häufigsten: <b>${esc(a.src[0].label)}</b> (${a.src[0].v}×).`);
+  {const g=a.tenStress;if(g[0].cnt>=2&&g[0].v>=6)o.push(`Auch an Tagen mit <b>wenig Druck von außen</b> war deine Grundanspannung hoch (Ø ${fmt1(g[0].v)}). Sie scheint eher von innen zu kommen.`)}
+  {const g=a.maskDrop;if(g[0].cnt>=2&&g[2].cnt>=2&&g[2].v-g[0].v>=1.5)o.push(`An Tagen mit <b>viel Maskieren</b> fiel deine Energie bis abends stärker ab (Ø −${fmt1(g[2].v)} statt −${fmt1(Math.max(0,g[0].v))}).`)}
+  if(a.helpC[0])o.push(`Am häufigsten geholfen hat dir: <b>${esc(a.helpC[0].label)}</b> (${a.helpC[0].v}×).`);
+  if(a.body[0])o.push(`Häufigste Körperreaktion: <b>${esc(a.body[0].label)}</b> (${a.body[0].v}×).`);
+  if(prev&&prev.n){const d=a.avg-prev.avg;if(Math.abs(d)>=0.5)o.push(`Die durchschnittliche Intensität war ${d>0?"höher":"niedriger"} als in der Vorwoche (${fmt1(a.avg)} statt ${fmt1(prev.avg)}).`)}
+  if(a.withAfter.length){const b=a.withAfter.filter(e=>e.after>0).length;o.push(`Nach ${b} von ${a.withAfter.length} Situationen ging es dir danach besser.`)}
+  return o;
+}
+const inRange=(from,to)=>entries.filter(e=>{const d=new Date(e.ts);return d>=from&&d<to});
+
+/* ---------- Woche ---------- */
+let wk=weekStart(new Date());
+function drawWeek(){
+  const end=addDays(wk,7),list=inRange(wk,end),a=analyse(list),prev=analyse(inRange(addDays(wk,-7),wk));
+  $("#wTitle").textContent=`KW ${isoWeek(wk)}${sod(new Date())>=wk&&sod(new Date())<end?" · diese Woche":""}`;
+  $("#wRange").textContent=`${fmtDate(wk)} – ${fmtDate(addDays(wk,6))}`;
+  $("#wNext").disabled=end>new Date();$("#wNext").style.opacity=end>new Date()?.35:1;
+  let h=`<div class="kpis"><div class="kpi"><b>${a.n}</b><span>Einträge</span></div><div class="kpi"><b>${a.n?fmt1(a.avg):"–"}</b><span>Ø Intensität</span></div><div class="kpi"><b>${a.avgTen!=null?fmt1(a.avgTen):a.emo[0]?esc(a.emo[0].label.split(" ").pop()):"–"}</b><span>${a.avgTen!=null?"Ø Anspannung":"häufigstes Gefühl"}</span></div></div>`;
+  // Zeitleiste
+  const axis=[6,12,18,24];
+  h+=`<div class="card"><h3>Wann tauchten welche Gefühle auf?</h3><div class="tl">`;
+  for(let i=0;i<7;i++){const day=addDays(wk,i),de=list.filter(e=>dLocal(new Date(e.ts))===dLocal(day));
+    const zd=cycDay(day);h+=`<span class="small mute" style="line-height:1.1">${WD[day.getDay()].slice(0,2)}${zd?`<br><span class="cyc" style="--pc:${PHC[cycPhase(zd)]}">${zd}</span>`:""}</span><div class="lane" role="img" aria-label="${WD[day.getDay()]}: ${de.length} Einträge">${de.map(e=>{const d=new Date(e.ts),x=(d.getHours()+d.getMinutes()/60)/24*100,s=10+e.int*1.6,c=EM[e.emo[0]]?.c||"#8a96a0";return`<i style="left:${x}%;width:${s}px;height:${s}px;background:${c}" title="${fmtTime(d)} ${esc(e.emo.map(k=>emoName(e,k)).join(", "))}"></i>`}).join("")}</div>`}
+  h+=`<span></span><div class="ax">${axis.map(t=>`<span style="left:${t/24*100}%">${t}</span>`).join("")}</div></div><p class="mute small" style="margin:10px 0 0">Punktgröße = Intensität, Farbe = erstes gewähltes Gefühl.</p></div>`;
+  if(a.n){
+    const tot=a.emo.reduce((s,e)=>s+e.v,0);
+    h+=`<div class="card"><h3>Gefühlsmischung</h3><div class="stack-bar">${a.emo.map(e=>`<span style="width:${e.v/tot*100}%;background:${e.c}"></span>`).join("")}</div><div class="legend">${a.emo.map(e=>`<span><i style="background:${e.c}"></i>${esc(e.label)} ${e.v}</span>`).join("")}</div></div>`;
+    h+=`<div class="card"><h3>Beobachtungen dieser Woche</h3><ul class="obs">${observations(a,prev).map(o=>`<li>${o}</li>`).join("")}</ul><p class="mute small" style="margin:12px 0 0">Automatisch gezählte Häufungen – Hinweise zum Nachdenken, keine Bewertung.</p></div>`;
+    if(a.trig.length)h+=`<div class="card"><h3>Auslöser</h3>${bars(a.trig.slice(0,6),a.trig[0].v,r=>r.v+"×")}</div>`;
+  }else h+=`<div class="card empty"><p class="mute">In dieser Woche gibt es noch keine Einträge.</p></div>`;
+  {const ks=[...Array(7)].map((_,i)=>dLocal(addDays(wk,i)));if(ks.some(k=>hasDay(days[k]))){
+    h+=`<div class="card"><h3>Tagesform dieser Woche</h3><div class="tf"><span></span><span>Schlaf</span><span>Energie</span><span>Druck</span><span>Regulation</span>${ks.map(k=>{const d=days[k]||{},dd=parseDay(k);return`<button class="tfd" data-day="${k}">${WD[dd.getDay()].slice(0,2)}</button><span>${d.sleep!=null?SLEEP[d.sleep]:"–"}</span><span>${enAvg(d)!=null?`${enMini(d)} <span class="small">${enDrop(d)!=null?(enDrop(d)>0?"−":"+")+Math.abs(enDrop(d)):""}</span>`:"–"}</span><span>${mini(d.stress,"#e07b39")}</span><span>${mini(d.reg,"#3a7a96")}</span>`}).join("")}</div><p class="mute small" style="margin:10px 0 0">Energie: morgens, mittags, abends. Die Zahl zeigt, wie viel sie bis abends gefallen ist. Tippe auf einen Tag, um seinen Check nachzutragen.</p></div>`}
+  }
+  $("#week").innerHTML=h;
+}
+$("#wPrev").onclick=()=>{wk=addDays(wk,-7);drawWeek()};
+$("#wNext").onclick=()=>{if(addDays(wk,7)<=new Date()){wk=addDays(wk,7);drawWeek()}};
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b)dayCheck(b.dataset.day)});
+/* ---------- Auswertung ---------- */
+const PER=[["30","30 Tage"],["90","90 Tage"],["all","Alles"]];let per="30",statsOpen=false;
+function drawStats(){
+  $("#period").innerHTML=PER.map(([k,n])=>`<button class="chip" data-p="${k}" aria-pressed="${per===k}">${n}</button>`).join("");
+  const from=per==="all"?new Date(0):addDays(sod(new Date()),-(+per-1));
+  const a=analyse(inRange(from,addDays(sod(new Date()),1)));
+  if(!a.n){$("#stats").innerHTML=`<div class="card empty"><p class="mute">Für diesen Zeitraum gibt es noch keine Einträge.</p></div>`;return}
+  let h=`<div class="kpis"><div class="kpi"><b>${a.n}</b><span>Einträge</span></div><div class="kpi"><b>${fmt1(a.avg)}</b><span>Ø Intensität</span></div><div class="kpi"><b>${a.withAfter.length?Math.round(a.withAfter.filter(e=>e.after>0).length/a.withAfter.length*100)+" %":"–"}</b><span>danach besser</span></div></div>`;
+  // 1) Gefühl und Grundanspannung
+  if(a.withT.length>=3){const q=[[0,5,5,11],[5,11,5,11],[0,5,0,5],[5,11,0,5]].map(([t0,t1,i0,i1])=>a.withT.filter(e=>e.ten>=t0&&e.ten<t1&&e.int>=i0&&e.int<i1).length);const strong=a.withT.filter(e=>e.int>=7),sp=strong.filter(e=>e.ten>=7).length;
+    h+=`<div class="card"><h3>Gefühl und Grundanspannung</h3><p class="mute small" style="margin-top:-4px">Jeder Punkt ist ein Eintrag. Farbe = Gefühl. Dunkler Rand = Impuls nachgegeben.</p>${scatter(a)}
+    <div class="quad"><div><b>${q[0]}</b>ruhig, trotzdem starkes Gefühl</div><div><b>${q[1]}</b>angespannt und starkes Gefühl</div><div><b>${q[2]}</b>ruhig und mild</div><div><b>${q[3]}</b>angespannt, Gefühl mild</div></div>
+    ${strong.length>=2?`<p class="hint">Bei <b>${sp} von ${strong.length}</b> starken Gefühlen (7+) war deine Grundanspannung schon hoch (7+).</p>`:""}
+    <p class="small" style="margin:14px 0 6px;font-weight:600">Ø Gefühlsstärke je Grundanspannung</p>${bars(a.tenG.filter(g=>g.cnt).map(g=>({...g,c:tenCol(g.label.startsWith("n")?2:g.label.startsWith("m")?5:8)})),10,r=>`Ø ${fmt1(r.v)} · ${r.cnt}×`)}</div>`}
+  else h+=`<div class="card"><h3>Gefühl und Grundanspannung</h3><p class="mute small" style="margin:0">Hier entsteht ein Diagramm, das dein Gefühl und deine Grundanspannung gegenüberstellt. Schieb dafür bei ein paar Einträgen den Regler „Innere Grundanspannung“ (Schritt 4). Noch ${3-a.withT.length} ${3-a.withT.length===1?"Eintrag":"Einträge"}.</p></div>`;
+  h+=`<div class="card"><h3>Gefühle</h3>${bars(a.emo,a.emo[0]?.v,r=>`${r.v}× · Ø ${fmt1(r.avg)}`)}</div>`;
+  // 1b) Woher kommt die Anspannung?
+  {const ts=a.tenStress.filter(g=>g.cnt),tm=a.tenMask.filter(g=>g.cnt),md=a.maskDrop.filter(g=>g.cnt);
+   if(a.withS.length||ts.length>=2||tm.length>=2||md.length>=2)h+=`<div class="card"><h3>Woher kommt meine Anspannung?</h3><p class="mute small" style="margin-top:-4px">Hilft zu unterscheiden: Druck von außen, innere Unruhe, Reize oder Maskieren.</p>
+   ${a.src.length?`${bars(a.src.map(r=>({...r,c:"#8e6bb0"})),a.src[0].v,r=>`${r.v}×${r.avgT!=null?" · Ø Ansp. "+fmt1(r.avgT):""}`)}`:""}
+   ${ts.length>=2?`<p class="small" style="margin:16px 0 6px;font-weight:600">Ø Grundanspannung je Druck von außen</p>${bars(ts.map(g=>({...g,c:"#e07b39"})),10,r=>`Ø ${fmt1(r.v)} · ${r.cnt}×`)}<p class="hint">Ist die Anspannung auch an Tagen mit <b>wenig</b> Druck hoch, kommt sie eher von innen.</p>`:""}
+   ${tm.length>=2?`<p class="small" style="margin:16px 0 6px;font-weight:600">Ø Grundanspannung je Maskieren am Tag</p>${bars(tm.map(g=>({...g,c:"#8e6bb0"})),10,r=>`Ø ${fmt1(r.v)} · ${r.cnt}×`)}`:""}
+   ${md.length>=2?`<p class="small" style="margin:16px 0 6px;font-weight:600">Energie-Abfall bis abends je Maskieren</p>${bars(md.map(g=>({...g,c:"#3f9a76"})),10,r=>`Ø −${fmt1(Math.max(0,r.v))} · ${r.cnt} Tage`)}`:""}</div>`}
+  // 2) Was bringt mich schnell hoch?
+  if(a.hotT.length||a.hotC.length)h+=`<div class="card"><h3>Was bringt mich schnell hoch?</h3><p class="mute small" style="margin-top:-4px">Anteil der Situationen mit sehr starkem Gefühl (8 oder mehr). Ab 2 Einträgen.</p>${a.hotT.length?`<p class="small" style="margin:10px 0 6px;font-weight:600">Auslöser</p>${bars(a.hotT.slice(0,6).map(r=>({...r,c:"#e07b39"})),100,r=>`${r.hi} von ${r.n} · Ø ${fmt1(r.avg)}`)}`:""}${a.hotC.length?`<p class="small" style="margin:14px 0 6px;font-weight:600">Zusammenhang</p>${bars(a.hotC.slice(0,6).map(r=>({...r,c:"#e07b39"})),100,r=>`${r.hi} von ${r.n} · Ø ${fmt1(r.avg)}`)}`:""}</div>`;
+  if(a.ctx.length)h+=`<div class="card"><h3>Zusammenhang</h3>${bars(a.ctx,a.ctx[0].v,r=>`${r.v}× · Ø ${fmt1(r.avg)}`)}</div>`;
+  h+=`<div class="card"><h3>Mögliche Auslöser</h3>${bars(a.trig.slice(0,10),a.trig[0]?.v,r=>`${r.v}× · Ø ${fmt1(r.avg)}`)}</div>`;
+  if(a.pairs.length)h+=`<div class="card"><h3>Wiederkehrende Verbindungen</h3><p class="mute small" style="margin-top:-4px">Auslöser und Gefühl traten mindestens zweimal gemeinsam auf.</p>${bars(a.pairs.slice(0,8),a.pairs[0].v,r=>r.v+"×")}</div>`;
+  // 3) Impulse und Pausen
+  if(a.withI.length||a.withP.length){const IC={none:"#8fd0b2",paused:"#3a7a96",held:"#3a7a96",partly:"#8ab8cc",acted:"#e07b39"},ti=a.withI.length;
+    h+=`<div class="card"><h3>Impulse und Pausen</h3>${ti?`<div class="stack-bar">${a.imp.filter(x=>x.v).map(x=>`<span style="width:${x.v/ti*100}%;background:${IC[x.k]}"></span>`).join("")}</div><div class="legend">${a.imp.filter(x=>x.v).map(x=>`<span><i style="background:${IC[x.k]}"></i>${x.label} ${x.v}</span>`).join("")}</div>`:""}
+    ${a.actT.length?`<p class="small" style="margin:16px 0 6px;font-weight:600">Wann du dem Impuls eher nachgegeben hast</p>${bars(a.actT.slice(0,5).map(r=>({...r,c:"#e07b39"})),100,r=>`${r.a} von ${r.n}`)}`:""}
+    ${a.pauseG.filter(g=>g.cnt).length>=2?`<p class="small" style="margin:16px 0 6px;font-weight:600">Pause geschafft, je nach Grundanspannung</p>${bars(a.pauseG.filter(g=>g.cnt).map(g=>({...g,c:"#3a7a96"})),100,r=>`${pct(r.v)} · ${r.cnt}×`)}`:""}</div>`}
+  // 4) Was hilft beim Runterfahren?
+  if(a.helpC.length||a.worseC.length)h+=`<div class="card"><h3>Was hilft mir runterzufahren?</h3>${a.helpC.length?bars(a.helpC.slice(0,8),a.helpC[0].v,r=>`${r.v}×${r.aft!=null?" · danach "+(r.aft>0.4?"besser":r.aft<-0.4?"schlechter":"gleich"):""}`):""}${a.worseC.length?`<p class="small" style="margin:16px 0 6px;font-weight:600">Was es schlimmer gemacht hat</p>${bars(a.worseC.slice(0,6),a.worseC[0].v,r=>r.v+"×")}`:""}</div>`;
+  // 5) Wie lange dauert Regulation?
+  if(a.withD.length)h+=`<div class="card"><h3>Wie lange, bis ich wieder runter war?</h3>${bars(a.dur.map(r=>({...r,c:"#3a7a96"})),Math.max(...a.dur.map(r=>r.v)),r=>r.v?r.v+"×":"–")}${a.durT.lo&&a.durT.hi&&a.durT.nlo>=2&&a.durT.nhi>=2?`<p class="hint">Meistens: <b>${a.durT.lo}</b> bei niedriger und <b>${a.durT.hi}</b> bei hoher Grundanspannung.</p>`:""}</div>`;
+  // 6) Energie und Reizbarkeit
+  if(a.withE.length>=3)h+=`<div class="card"><h3>Energie und Reizbarkeit</h3><p class="mute small" style="margin-top:-4px">Energie aus dem Eintrag oder aus deinem Tages-Check zur gleichen Tageszeit.</p><p class="small" style="margin:10px 0 6px;font-weight:600">Ø Gefühlsstärke je Energie</p>${bars(a.enG.filter(g=>g.cnt).map(g=>({...g,c:"#6dba96"})),10,r=>`Ø ${fmt1(r.v)} · ${r.cnt}×`)}<p class="small" style="margin:16px 0 6px;font-weight:600">Anteil mit Ärger, Wut, Frust oder Reizbarkeit</p>${bars(a.irrG.filter(g=>g.cnt).map(g=>({...g,c:"#e07b39"})),100,r=>pct(r.v))}</div>`;
+  {const C=a.cmp,parts=[["Schlaf letzte Nacht",C.sleep],["ADHS-Medikament",C.med],["Druck von außen",C.stress],["Energie am Tag (Ø)",C.energy],["Energie-Abfall bis abends",C.drop],["Abends, nach Energie-Abfall",C.dropEve],["Regulation am Tag",C.reg]].filter(([,g])=>g.filter(x=>x.cnt).length>=2);
+   if(parts.length)h+=`<div class="card"><h3>Tagesform und Gefühle</h3><p class="mute small" style="margin-top:-4px">Ø Intensität deiner Gefühle, je nachdem wie der Tag war.</p>${parts.map(([t,g])=>`<p class="small" style="margin:12px 0 6px;font-weight:600">${t}</p>${bars(g.filter(x=>x.cnt),10,r=>`Ø ${fmt1(r.v)} · ${r.cnt}×`)}`).join("")}</div>`;
+   const last=[...Array(14)].map((_,i)=>dLocal(addDays(sod(new Date()),i-13)));
+   {const ds=Object.entries(days).filter(([k,d])=>parseDay(k)>=from&&enAvg(d)!=null).map(([,d])=>d);if(ds.length){const av=EN.map(([k,n,c])=>{const v=ds.map(d=>d[k]).filter(x=>x!=null);return{label:n,v:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,cnt:v.length,c}});const dr=ds.map(enDrop).filter(x=>x!=null);const big=dr.filter(x=>x>=4).length;
+     h+=`<div class="card"><h3>Energie im Tagesverlauf</h3><p class="mute small" style="margin-top:-4px">Ø Energie zu jeder Tageszeit. Dass sie abends sinkt, ist normal. Spannend ist, wie stark.</p>${bars(av.filter(x=>x.cnt),10,r=>`Ø ${fmt1(r.v)}`)}${dr.length?`<p class="small" style="margin:14px 0 0">Ø Abfall morgens → abends: <b>${fmt1(dr.reduce((a,b)=>a+b,0)/dr.length)} Punkte</b>. An <b>${big} von ${dr.length}</b> Tagen fiel sie um 4 oder mehr.</p>`:""}</div>`}}
+   if(last.some(k=>hasDay(days[k])))h+=`<div class="card"><h3>Verlauf der letzten 14 Tage</h3>${[["energy","Energie morgens","#8fd0b2"],["energyA","Energie abends","#3f9a76"],["stress","Druck von außen","#e07b39"],["mask","Maskieren","#8e6bb0"],["reg","Regulation","#3a7a96"]].map(([k,n,c])=>`<p class="small" style="margin:10px 0 4px;font-weight:600">${n}</p><div class="spark">${last.map(x=>{const v=(days[x]||{})[k];return`<span title="${fmtDate(parseDay(x))}: ${v??"–"}"><b style="height:${v==null?0:Math.max(6,v*10)}%;background:${c}"></b></span>`}).join("")}</div>`).join("")}<div class="row small mute" style="justify-content:space-between;margin-top:4px"><span>vor 2 Wochen</span><span>heute</span></div></div>`;}
+  if(a.withAfter.length)h+=`<div class="card"><h3>Wie ging es dir danach?</h3>${bars(a.after,Math.max(...a.after.map(x=>x.v)),r=>r.v+"×")}</div>`;
+  if(a.helpful.length)h+=`<div class="card"><h3>Was dir geholfen hat</h3><p class="mute small" style="margin-top:-4px">Reaktionen, nach denen es dir besser ging.</p><ul class="obs">${a.helpful.slice(0,5).map(e=>`<li>${esc(e.react)} <span class="mute small">(${fmtDate(new Date(e.ts))})</span></li>`).join("")}</ul></div>`;
+  h+=`<details class="more" id="moreStats"${statsOpen?" open":""}><summary><span>Weitere Auswertungen <span class="opt">Tageszeit, Wochentag, Zyklus, Körper</span></span></summary>`;
+  h+=`<div class="card"><h3>Tageszeit</h3>${bars(a.tod,Math.max(...a.tod.map(t=>t.v)),r=>r.v?`${r.v}× · Ø ${fmt1(r.avg)}`:"–")}</div>`;
+  h+=`<div class="card"><h3>Wochentag</h3>${bars(a.wd,Math.max(...a.wd.map(t=>t.v)),r=>r.v?`${r.v}× · Ø ${fmt1(r.avg)}`:"–")}</div>`;
+  if(a.withC.length)h+=`<div class="card"><h3>Gefühle im Zyklus</h3><p class="mute small" style="margin-top:-4px">Ø Intensität je Zyklusphase und das häufigste Gefühl dort. Die Phasen sind geschätzt.</p>${bars(a.phase.map(p=>({...p,v:p.avg,cnt:p.v})),10,r=>r.cnt?`Ø ${fmt1(r.v)} · ${r.top?EM[r.top[0]]?.n||r.top[0]:""}`:"–")}</div>`;
+  if(a.body.length)h+=`<div class="card"><h3>Körperreaktionen</h3>${bars(a.body.slice(0,8),a.body[0].v,r=>r.v+"×")}</div>`;
+  h+=`</details>`;
+  h+=`<p class="mute small" style="text-align:center">Die Auswertung zählt nur, was du eingetragen hast. Sie stellt keine Diagnose.</p>`;
+  $("#stats").innerHTML=h;const ms=$("#moreStats");if(ms)ms.addEventListener("toggle",()=>{statsOpen=ms.open});
+}
+$("#period").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){per=b.dataset.p;drawStats()}});
+
+/* ---------- Export ---------- */
+let DL=null;
+if(window.claude&&typeof window.claude.use==="function"){window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}
+async function deliver(name,type,data){
+  if(DL){try{await DL.save({filename:name,data});toast("Datei bereitgestellt");return true}catch(err){if(err&&err.code==="declined")return false}}
+  const blob=new Blob([data],{type});
+  try{const file=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}}catch(err){if(err&&err.name==="AbortError")return false}
+  try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(err){toast("Export hier nicht möglich");return false}
+}
+const exInit=()=>{const t=new Date();if(!$("#exTo").value)$("#exTo").value=dLocal(t);if(!$("#exFrom").value)$("#exFrom").value=dLocal(addDays(t,-29));exUpd()};
+const exList=()=>{const fr=$("#exFrom").value?parseDay($("#exFrom").value):new Date(0),to=$("#exTo").value?addDays(parseDay($("#exTo").value),1):addDays(new Date(),1);return inRange(fr,to).filter(e=>!$("#exMark").checked||e.mark).sort((a,b)=>a.ts.localeCompare(b.ts))};
+const exUpd=()=>{const n=exList().length;$("#exCount").textContent=`${n} ${n===1?"Eintrag":"Einträge"} im gewählten Zeitraum`};
+$("#exFrom").addEventListener("change",exUpd);$("#exMark").addEventListener("change",exUpd);$("#exTo").addEventListener("change",exUpd);
+const stamp=()=>dLocal(new Date());
+function csv(list){
+  const q=v=>'"'+String(v??"").replace(/"/g,'""').replace(/\r?\n/g," ")+'"';
+  const head=["Datum","Uhrzeit","Wochentag","Situation","Auslöser","Gefühle","Intensität (0-10)","Körperreaktionen","Gedanken","Bedürfnisse","Reaktion","Danach","Notiz danach","Für Therapie gemerkt","Zyklustag","Zyklusphase","Schlaf","Medikament","Energie morgens","Energie mittags","Energie abends","Druck von außen","Regulation","Zusammenhang","Grundanspannung (0-10)","Zustand","Energie im Moment (0-10)","Impuls","Pause geschafft","Umgang","Hat geholfen","Hat verschlimmert","Wieder runter nach","Anspannung kommt von","Maskieren am Tag"];
+  const rows=list.map(e=>{const d=new Date(e.ts);return[fmtDate(d),fmtTime(d),WD[d.getDay()],e.sit,e.trig.join(", "),e.emo.map(k=>emoName(e,k)).join(", "),e.int,bodyList(e).join(", "),e.thoughts,[...e.needs,e.needsText].filter(Boolean).join(", "),e.react,e.after!=null?AFT[e.after]:"",e.afterText,e.mark?"ja":"",cycDay(e.ts)??"",cycPhase(cycDay(e.ts))??"",...(d=>[d.sleep!=null?SLEEP[d.sleep]:"",d.med?(MED.find(m=>m[0]===d.med)||["",""])[1]:"",d.energy??"",d.energyM??"",d.energyA??"",d.stress??"",d.reg??""])(dayOf(e.ts)||{}),e.ctx.join(", "),e.ten??"",e.tq.join(", "),e.en??"",lab(IMP,e.imp),lab(PAUSE,e.pause),lab(COPE,e.cope),[...e.help,e.helpText].filter(Boolean).join(", "),[...e.worse,e.worseText].filter(Boolean).join(", "),lab(DUR,e.dur),e.src.map(k=>SRCN[k]||k).join(", "),(dayOf(e.ts)||{}).mask??""]});
+  return"﻿"+[head,...rows].map(r=>r.map(q).join(";")).join("\r\n");
+}
+$("#exCsv").onclick=()=>{const l=exList();if(!l.length)return toast("Keine Einträge im Zeitraum");deliver(`Gefuehlstagebuch_${stamp()}.csv`,"text/csv",csv(l))};
+$("#exCopy").onclick=async()=>{const l=exList();if(!l.length)return toast("Keine Einträge im Zeitraum");try{await navigator.clipboard.writeText(csv(l).slice(1));toast("CSV kopiert")}catch(e){toast("Kopieren nicht möglich")}};
+$("#exPdf").onclick=()=>{const l=exList();if(!l.length)return toast("Keine Einträge im Zeitraum");deliver(`Gefuehlstagebuch_${stamp()}.pdf`,"application/pdf",buildPdf(l))};
+
+/* ---------- PDF (eigener Generator, keine externen Bibliotheken) ---------- */
+const PDF_LOGO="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";
+function buildPdf(list){
+  const W=595,H=842,M=50,maxW=W-2*M;
+  const MAP={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"→":-1};
+  const enc=s=>{let o="";for(const ch of String(s)){let c=ch.codePointAt(0);if(ch==="→"){o+="->";continue}if(MAP[ch])c=MAP[ch];else if(c>255||(c>=127&&c<160))c=63;const x=String.fromCharCode(c);o+=x==="("||x===")"||x==="\\"?"\\"+x:x}return o};
+  const cw=(ch,b)=>{let w=" iIl.,:;!'|tfjr()".includes(ch)?.28:/[A-ZÄÖÜmwMW@%]/.test(ch)?.74:.56;return b?w*1.08:w};
+  const width=(s,sz,b)=>[...s].reduce((t,c)=>t+cw(c,b),0)*sz;
+  const wrap=(s,sz,b,w)=>{const out=[];for(const para of String(s).split(/\r?\n/)){let line="";for(const word of para.split(/\s+/)){const t=line?line+" "+word:word;if(width(t,sz,b)<=w)line=t;else{if(line)out.push(line);line=word;while(width(line,sz,b)>w){let i=line.length;while(i>1&&width(line.slice(0,i),sz,b)>w)i--;out.push(line.slice(0,i));line=line.slice(i)}}}out.push(line)}return out};
+  const pages=[];let ops=[],y=H-M;
+  const newPage=()=>{pages.push(ops);ops=[];y=H-M};
+  const text=(s,{sz=10,b=false,col="0.11 0.16 0.2",ind=0,gap=3}={})=>{for(const ln of wrap(s,sz,b,maxW-ind)){if(y-sz<M+20)newPage();y-=sz+gap;ops.push(`${col} rg BT /${b?"F2":"F1"} ${sz} Tf ${M+ind} ${y.toFixed(1)} Td (${enc(ln)}) Tj ET`)}};
+  const space=n=>{y-=n};
+  const rule=()=>{if(y<M+40){newPage();return}space(6);ops.push(`0.85 0.88 0.9 RG 0.7 w ${M} ${y.toFixed(1)} m ${W-M} ${y.toFixed(1)} l S`);space(6)};
+  const field=(k,v)=>{if(!v)return;const lines=wrap(v,10,false,maxW-90);if(y-14<M+20)newPage();const y0=y;text(k,{sz:9,b:true,col:"0.36 0.42 0.46"});y=y0;lines.forEach((ln,i)=>{if(i&&y-13<M+20){newPage()}y-=13;ops.push(`0.11 0.16 0.2 rg BT /F1 10 Tf ${M+90} ${y.toFixed(1)} Td (${enc(ln)}) Tj ET`)});space(3)};
+  const a=analyse(list),d0=new Date(list[0].ts),d1=new Date(list[list.length-1].ts);
+  text("Gefühlstagebuch",{sz:22,b:true,col:"0.23 0.48 0.59",gap:6});
+  text(`Zeitraum: ${fmtDate(d0)} – ${fmtDate(d1)}  ·  ${list.length} Einträge  ·  erstellt am ${fmtDate(new Date())}`,{sz:10,col:"0.36 0.42 0.46"});
+  text("Persönliche Selbstbeobachtung zur Besprechung in der Therapie. Keine Diagnose.",{sz:9,col:"0.36 0.42 0.46"});
+  space(10);text("Überblick",{sz:14,b:true,gap:6});
+  const top=(arr,f)=>arr.slice(0,6).map(f).join("; ");
+  field("Gefühle",top(a.emo,r=>`${r.label} ${r.v}× (Ø ${fmt1(r.avg)})`));
+  field("Auslöser",top(a.trig,r=>`${r.label} ${r.v}×`));
+  field("Verbindungen",top(a.pairs,r=>`${r.label} ${r.v}×`));
+  field("Körper",top(a.body,r=>`${r.label} ${r.v}×`));
+  field("Tageszeit",a.tod.filter(t=>t.v).map(t=>`${t.label} ${t.v}× (Ø ${fmt1(t.avg)})`).join("; "));
+  field("Ø Intensität",fmt1(a.avg)+" / 10");
+  if(a.withT.length){field("Ø Anspannung",fmt1(a.avgTen)+" / 10");field("Gefühl je Ansp.",a.tenG.filter(g=>g.cnt).map(g=>`${g.label}: Ø ${fmt1(g.v)}`).join("; "))}
+  field("Schnell hoch",top(a.hotT,r=>`${r.label} ${r.hi}/${r.n} stark`));
+  field("Zusammenhang",top(a.ctx,r=>`${r.label} ${r.v}×`));
+  field("Ansp. kommt",top(a.src,r=>`${r.label} ${r.v}×`));
+  if(a.withI.length)field("Impulse",a.imp.filter(x=>x.v).map(x=>`${x.label} ${x.v}×`).join("; "));
+  if(a.withP.length)field("Pause geschafft",`${a.withP.filter(e=>e.pause!=="no").length} von ${a.withP.length}`);
+  field("Hat geholfen",top(a.helpC,r=>`${r.label} ${r.v}×`));
+  if(a.withD.length)field("Runter nach",a.dur.filter(x=>x.v).map(x=>`${x.label} ${x.v}×`).join("; "));
+  if(a.withC.length)field("Zyklusphasen",a.phase.filter(p=>p.v).map(p=>`${p.label} ${p.v}× (Ø ${fmt1(p.avg)})`).join("; "));
+  if(a.withAfter.length)field("Danach",a.after.filter(x=>x.v).map(x=>`${x.label} ${x.v}×`).join("; "));
+  {const C=a.cmp,f=g=>g.filter(x=>x.cnt).map(x=>`${x.label} Ø ${fmt1(x.v)}`).join("; ");if(C.sleep.filter(x=>x.cnt).length>=2)field("Nach Schlaf",f(C.sleep));if(C.med.filter(x=>x.cnt).length>=2)field("Medikament",f(C.med));if(C.stress.filter(x=>x.cnt).length>=2)field("Druck von außen",f(C.stress));if(C.reg.filter(x=>x.cnt).length>=2)field("Nach Regulation",f(C.reg));if(C.dropEve.filter(x=>x.cnt).length>=2)field("Abends n. Abfall",f(C.dropEve))}
+  {const ks=[];for(let x=sod(d0);x<=d1;x=addDays(x,1)){const k=dLocal(x);if(hasDay(days[k]))ks.push(k)}
+   if(ks.length){space(8);text("Tagesform",{sz:14,b:true,gap:6});for(const k of ks){const dd=parseDay(k);field(`${WD[dd.getDay()].slice(0,2)} ${fmtDate(dd).slice(0,6)}`,dayTxt(days[k]))}}}
+  space(8);text("Einträge",{sz:14,b:true,gap:6});
+  for(const e of list){const d=new Date(e.ts);rule();
+    if(y<M+90)newPage();
+    text(`${WD[d.getDay()]}, ${fmtDate(d)}, ${fmtTime(d)} Uhr${e.mark?"   – für die Stunde gemerkt":""}`,{sz:11,b:true,gap:5});
+    field("Gefühle",`${e.emo.map(k=>emoName(e,k)).join(", ")||"–"}   ·   Intensität ${e.int}/10`);field("Zyklus",cycTxt(e.ts));
+    field("Grundzustand",[e.ten!=null?`Anspannung ${e.ten}/10`:"",e.src.length?"kommt: "+e.src.map(k=>SRCN[k]||k).join(", "):"",e.en!=null?`Energie ${e.en}/10`:"",e.tq.join(", ")].filter(Boolean).join("  ·  "));
+    field("Situation",e.sit);field("Zusammenhang",e.ctx.join(", "));field("Auslöser",e.trig.join(", "));field("Körper",bodyList(e).join(", "));
+    field("Umgang",[e.imp?lab(IMP,e.imp):"",e.pause&&(e.imp==="held"||!e.imp)?"Pause: "+lab(PAUSE,e.pause):"",e.cope?lab(COPE,e.cope):""].filter(Boolean).join("  ·  "));
+    field("Geholfen",[...e.help,e.helpText].filter(Boolean).join(", "));field("Verschlimmert",[...e.worse,e.worseText].filter(Boolean).join(", "));field("Runter nach",lab(DUR,e.dur));
+    field("Gedanken",e.thoughts);field("Bedürfnisse",[...e.needs,e.needsText].filter(Boolean).join(", "));
+    field("Reaktion",e.react);field("Danach",[e.after!=null?AFT[e.after]:"",e.afterText].filter(Boolean).join(" – "));
+  }
+  pages.push(ops);
+  const N=pages.length;
+  pages[0].push(`q 58 0 0 58 ${W-M-58} ${H-M-52} cm /Im1 Do Q`);
+  const LG=atob(PDF_LOGO),IMG=5+N*2;
+  pages.forEach((p,i)=>p.push(`0.55 0.6 0.64 rg BT /F1 8 Tf ${M} 28 Td (${enc("Gefühlstagebuch – vertraulich")}) Tj ET`,`0.55 0.6 0.64 rg BT /F1 8 Tf ${W-M-60} 28 Td (${enc(`Seite ${i+1} von ${N}`)}) Tj ET`));
+  const objs=[];const kids=pages.map((_,i)=>`${5+i*2} 0 R`).join(" ");
+  objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2]=`<< /Type /Pages /Kids [${kids}] /Count ${N} >>`;
+  objs[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  pages.forEach((p,i)=>{const s=p.join("\n");objs[5+i*2]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 ${IMG} 0 R >> >> /Contents ${6+i*2} 0 R >>`;objs[6+i*2]=`<< /Length ${s.length} >>\nstream\n${s}\nendstream`});
+  objs[IMG]=`<< /Type /XObject /Subtype /Image /Width 192 /Height 192 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${LG.length} >>\nstream\n${LG}\nendstream`;
+  let out="%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";const off=[];
+  for(let i=1;i<objs.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+  const xr=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
+  out+=`trailer\n<< /Size ${objs.length} /Root 1 0 R /Info << /Title (${enc("Gefühlstagebuch")}) /Producer (Gefuehlstagebuch) >> >>\nstartxref\n${xr}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;
+}
+
+/* ---------- Zyklus-Einstellungen ---------- */
+function periodToday(){cyc.on=true;cyc.demo=false;cyc.starts.push(dLocal(new Date()));saveCyc();toast("Periodenbeginn gespeichert");render()}
+function drawCyc(){
+  $("#cycOn").checked=!!cyc.on;
+  if(!cyc.on){$("#cycBody").innerHTML=`<p class="mute small" style="margin:6px 0 0">Wenn du es einschaltest, zeigt jeder Eintrag automatisch deinen Zyklustag. Du trägst nur den ersten Tag deiner Periode ein.</p>`;return}
+  const list=[...cyc.starts].sort().reverse();
+  $("#cycBody").innerHTML=`<p class="small" style="margin:6px 0 10px">${cycDay(new Date())?`Heute: <b>Zyklustag ${cycDay(new Date())}</b> · ${cycPhase(cycDay(new Date()))}`:"Noch kein aktueller Periodenbeginn eingetragen."}${cyc.starts.length>1?` · Ø Zykluslänge ${cycLen()} Tage`:""}</p>
+  <button class="btn pri" id="cycToday" style="width:100%">Periode hat heute begonnen</button>
+  <label class="lbl" for="cycDate">Früheren Beginn nachtragen, z. B. aus deiner Zyklus-App</label>
+  <div class="addrow" style="margin-top:0"><input type="date" id="cycDate" max="${dLocal(new Date())}"><button class="btn" id="cycAdd">Hinzufügen</button></div>
+  ${list.length?`<div class="pills" style="margin-top:12px">${list.slice(0,12).map(x=>`<span class="pill">${fmtDate(parseDay(x))}<button class="btn link" data-del="${x}" aria-label="Entfernen" style="min-height:28px;padding:0 0 0 4px;font-size:16px">×</button></span>`).join("")}</div>`:""}`;
+  $("#cycToday").onclick=()=>{periodToday();drawCyc()};
+  $("#cycAdd").onclick=()=>{const v=$("#cycDate").value;if(!v)return toast("Bitte ein Datum wählen");cyc.starts.push(v);cyc.demo=false;saveCyc();toast("Periodenbeginn gespeichert");drawCyc()};
+  $("#cycBody").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{cyc.starts=cyc.starts.filter(x=>x!==b.dataset.del);saveCyc();drawCyc()});
+}
+$("#cycOn").addEventListener("change",e=>{cyc.on=e.target.checked;saveCyc();drawCyc()});
+
+/* ---------- Sicherung ---------- */
+$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:2,exported:new Date().toISOString(),customTrig,cycle:cyc,days,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
+const BKEY="gefuehlstagebuch.lastBackup";
+const standalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+function drawBk(){const l=load(BKEY,null),el=$("#bkInfo");if(!el)return;const days_=l?Math.floor((Date.now()-new Date(l))/864e5):null;
+  el.innerHTML=(l?`Letzte Sicherung: <b>${fmtDate(new Date(l))}</b>${days_>=14&&entries.length?" – Zeit für eine neue.":""}`:entries.length?"Noch keine Sicherung gespeichert.":"")}
+$("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;
+  try{const d=JSON.parse(await file.text());const list=Array.isArray(d)?d:d.entries;if(!Array.isArray(list))throw 0;
+    const ids=new Set(entries.map(x=>x.id));let added=0;
+    for(const x of list){if(!x||typeof x.ts!=="string"||ids.has(x.id))continue;entries.push(norm({...blank(),...x,id:x.id||uid()}));added++}
+    if(d.days&&typeof d.days==="object")for(const [k,v] of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object"&&!hasDay(days[k]))days[k]=v;saveDays();
+    if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
+    if(Array.isArray(d.customTrig))for(const t of d.customTrig)if(typeof t==="string"&&!customTrig.includes(t))customTrig.push(t);
+    persist();save(TKEY,customTrig);toast(`${added} Einträge übernommen`);render();
+  }catch(err){toast("Die Datei konnte nicht gelesen werden")}});
+$("#wipe").onclick=async()=>{if(!entries.length)return toast("Keine Einträge vorhanden");if(await ask(`Alle ${entries.length} Einträge unwiderruflich löschen?`,"Alles löschen")){entries=[];days={};saveDays();persist();save(DKEY,null);toast("Alle Einträge gelöscht");render()}};
+
+/* ---------- Beispieldaten ---------- */
+const DEMO=[
+ [0,8,15,"Wollte pünktlich los, Schlüssel nicht gefunden.",["Vergessen/Verlegt","Zeitdruck"],["aerger","anspannung"],7,["Herzklopfen","Hibbeligkeit"],"Immer passiert mir das.",["Struktur/Klarheit"],"Alles durchwühlt, laut geflucht.",0],
+ [0,14,40,"Kollegin hat mich mitten in einer Aufgabe unterbrochen.",["Unterbrechung","Arbeit"],["aerger","ueberf"],6,["Innere Unruhe"],"Jetzt komme ich nie wieder rein.",["Ruhe"],"Kurz durchgeatmet, Notiz gemacht, wo ich war.",1],
+ [1,19,5,"Abendessen mit Freunden, viel gelacht.",["Familie"],["freude","euphorie"],8,["Lachen","Bewegungsdrang"],"",["Nähe"],"Länger geblieben als geplant.",1],
+ [1,11,20,"Chef hat meinen Bericht vor allen kritisiert.",["Kritik","Arbeit"],["scham","wut"],8,["Hitze/Erröten","Herzklopfen"],"Ich kann gar nichts richtig.",["Anerkennung","Abstand"],"Nichts gesagt, später einen Spaziergang gemacht.",1],
+ [2,16,30,"Termin wurde kurzfristig verschoben, ganzer Plan durcheinander.",["Planänderung"],["ueberf","unsicher"],7,["Innere Unruhe","Hibbeligkeit"],"Was mache ich jetzt zuerst?",["Struktur/Klarheit"],"Liste geschrieben.",2],
+ [3,22,10,"Zu lange am Handy, dann nicht einschlafen können.",["Handy/Social Media","Müdigkeit"],["anspannung","frust"],5,["Innere Unruhe"],"Schon wieder so spät.",["Schlaf/Essen"],"Handy ins andere Zimmer gelegt.",1],
+ [4,9,0,"In der Warteschlange beim Amt, nichts ging voran.",["Warten"],["aerger","anspannung"],6,["Bewegungsdrang","Hibbeligkeit"],"Das ist reine Zeitverschwendung.",["Bewegung"],"Auf und ab gegangen.",0],
+ [5,17,45,"Projekt endlich abgeschlossen, Lob vom Team.",["Lob/Erfolg","Arbeit"],["freude","erleichterung"],8,["Lachen"],"Ich kann das doch.",["Anerkennung"],"Mir eine Pause gegönnt.",2],
+ [7,13,15,"Großraumbüro sehr laut, konnte mich nicht konzentrieren.",["Reizüberflutung","Arbeit"],["ueberf","aerger"],7,["Muskelanspannung","Innere Unruhe"],"Ich halte das nicht mehr aus.",["Ruhe"],"Kopfhörer aufgesetzt.",1],
+ [8,18,20,"Streit mit Partner über Haushalt.",["Konflikt","Partnerschaft"],["wut","trauer"],9,["Herzklopfen","Zittern"],"Ich fühle mich nicht verstanden.",["Verständnis","Abstand"],"Laut geworden, dann rausgegangen.",-1],
+ [9,15,0,"Zehn Dinge gleichzeitig auf der Liste, keinen Anfang gefunden.",["Viele Aufgaben","Zeitdruck"],["ueberf","angst"],8,["Innere Unruhe","Druck im Magen"],"Ich schaffe das alles nicht.",["Hilfe","Struktur/Klarheit"],"Eine Aufgabe ausgewählt und Timer gestellt.",2],
+ [10,12,30,"Mittag vergessen, dann bei Kleinigkeit gereizt.",["Hunger","Arbeit"],["aerger"],5,["Hibbeligkeit"],"",["Schlaf/Essen"],"Etwas gegessen.",2],
+ [12,10,10,"Mail mit Fehler abgeschickt.",["Arbeit","Kritik"],["scham","unsicher"],6,["Hitze/Erröten"],"Wie peinlich.",["Verständnis"],"Korrektur hinterhergeschickt.",1],
+ [14,20,0,"Spontaner Ausflug-Plan, sofort voller Energie.",["Familie"],["euphorie"],9,["Bewegungsdrang","Lachen"],"Das wird großartig!",[],"Gleich drei Sachen gebucht.",0],
+ [15,8,50,"Bahn ausgefallen, zu spät zur Arbeit.",["Planänderung","Zeitdruck"],["aerger","angst"],7,["Herzklopfen"],"Jetzt denken alle, ich bin unzuverlässig.",["Verständnis"],"Nachricht ans Team geschrieben.",1],
+ [17,16,0,"Langes Meeting ohne Pause.",["Arbeit","Warten"],["langeweile","anspannung"],6,["Bewegungsdrang","Hibbeligkeit"],"",["Bewegung","Pause"],"Unter dem Tisch mit dem Stift gespielt.",0],
+];
+function loadDemo(){
+  const now=new Date();
+  for(const [ago,h,m,sit,trig,emo,int,body,th,needs,react,after] of DEMO){const d=addDays(sod(now),-ago);d.setHours(h,m);if(d>now)d.setDate(d.getDate()-1);
+    const i=entries.length,ten=Math.max(0,Math.min(10,int-3+((ago*7+h)%6))),en=Math.max(0,Math.min(10,9-Math.floor(h/3)+(ago%3)));
+    const ctx=[...new Set(trig.map(t=>LEGCTX[t]).filter(Boolean))];if(!ctx.length)ctx.push(["Alltag","Privat","Arbeit"][ago%3]);
+    const imp=int>=8?(after<0||ten>=8?"acted":"partly"):int>=6?"paused":"none";
+    entries.push({...blank(),id:uid(),demo:true,ts:dtLocal(d),sit,ctx,trig:trig.filter(t=>!LEGCTX[t]),emo,int,ten,en,src:ten>=5?[[["aussen"],["innen"],["maske"],["reize"],["aussen","maske"]][(ago+h)%5]][0]:[],body,thoughts:th,needs,react,after,imp,pause:IMP2PAUSE[imp]||null,cope:after>0?"hold":"change",help:after>0?[HELP[(ago+h)%5]]:[],worse:after<=0?[WORSE[ago%4]]:[],dur:Math.min(5,Math.max(1,Math.round((int+ten)/4)-(after>0?1:0)))})}
+  for(let i=1;i<22;i++){const k=dLocal(addDays(new Date(),-i));if(!days[k]){const r=(i*37)%10;days[k]={demo:true,sleep:r<3?0:r<7?1:2,med:i%6===0?"nein":"ja",energy:Math.min(10,5+(r%5)),energyM:Math.min(10,3+(r%5)),energyA:Math.max(0,(r%5)-(i%3)),stress:Math.max(1,8-(r%7)),mask:Math.min(10,(i*5)%11),reg:Math.min(10,2+(i*3)%8)}}}saveDays();
+  if(!cyc.starts.length){cyc.on=true;cyc.demo=true;cyc.starts=[dLocal(addDays(new Date(),-36)),dLocal(addDays(new Date(),-8))];saveCyc()}
+  persist();toast("Beispieldaten geladen");render();
+}
+$("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
+
+/* ---------- Navigation ---------- */
+const TITLES={liste:["Gefühlstagebuch","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+let curView="";
+function route(){
+  let v=location.hash.slice(1);if(!TITLES[v])v="liste";
+  if(v==="neu"&&(curView!=="neu"||pendingEdit)){startForm(pendingEdit);pendingEdit=null}
+  curView=v;
+  document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.n===v));
+  $("#ttl").textContent=TITLES[v][0];
+  render();window.scrollTo(0,0);
+}
+function render(){
+  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
+}
+function drawInstall(){const el=$("#installNote");if(!el)return;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  el.innerHTML=standalone()?`<p class="hint" style="margin-top:10px">Läuft als App vom Home-Bildschirm. Funktioniert auch offline.</p>`:ios&&location.protocol==="https:"&&window.top===window?`<p class="hint" style="margin-top:10px"><b>Als App installieren:</b> In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p>`:""}
+if("serviceWorker" in navigator&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(reg=>{reg.addEventListener("updatefound",()=>{const w=reg.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)toast("Neue Version geladen – beim nächsten Öffnen aktiv")})})}).catch(()=>{})});
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+route();
+}
+</script>
+</body>
+</html>
