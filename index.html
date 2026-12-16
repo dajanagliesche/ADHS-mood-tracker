@@ -207,9 +207,9 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .hbtn.on{color:var(--pri)}
 .hstop svg{width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(214,69,69,.35))}
 header h1{font-size:clamp(21px,6.4vw,27px)}
-.oct{display:block;width:min(46vw,190px);margin:6px auto 10px;filter:drop-shadow(0 8px 18px rgba(214,69,69,.3))}
+.oct{display:block;width:min(82vw,330px);margin:6px auto 10px;filter:drop-shadow(0 8px 18px rgba(214,69,69,.3))}
 .stopcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,var(--card),color-mix(in srgb,#d64545 8%,var(--card)))}
-.stopcard svg{width:74px;height:74px;flex:none}
+.stopcard svg{width:104px;height:104px;flex:none}
 .steps{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}.steps i{width:28px;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:#d64545}
 .stepT{font-size:30px;text-align:center;margin:4px 0 2px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
 .stepS{text-align:center;color:var(--mute);margin:0 0 14px}
@@ -379,7 +379,7 @@ header h1{font-size:clamp(21px,6.4vw,27px)}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · l</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · m</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -390,7 +390,7 @@ header h1{font-size:clamp(21px,6.4vw,27px)}
   <a href="#woche" data-n="woche"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Woche</a>
   <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
   <a href="#auswertung" data-n="auswertung"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Auswertung</a>
-  <a href="#werkzeuge" data-n="werkzeuge"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3M4 13h16"/></svg>Werkzeuge</a>
+  <a href="#werkzeuge" data-n="werkzeuge"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3M4 13h16"/></svg>Tools</a>
 </nav>
 
 <div id="ov" role="dialog" aria-modal="true"><div id="sheet"></div></div>
@@ -627,7 +627,7 @@ function stopFlow(){
   const dots=()=>`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
   const head=`<div class="row" style="justify-content:flex-end"><button class="btn link" id="sfX" style="min-height:36px;flex:none">Schließen</button></div>`;
   const draw=()=>{let h=head+dots();
-    if(step===0)h+=`<div class="oct">${OCTSVG}</div><p class="stepT">Stopp.</p><p class="stepS">Erst mal nichts sagen, nichts schreiben, nichts tun.</p><div class="mini-breath"><i></i></div><p class="stepS">Atme dreimal langsam aus. Länger aus als ein.</p><button class="btn pri" id="sfN" style="width:100%">Ich habe gestoppt</button>`;
+    if(step===0)h+=`<div class="oct">${OCTSVG}</div><p class="stepT">Stopp.</p><p class="stepS">Erst mal nichts sagen, nichts schreiben, nichts tun.</p><div class="mini-breath" style="height:110px"><i style="width:56px;height:56px"></i></div><p class="stepS">Atme dreimal langsam aus. Länger aus als ein.</p><button class="btn pri" id="sfN" style="width:100%">Ich habe gestoppt</button>`;
     else if(step===1)h+=`<p class="stepT">Denken</p><p class="stepS">Einen Schritt zurück. Was ist gerade los?</p><span class="q">Wie stark ist das Gefühl gerade?</span><div class="range"><div style="flex:1"><input type="range" id="sfI" min="0" max="10" value="${st.int??5}" style="width:100%"><div class="scale"><span>kaum</span><span>sehr stark</span></div></div><div class="bigv"><output class="big" id="sfIO">${st.int??"–"}</output></div></div><span class="q">Was würde ich am liebsten sofort tun? <span class="opt">optional</span></span><input type="text" id="sfW" value="${esc(st.want)}" placeholder="z. B. „zurückschreien“, „sofort antworten“"><button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Weiter</button>`;
     else if(step===2)h+=`<p class="stepT">Prüfen</p><p class="stepS">Kurz ehrlich mit dir selbst:</p><ul class="qlist"><li>Ist das ein <b>Fakt</b> oder meine <b>Deutung</b>?</li><li>Was ist mir hier <b>langfristig</b> wichtig?</li><li>Würde ich das in <b>einer Stunde</b> auch noch so tun?</li><li>Was würde ich einer <b>guten Freundin</b> raten?</li></ul>${(st.int??0)>=7?`<p class="hint">Dein Gefühl ist gerade bei ${st.int}. Dann zuerst den Körper runterfahren, danach reden.</p>`:""}<button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Weiter</button>`;
     else if(step===3)h+=`<p class="stepT">Handeln</p><p class="stepS">Was ist jetzt der hilfreichste nächste Schritt?</p><div class="chips" id="sfA">${ACTS.map(([k,n])=>`<button type="button" class="chip" data-a="${k}" aria-pressed="${st.act===k}">${n}</button>`).join("")}</div>${tools.cards.length?`<p class="small mute" style="margin:14px 0 0">Aus deiner Therapie: <b>${esc(tools.cards[0].t)}</b></p>`:""}<button class="btn pri" id="sfN" style="width:100%;margin-top:16px">Fertig</button>`;
@@ -1052,7 +1052,7 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={werkzeuge:["Werkzeuge",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Tools",""],liste:["Mood Tracker","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Wochenübersicht","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
   let v=location.hash.slice(1);if(!TITLES[v])v="liste";
