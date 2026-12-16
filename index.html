@@ -178,7 +178,7 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .chk{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--fill)}
 .cyc{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:7px;color:var(--ink);background:color-mix(in srgb,var(--pc) 22%,var(--card));vertical-align:2px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}.quick button:active{transform:scale(.97)}.quick .qi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.quick .qi svg{width:26px;height:26px;fill:none;stroke:var(--pri);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.quick .qn .qi{background:var(--fill)}.quick .qn .qi svg{stroke:#fff}.quick .qs .qi{background:none;width:50px;height:50px}.quick .qs .qi svg{width:50px;height:50px}
-.impuls{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;border-left:5px solid var(--fill)}.impuls .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri)}.impuls b{display:block;margin:6px 0 2px;font-size:17px}.impuls p{margin:0;color:var(--mute)}.impuls .ia{font-style:italic;text-decoration:line-through;text-decoration-color:rgba(214,69,69,.45)}.impuls .ib{color:var(--ink);margin-top:4px}.impuls .isatz{font-size:20px;line-height:1.3;margin:8px 0 2px}.impuls .if{margin-top:10px;color:var(--pri);font-weight:600}
+.impuls{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;border-left:5px solid var(--fill)}.impuls .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri)}.impuls b{display:block;margin:6px 0 2px;font-size:17px}.impuls p{margin:0;color:var(--mute)}.impuls .ia{font-style:italic}.impuls .ib{color:#2f6f80;font-weight:600;margin-top:4px}.impuls .isatz{font-size:20px;line-height:1.3;margin:8px 0 2px}.impuls .if{margin-top:10px;color:var(--pri);font-weight:600}
 .gratcta{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;cursor:pointer;font:inherit;color:inherit}.grat input{margin-top:8px}.gratlist{margin:10px 0 0;padding:0;list-style:none}.gratlist li{padding:8px 0;border-top:1px solid var(--line)}.gratlist li:first-child{border-top:0}.gratlist .d{font-size:12px;color:var(--mute);font-weight:600}
 .lhead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 4px}.lhead h3{margin:0;font-size:18px}
 .daycard{display:block;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,var(--card),var(--soft))}
@@ -204,30 +204,22 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .quad div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .quad b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
 .hint{font-size:13.5px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 0}
-.helplink{display:block;margin:0 auto 18px;background:none;border:0;color:var(--pri);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px}
-.helpcard{display:block;width:100%;margin:0 0 12px;padding:14px;border-radius:18px;border:1px solid #f3dfa6;background:#fdf6e3;color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-.helpbtn{display:block;margin:10px 0;padding:16px;border-radius:18px;background:#e4f0f5;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}.helpbtn small{display:block;font-weight:500;font-size:14px;color:var(--mute);margin-top:2px}.helpbtn.red{background:#fbe3e3;color:#a32a2a}
-.wgrp{margin:16px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wtile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:92px;padding:13px;border-radius:18px;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-align:left;cursor:pointer}.wtile:active{transform:scale(.97)}.wtile .we{font-size:30px;line-height:1}.wtile .wd{position:absolute;top:10px;right:11px;font-size:13px;opacity:.75}
-.wfocus{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:20px;border:0;background:linear-gradient(135deg,#fff3c4,#ffe0c2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.wfocus .we{font-size:36px;line-height:1}.wfocus small{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#b0641c}.wfocus b{font-size:17px}
-.wbadge{display:inline-block;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.whead{display:flex;align-items:center;gap:12px;margin:10px 0 14px}.whead .whe{font-size:44px;line-height:1}.whead h3{margin:0;font-size:22px}.wsrc{font-size:12px;color:var(--mute);font-weight:600}
-.wfact{padding:14px 16px;border-radius:18px;font-weight:600;margin:0 0 14px}
-.wlbl{margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--mute)}
-.wbub{position:relative;display:inline-block;padding:12px 16px;margin:0 0 8px;border-radius:20px 20px 20px 6px;font-weight:600;font-size:16px}
-.wrow{display:flex;align-items:center;gap:12px;padding:8px 0}.wrow .wic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px}.wrow b{display:block;font-size:16px}.wrow span{color:var(--mute);font-size:14px}
-.wstep{text-align:center;padding:6px 0 4px}.wbig{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:58px;margin:4px auto 12px}.wnum{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.wdots{display:flex;justify-content:center;gap:7px;margin:14px 0}.wdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.ampel{background:#1f2a33;border-radius:30px;padding:14px;display:grid;gap:12px}.ampel>div{display:flex;align-items:center;gap:14px;color:#fff}.ampel i{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-style:normal}.ampel b{display:block;font-size:17px}.ampel span{opacity:.85;font-size:15px}
-.onion{border-radius:28px;padding:10px 10px 12px;text-align:center;font-weight:800;color:#fff;font-size:15px}.onion .onion{margin-top:8px}.onion small{display:block;font-weight:600;font-size:11px;opacity:.9}
-.abcg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.abcg div{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--bg)}.abcg .L{flex:none;min-width:40px;height:40px;padding:0 6px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}.abcg b{font-size:14px;line-height:1.2}
-.dcard{padding:14px;border-radius:18px;margin:0 0 10px}.dcard b{font-size:16px}.dcard .x{margin:6px 0 4px;font-style:italic;color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(214,69,69,.5)}.dcard .y{font-weight:600}
-.acard{padding:14px;border-radius:18px;margin:0 0 10px;border-left:6px solid}.acard .n{font-weight:800;font-size:16px}.acard .v{margin:4px 0;color:var(--mute);font-style:italic}.acard .a{font-weight:600}
-.qcard{padding:16px 18px;border-radius:20px;margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.3}
-.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.needs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}.needs button span{font-size:30px}.needs button[aria-pressed=true]{background:#e0f2e8;border-color:#2f8a5f}
-.grat2{display:grid;gap:10px;margin-top:10px}.grat2 label{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:20px}.grat2 .ge{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}.grat2 input{margin:0;background:rgba(255,255,255,.75);border-color:transparent}
-.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gchips span{padding:7px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 4px;padding:2px 18px 8px;scrollbar-width:none}.wtabs::-webkit-scrollbar{display:none}
+.wtabs button{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-weight:600;font-size:14px;cursor:pointer}.wtabs button[aria-selected=true]{background:#2f6f80;border-color:#2f6f80;color:#fff}
+.wp{margin:0 0 12px;font-size:15px}
+.wsteps{list-style:none;margin:2px 0 12px;padding:0}.wsteps li{position:relative;padding:0 0 14px 44px;min-height:32px}.wsteps li .n{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#2f6f80;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}.wsteps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:2px;width:2px;background:#cfe6dc}.wsteps b{display:block;font-size:15px}.wsteps span{color:var(--mute);font-size:14px}
+.wq{padding:11px 14px;border-radius:14px;background:#e6f4ee;border-left:4px solid #3a8f94;margin:0 0 8px;font-weight:600;font-size:15px}
+.wtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.wtags span{padding:7px 12px;border-radius:99px;background:#eef7f3;border:1px solid #d3e9df;font-size:14px}
+.wflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}.wflow span{padding:7px 11px;border-radius:10px;background:#e6f4ee;font-size:14px;font-weight:600}.wflow i{color:#3a8f94;font-style:normal;font-weight:700}
+.onion{border-radius:22px;padding:9px 9px 10px;text-align:center;font-weight:700;color:#fff;font-size:14px}.onion .onion{margin-top:7px}
+.dcard{padding:12px 14px;border-radius:14px;background:#eef7f3;margin:0 0 8px}.dcard b{font-size:15px}.dcard .x{margin:4px 0 2px;font-style:italic;color:var(--mute);font-size:14px}.dcard .y{font-weight:600;color:#2f6f80;font-size:15px}
+.dlist>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.dlist b{font-weight:600}.dlist span{color:var(--mute);text-align:right}
+.acard{padding:12px 14px;border-radius:14px;margin:0 0 8px;background:#eef7f3;border-left:4px solid}.acard .n{font-weight:700}.acard .v{margin:3px 0;color:var(--mute);font-style:italic;font-size:14px}.acard .a{font-weight:600;font-size:15px}
+.sgfv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.sgfv div{padding:10px 12px;border-radius:14px;background:#eef7f3}.sgfv b{display:block;color:#2f6f80;font-size:14px}.sgfv span{font-size:13px;color:var(--mute)}
+.abcg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.abcg div{display:flex;align-items:center;gap:10px;padding:7px;border-radius:12px;background:#eef7f3}.abcg .L{flex:none;min-width:36px;height:36px;padding:0 6px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}.abcg b{font-size:14px;font-weight:600;line-height:1.2}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:0 0 10px}.needs button{padding:12px 6px;border-radius:12px;border:1px solid #d3e9df;background:var(--card);font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}.needs button[aria-pressed=true]{background:#2f6f80;border-color:#2f6f80;color:#fff}
+.grat2{display:grid;gap:8px;margin-top:10px}.grat2 label{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:16px;background:#eef7f3}.grat2 .ge{flex:none;width:34px;height:34px;border-radius:50%;background:#3a8f94;color:#fff;display:grid;place-items:center;font-weight:700}.grat2 input{margin:0;background:#fff;border-color:transparent}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gchips span{padding:7px 12px;border-radius:99px;font-size:14px;background:#eef7f3;border:1px solid #d3e9df}
 .foot{text-align:center;margin:28px 0 8px;color:var(--mute);font-size:13px}.foot img{width:120px;height:auto;display:block;margin:0 auto 8px}
 .hact{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
 .hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:46px;min-height:46px;border:0;background:none;color:var(--mute);font-size:10.5px;font-weight:600;text-decoration:none;cursor:pointer;padding:0;border-radius:12px}
@@ -354,7 +346,6 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
 
 <section data-v="werkzeuge">
   <button class="card stopcard" id="stopBig"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg><span><b style="font-size:18px">Impuls? Stopp-Übung</b><br><span class="small mute">Stopp · Denken · Prüfen · Handeln<br>Dauert etwa eine Minute.</span><br><span class="small" id="stopCount" style="color:var(--pri);font-weight:600"></span></span></button>
-  <button class="helpcard" id="helpTools">💛 Wenn es mir zu viel wird</button>
   <div class="card">
     <h3>Schnell runterfahren</h3>
     <div class="row"><button class="btn pri" id="tBreathe">1 Minute atmen</button><button class="btn" id="tSense">5-4-3-2-1 Sinne</button></div>
@@ -363,10 +354,10 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul>
   </div>
   <div class="card">
-    <h3 style="margin-bottom:2px">Wissen</h3>
-    <p class="small mute" style="margin:0 0 12px">Das Wichtigste aus deiner Therapie. Zum Antippen.</p>
+    <h3 style="margin-bottom:10px">Wissen aus der Therapie</h3>
+    <div class="wtabs" id="wTabs" role="tablist"></div>
     <div id="wBox"></div>
-    <p class="small mute" style="margin:14px 0 0">Erinnerungs- und Übungshilfe. Ersetzt keine Therapie. 📄 = aus deiner Therapie.</p>
+    <p class="small mute" style="margin:12px 0 0">In eigenen Worten aus Arbeitsblättern und Gruppe. Ersetzt keine Therapie.</p>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
@@ -374,7 +365,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div id="tCards"></div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between"><h3 style="margin:0">✨ Drei gute Dinge</h3><button class="btn link" id="tGrat">+ Heute</button></div>
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Drei gute Dinge</h3><button class="btn link" id="tGrat">+ Heute</button></div>
     <p class="small mute" style="margin:4px 0 0">Jeden Abend drei Dinge, für die du dankbar bist. Der Rückblick hilft an schweren Tagen.</p>
     <ul class="gratlist" id="tGratList"></ul>
   </div>
@@ -413,10 +404,10 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · s</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · t</p>
 </section>
 
-<footer class="foot"><button class="helplink" id="helpFoot">💛 Wenn es mir zu viel wird</button><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
+<footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
 </main>
 
 <nav id="nav">
@@ -526,10 +517,10 @@ const hasDay=d=>!!d&&(d.sleep!=null||!!d.med||MET.some(m=>d[m[0]]!=null)||(Array
 const dayTxt=d=>{if(!hasDay(d))return"";const p=[];if(d.sleep!=null)p.push("Schlaf "+SLEEP[d.sleep]);if(d.med)p.push("Medikament "+(MED.find(m=>m[0]===d.med)||["",""])[1]);if(enAvg(d)!=null)p.push(`Energie ${enTxt(d)}`);if(d.stress!=null)p.push(`Druck von außen ${d.stress}/10`);if(d.mask!=null)p.push(`Maskieren ${d.mask}/10`);if(d.reg!=null)p.push(`Regulation ${d.reg}/10`);return p.join(" · ")};
 const lvl=v=>v==null?null:v<=3?"niedrig":v<=6?"mittel":"hoch";
 function gratHtml(d){const g=Array.isArray(d.grat)?d.grat:[];
-  return `<p class="mute small" style="margin:0">Auch Kleines zählt. Es muss keine Leistung sein.</p><div class="grat2">${[["☀️","Heute war schön …","#fdf3d0"],["💛","Dankbar bin ich für …","#fce9dc"],["🌱","Gut tat mir …","#dff2e7"]].map(([e,ph,bg],i)=>`<label style="background:${bg}"><span class="ge">${e}</span><input type="text" id="gr${i}" maxlength="140" placeholder="${ph}" value="${esc(g[i]||"")}"></label>`).join("")}</div>`}
+  return `<p class="mute small" style="margin:0">Auch Kleines zählt. Es muss keine Leistung sein.</p><div class="grat2">${["Heute war schön …","Dankbar bin ich für …","Gut tat mir …"].map((ph,i)=>`<label><span class="ge">${i+1}</span><input type="text" id="gr${i}" maxlength="140" placeholder="${ph}" value="${esc(g[i]||"")}"></label>`).join("")}</div>`}
 function gratBind(d){[0,1,2].forEach(i=>{$("#gr"+i).addEventListener("input",e=>{const g=Array.isArray(d.grat)?d.grat.slice(0,3):[];while(g.length<3)g.push("");g[i]=e.target.value.trim()?e.target.value:"";if(g.some(x=>x.trim()))d.grat=g;else delete d.grat;saveDays()})})}
 function gratSheet(key){key=key||dLocal(new Date());const d=days[key]||(days[key]={});
-  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">✨ Drei gute Dinge · ${esc(dayLabel(parseDay(key)))}</h3><button class="btn link" id="grDone" style="flex:none">Fertig</button></div>${gratHtml(d)}`);
+  openSheet(`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Drei gute Dinge · ${esc(dayLabel(parseDay(key)))}</h3><button class="btn link" id="grDone" style="flex:none">Fertig</button></div>${gratHtml(d)}`);
   gratBind(d);setTimeout(()=>{const f=$("#gr0");if(f&&!f.value)f.focus()},250);
   $("#grDone").onclick=()=>{closeSheet();render();toast(d.grat?"Gespeichert":"Nichts eingetragen")}}
 function dayCheck(key){
@@ -706,7 +697,7 @@ function drawTools(){
   $("#tCards").innerHTML=tools.cards.length?tools.cards.map(c=>`<button class="tcard" data-card="${esc(c.id)}"><b>${esc(c.t||"Notiz")}</b>${c.x?`<span>${esc(c.x)}</span>`:""}</button>`).join(""):"";
   $("#tCards").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>cardEdit(b.dataset.card));
   const gl=Object.keys(days).filter(k=>Array.isArray(days[k].grat)&&days[k].grat.some(x=>x.trim())).sort().reverse();
-  $("#tGratList").innerHTML=gl.slice(0,7).map(k=>`<li data-gk="${k}"><div class="d">${esc(dayLabel(parseDay(k)))}</div><div class="gchips">${days[k].grat.map((x,m)=>x.trim()?`<span style="background:${["#fdf3d0","#fce9dc","#dff2e7"][m]}">${["☀️","💛","🌱"][m]} ${esc(x)}</span>`:"").join("")}</div></li>`).join("")||`<li class="small mute">Noch nichts eingetragen.</li>`;
+  $("#tGratList").innerHTML=gl.slice(0,7).map(k=>`<li data-gk="${k}"><div class="d">${esc(dayLabel(parseDay(k)))}</div><div class="gchips">${days[k].grat.map(x=>x.trim()?`<span>${esc(x)}</span>`:"").join("")}</div></li>`).join("")||`<li class="small mute">Noch nichts eingetragen.</li>`;
   $("#tGratList").querySelectorAll("[data-gk]").forEach(li=>li.onclick=()=>gratSheet(li.dataset.gk));
   drawWissen();
 }
@@ -721,65 +712,71 @@ const entryCard=e=>{const d=new Date(e.ts);const emo=e.emo.map(k=>`<span class="
   ${emo?`<div class="pills">${emo}</div>`:""}${e.sit?`<div class="clip">${esc(e.sit)}</div>`:""}
   ${e.trig.length||e.ctx.length?`<div class="pills">${e.ctx.map(t=>`<span class="tag t2">${esc(t)}</span>`).join("")}${e.trig.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
   ${e.ten!=null||e.en!=null||e.imp==="acted"||e.pause==="yes"||e.pause==="part"?`<div class="tags">${e.ten!=null?`<span class="mm small" style="font-weight:500">Anspannung <span><b style="width:${e.ten*10}%;background:${tenCol(e.ten)}"></b></span>${e.ten}</span>`:""}${e.en!=null?`<span class="mm small" style="font-weight:500">Energie <span><b style="width:${e.en*10}%;background:${enCol(e.en)}"></b></span>${e.en}</span>`:""}${e.imp==="acted"?`<span class="tag imp">Impuls nachgegeben</span>`:""}${e.pause==="yes"?`<span class="tag pau">Pause geschafft</span>`:e.pause==="part"?`<span class="tag pau">teilweise gebremst</span>`:""}</div>`:""}${e.after==null&&!e.react&&!e.imp&&!e.demo&&Date.now()-new Date(e.ts)<7*864e5?`<div style="margin-top:8px"><span class="todo">Danach noch ergänzen</span></div>`:""}</button>`};
-const WG={imp:["Impulse","#3a7a96","#e2eff5"],gef:["Gefühle","#c9601f","#fce9dc"],vor:["Vorbeugen","#2f8a5f","#dff2e7"],ich:["Ich & meine Gedanken","#7d58a6","#eee6f7"]};
-const QC=[["#e2eff5","#1f4d61"],["#fce9dc","#8a3d0f"],["#dff2e7","#1f5e40"],["#eee6f7","#4f3470"],["#fdf3d0","#6e5208"],["#fbe3e8","#8a2741"]];
 const SAETZE=["Erst regulieren, dann handeln.","Meine Gefühle haben immer Berechtigung. Gestalten kann ich den Umgang damit.","Ein Gefühl ist kein Beweis dafür, dass mein Gedanke stimmt.","Meine Lebendigkeit ist keine Schwäche.","Ich lasse mich nicht von der Meinung anderer leiten.","Druck rausnehmen. Loslassen lernen. Auch mal einfach nichts tun.","Annehmen, was ich nicht ändern kann.","Wenn ich etwas nicht schaffe, ist das kein Scheitern, sondern Training."];
 const DENK=[
- {n:"Gedankenlesen",s:1,b:"Sie mag mich nicht.",g:"Ich weiß es nicht. Ich kann nachfragen."},
- {n:"Personalisierung",s:1,b:"Es liegt an mir, ich bin zu viel.",g:"Welche anderen Gründe gibt es?"},
- {n:"Emotionale Beweisführung",s:1,b:"Ich fühle mich nicht wertgeschätzt, also bin ich es nicht.",g:"Das Gefühl ist berechtigt, aber kein Beweis."},
- {n:"Etikettierung",s:1,b:"Ich bin austauschbar.",g:"Ein Satz sagt nichts über meinen ganzen Wert."},
- {n:"Nur das Negative sehen",s:1,b:"Das Lob im selben Gespräch geht unter.",g:"Was war auch da?",nq:1},
- {n:"Katastrophisieren",b:"Ich komme nie weiter.",g:"Ein Gespräch ist noch keine Entscheidung."},
- {n:"Willkürlicher Schluss",g:"Welche Erklärung wäre noch möglich?"},
- {n:"Aus einmal wird immer",g:"Wann war es anders?"},
- {n:"Alles oder nichts",g:"Was liegt dazwischen?"},
- {n:"Negatives groß, Positives klein",g:"Wie würde ich es bei einer Freundin sehen?"},
- {n:"Tunnelblick",g:"Was übersehe ich gerade?"},
- {n:"Sollte- und Muss-Sätze",g:"Wer sagt das? Was wäre gut genug?"}];
+ {n:"Gedankenlesen",k:"Ich glaube zu wissen, was andere denken.",s:1,b:"Sie mag mich nicht.",g:"Ich weiß es nicht. Ich kann nachfragen."},
+ {n:"Personalisierung",k:"Ich sehe mich als Ursache.",s:1,b:"Es liegt an mir, ich bin zu viel.",g:"Welche anderen Gründe gibt es?"},
+ {n:"Emotionale Beweisführung",k:"Ich fühle es, also stimmt es.",s:1,b:"Ich fühle mich nicht wertgeschätzt, also bin ich es nicht.",g:"Das Gefühl ist berechtigt, aber kein Beweis."},
+ {n:"Etikettierung",k:"Ein Ereignis wird zum Gesamturteil.",s:1,b:"Ich bin austauschbar.",g:"Ein Satz sagt nichts über meinen ganzen Wert."},
+ {n:"Selektive Abstraktion",k:"Nur das Negative bleibt hängen.",s:1,b:"Das Lob im selben Gespräch geht unter.",g:"Was war auch da?",nq:1},
+ {n:"Katastrophisieren",k:"Mögliche Folgen werden überbewertet.",b:"Ich komme nie weiter.",g:"Ein Gespräch ist noch keine Entscheidung."},
+ {n:"Willkürliche Schlussfolgerung",k:"Schluss ohne Prüfung.",g:"Welche Erklärung wäre noch möglich?"},
+ {n:"Übergeneralisierung",k:"Aus einmal wird immer.",g:"Wann war es anders?"},
+ {n:"Alles oder nichts",k:"Nur Schwarz oder Weiß.",g:"Was liegt dazwischen?"},
+ {n:"Maximieren / Minimieren",k:"Negatives groß, Positives klein.",g:"Wie würde ich es bei einer Freundin sehen?"},
+ {n:"Selektive Aufmerksamkeit",k:"Tunnelblick auf einen Aspekt.",g:"Was übersehe ich gerade?"},
+ {n:"Sollte- und Muss-Sätze",k:"Strenge innere Regeln.",g:"Wer sagt das? Was wäre gut genug?"}];
 const ANTEILE=[
- {e:"🗯️",n:"Innerer Kritiker",v:"„Das reicht noch nicht.“",a:"Ich muss mich nicht abwerten, um mich zu motivieren.",c:"#d64545",bg:"#fbe3e3"},
- {e:"🏃‍♀️",n:"Antreiber",v:"„Mach weiter, werde besser.“",a:"Danke für den Antrieb. Pause ist kein Rückschritt.",c:"#e07b39",bg:"#fce9dc"},
- {e:"🧸",n:"Verletzliches Kind",v:"Braucht Sicherheit, Trost, gesehen werden.",a:"Du bist wertvoll, egal was du erreichst.",c:"#d4a017",bg:"#fdf3d0"},
- {e:"🛡️",n:"Schützender Anteil",v:"Lächeln, funktionieren, ablenken.",a:"Hilft mir das gerade, oder verdeckt es ein Bedürfnis?",c:"#3a7a96",bg:"#e2eff5"},
- {e:"🧭",n:"Erwachsenes Ich",v:"Nimmt alle wahr, setzt Grenzen, holt Hilfe.",a:"Ich sehe dich. Wir gehen Schritt für Schritt.",c:"#2f8a5f",bg:"#dff2e7"}];
-const DRUCK=["Auch mal einfach nichts tun.","Trust the process. Veränderung braucht Zeit.","Mein Bewegungsdrang darf sein. Ich darf aufstehen.","Außen ruhig heißt nicht innen ruhig.","Ich kann nicht kontrollieren, was andere sagen. Nur wie ich reagiere.","Mit meinem jüngeren Ich mitfühlend sein."];
-const wrows=(g,arr)=>arr.map(([e,t,x])=>`<div class="wrow"><span class="wic" style="background:${WG[g][2]}">${e}</span><div><b>${t}</b>${x?`<span>${x}</span>`:""}</div></div>`).join("");
-const wbub=(g,t)=>`<div class="wbub" style="background:${WG[g][2]};color:${WG[g][1]}">${t}</div><br>`;
-const WT=[
- {id:"impulse",g:"imp",e:"⚡",t:"Zeit gewinnen",src:"Aus der Therapie",html:()=>`<div class="wfact" style="background:${WG.imp[2]}">💡 Impulse steuern ist lernbar. Es braucht viele Wiederholungen. Anfangs laut sagen.</div><p class="wlbl">Sätze, die Zeit kaufen</p>${wbub("imp","„Ich brauche einen Moment.“")}${wbub("imp","„Ich denke kurz nach und melde mich gleich.“")}<p class="wlbl">Oder kurz raus</p>${wrows("imp",[["🚶","Ein paar Schritte gehen"],["💧","Wasser holen, Ort wechseln"],["📵","Handy erst nach der Aufgabe"],["📝","Post-it als Erinnerung"]])}`},
- {id:"ampel",g:"imp",e:"🚦",t:"Faust-Ampel",html:()=>`<div class="ampel"><div><i style="background:#e0453e;box-shadow:0 0 22px #e0453e">✊</i><div><b>Faust schließen</b><span>Stopp.</span></div></div><div><i style="background:#f2b705;box-shadow:0 0 22px #f2b705">🖐️</i><div><b>Faust öffnen</b><span>„Lass mich kurz nachdenken.“</span></div></div><div><i style="background:#3fb46b;box-shadow:0 0 22px #3fb46b">⚖️</i><div><b>Abwägen</b><span>Was gewinne ich? Was verliere ich?</span></div></div></div><p class="small mute" style="margin:12px 2px 0">Unauffällig. Klappt auch mitten im Gespräch.</p>`},
- {id:"drang",g:"imp",e:"🌀",t:"Starker Drang",src:"Aus der Therapie",steps:[["🏷️","Benennen","„Da ist der Drang nach …“"],["🎧","Ablenken","Aufräumen, tanzen, Kaugummi, kurz raus."],["💬","Satz sagen","„Der Drang geht vorbei.“"]]},
- {id:"emo",g:"gef",e:"🔥",t:"Wenn es emotional wird",src:"Aus der Therapie",steps:[["🏃‍♀️","Körper zuerst","Ort wechseln · kaltes Wasser · Bewegung"],["🏷️","Gefühl benennen","„Ich fühle mich …“ Ohne Wertung."],["⚡","Impuls benennen","„Ich hätte jetzt den Drang, …“"],["🔭","Langfristig sinnvoll?","Ja: handeln. Nein: abschwächen, Gegenteil tun."],["🔄","Andere Erklärung","„Was, wenn es nicht gegen mich gerichtet ist?“ Drei andere Gründe."],["🤲","Akzeptieren","„Ich fühle mich …, weil …, und das ist in Ordnung.“ Locker lassen."]]},
- {id:"zwiebel",g:"gef",e:"🧅",t:"Gefühlszwiebel",src:"Aus der Therapie",html:()=>`<p class="stepS" style="margin:0 0 12px">Ärger liegt oft obenauf. Was liegt darunter?</p><div class="onion" style="background:#d64545">Ärger<div class="onion" style="background:#e07b39">Frustration<div class="onion" style="background:#d4a017">Enttäuschung<div class="onion" style="background:#3a9a8a">Ohnmacht<div class="onion" style="background:#3a7a96">Angst<div class="onion" style="background:#7d58a6;padding:14px 8px">Minderwertigkeit</div></div></div></div></div></div><div class="wfact" style="background:${WG.gef[2]};margin-top:14px">🚨 Frühwarnzeichen erkennen: Früh gegensteuern ist leicht.</div>`},
- {id:"welle",g:"gef",e:"🌊",t:"Gefühle sind Wellen",html:()=>`<svg viewBox="0 0 320 150" style="width:100%;height:auto"><defs><linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="#6dba96"/><stop offset=".5" stop-color="#e07b39"/><stop offset="1" stop-color="#6dba96"/></linearGradient></defs><path d="M5 130 C70 130 110 20 160 20 S250 130 315 130" fill="none" stroke="url(#wv)" stroke-width="9" stroke-linecap="round"/><text x="40" y="106" font-size="14" font-weight="700" fill="#2f8a5f">steigt</text><text x="160" y="12" font-size="14" font-weight="700" fill="#c9601f" text-anchor="middle">Höhepunkt</text><text x="280" y="106" font-size="14" font-weight="700" fill="#2f8a5f" text-anchor="end">flacht ab</text></svg><div class="qcard" style="background:${WG.gef[2]};color:#8a3d0f;margin-top:10px">„Hallo Gefühl, ich habe dich erwartet. Du gehst wieder vorbei.“</div><p class="small mute" style="margin:6px 2px 0">📄 Abendsatz aus der Therapie</p>`},
- {id:"needs",g:"vor",e:"🍎",t:"Basic-Needs-Check",src:"Aus der Therapie",html:()=>`<p class="stepS" style="margin:0 0 12px">Vor allem vor schwierigen Gesprächen. Tipp an, was erledigt ist.</p><div class="needs" id="needs">${[["🍽️","gegessen"],["💧","getrunken"],["🚶","bewegt"],["😴","geschlafen"],["☕","Pause gehabt"]].map(([e,t])=>`<button type="button" aria-pressed="false"><span>${e}</span>${t}</button>`).join("")}</div><div class="wfact" id="needsRes" style="background:${WG.vor[2]};margin-top:14px">Ein Nein? Erst das lösen. Dann reden oder entscheiden.</div>`,
-  bind:()=>{const bs=[...sheet.querySelectorAll("#needs button")];bs.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));$("#needsRes").textContent=bs.every(x=>x.getAttribute("aria-pressed")==="true")?"✅ Alles da. Du bist gut vorbereitet.":"Ein Nein? Erst das lösen. Dann reden oder entscheiden."})}},
- {id:"energie",g:"vor",e:"🔋",t:"Energie einteilen",html:()=>wrows("vor",[["⏸️","Pause vor dem Einbruch","nicht erst danach"],["⏰","Obergrenze vorher setzen","„bis 17 Uhr, dann Schluss“"],["🛋️","Nach Vollgas ein ruhiger Tag"],["⏱️","Pflicht klein halten","15 Minuten, mit Musik"],["🚪","Pausen an Anlässe koppeln","z. B. an einen Raumwechsel"]])},
- {id:"abc",g:"vor",e:"🔤",t:"ABC Gesund",src:"Aus der Therapie",html:()=>`<div class="abcg">${[["A","Angenehmes sammeln","#e07b39"],["B","Beziehungen pflegen","#d64545"],["C","Chaos vorbeugen","#7d58a6"],["G","Bewegung","#2f8a5f"],["E","Essen & Trinken","#d4a017"],["S","Schlaf","#3a7a96"],["UN","Behandlung & Medis","#3a9a8a"],["D","Drogen & Alkohol meiden","#5c6b7d"]].map(([l,t,c])=>`<div><span class="L" style="background:${c}">${l}</span><b>${t}</b></div>`).join("")}</div>`},
- {id:"denk",g:"ich",e:"🧠",t:"Denkfehler-Check",src:"Aus der Therapie",html:()=>`<p class="stepS" style="margin:0 0 12px">⭐ Diese passten zu meinem Beispiel:</p>${DENK.filter(d=>d.s).map((d,k)=>`<div class="dcard" style="background:${QC[k%QC.length][0]}"><b>⭐ ${d.n}</b><div class="x">${d.nq?d.b:`„${d.b}“`}</div><div class="y">→ ${d.g}</div></div>`).join("")}<p class="wlbl">Weitere Denkfehler</p>${DENK.filter(d=>!d.s).map(d=>`<div class="wrow" style="padding:6px 0"><span class="wic" style="background:${WG.ich[2]};width:36px;height:36px;font-size:16px">💭</span><div><b style="font-size:15px">${d.n}</b><span>→ ${d.g}</span></div></div>`).join("")}`},
- {id:"anteile",g:"ich",e:"🎭",t:"Wer spricht gerade?",src:"Aus der Gruppe",html:()=>ANTEILE.map(a=>`<div class="acard" style="background:${a.bg};border-color:${a.c}"><div class="n">${a.e} ${a.n}</div><div class="v">${a.v}</div><div class="a">→ ${a.a}</div></div>`).join("")+`<p class="small mute" style="margin:4px 2px 0">Antworten teils ergänzt.</p>`},
- {id:"bus",g:"ich",e:"🚌",t:"Der Bus",src:"Aus der Gruppe",html:()=>`<div style="font-size:48px;text-align:center;letter-spacing:6px;margin:4px 0 8px">🚌🚍🚎</div><div class="qcard" style="background:${WG.ich[2]};color:#4f3470">Falsch abgebogen? Aussteigen. Einen anderen Bus nehmen.</div><div class="qcard" style="background:#fdf3d0;color:#6e5208">💎 Meinen Wert nehme ich in jeden Bus mit.</div>${wrows("ich",[["🧭","Ein falscher Weg heißt nicht, dass ich falsch bin."],["👥","Wichtig sind die Menschen in meinem Bus."],["🛤️","Was ist mein Weg, was nur Norm?"]])}`},
- {id:"druck",g:"ich",e:"🎈",t:"Druck rausnehmen",src:"Aus der Gruppe",html:()=>DRUCK.map((t,k)=>`<div class="qcard" style="background:${QC[k%QC.length][0]};color:${QC[k%QC.length][1]};font-size:17px">${t}</div>`).join("")},
- {id:"saetze",g:"ich",e:"💬",t:"Meine Sätze",html:()=>SAETZE.map((t,k)=>`<div class="qcard" style="background:${QC[k%QC.length][0]};color:${QC[k%QC.length][1]}">${t}</div>`).join("")}];
-const WFOCUS=["ampel","drang","emo","needs","impulse","denk","anteile","zwiebel"];
-function wHead(T){const g=WG[T.g];return `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="wbadge" style="background:${g[2]};color:${g[1]}">${g[0]}</span><button class="btn link" id="wX" style="min-height:36px;flex:none">Schließen</button></div><div class="whead"><span class="whe">${T.e}</span><div><h3>${T.t}</h3>${T.src?`<span class="wsrc">📄 ${T.src}</span>`:""}</div></div>`}
-function openTopic(id){const T=WT.find(x=>x.id===id);if(!T)return;const g=WG[T.g];
-  if(T.steps){let k=0;const n=T.steps.length;const draw=()=>{const st=T.steps[k];
-    openSheet(wHead(T)+`<div class="wstep"><div class="wbig" style="background:${g[2]}">${st[0]}</div><div class="wnum" style="color:${g[1]}">Schritt ${k+1} von ${n}</div><p class="stepT">${st[1]}</p><p class="stepS">${st[2]}</p></div><div class="wdots">${T.steps.map((_,m)=>`<i style="${m<=k?`background:${g[1]}`:""}"></i>`).join("")}</div><div class="row"><button class="btn" id="tpPrev"${k?"":" disabled style=\"opacity:.4\""}>Zurück</button><button class="btn pri" id="tpNext">${k<n-1?"Weiter":"Fertig"}</button></div>`);
-    $("#wX").onclick=closeSheet;$("#tpPrev").onclick=()=>{if(k){k--;draw()}};$("#tpNext").onclick=()=>{if(k<n-1){k++;draw()}else closeSheet()}};draw();return}
-  openSheet(wHead(T)+T.html());$("#wX").onclick=closeSheet;if(T.bind)T.bind()}
-function weekNo(){const t=new Date();return Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/6048e5)}
-function drawWissen(){const f=WT.find(x=>x.id===WFOCUS[weekNo()%WFOCUS.length]);
-  $("#wBox").innerHTML=`<button class="wfocus" data-w="${f.id}"><span class="we">${f.e}</span><span><small>Skill der Woche</small><b>${f.t}</b></span></button>`+Object.keys(WG).map(g=>`<div class="wgrp" style="color:${WG[g][1]}">${WG[g][0]}</div><div class="wgrid">${WT.filter(x=>x.g===g).map(x=>`<button class="wtile" data-w="${x.id}" style="background:${WG[g][2]}"><span class="we">${x.e}</span>${x.src?`<span class="wd">📄</span>`:""}${x.t}</button>`).join("")}</div>`).join("");
-  $("#wBox").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>openTopic(b.dataset.w))}
-function helpSheet(){openSheet(`<div class="row" style="justify-content:flex-end"><button class="btn link" id="wX" style="min-height:36px;flex:none">Schließen</button></div><div class="whead"><span class="whe">💛</span><div><h3>Wenn es mir zu viel wird</h3><span class="wsrc">Du musst das nicht allein schaffen.</span></div></div><div class="helpbtn" style="background:#dff2e7">🗣️ Therapeutin oder Hausarztpraxis<small>anrufen oder schreiben</small></div><a class="helpbtn" href="tel:08001110111">☎️ Telefonseelsorge<small>0800 111 0 111 · kostenlos, rund um die Uhr</small></a><a class="helpbtn red" href="tel:112">🚑 Notfall: 112</a>`);$("#wX").onclick=closeSheet}
-$("#helpTools").onclick=helpSheet;$("#helpFoot").onclick=helpSheet;
+ {n:"Innerer Kritiker",v:"„Das reicht noch nicht.“",a:"Ich muss mich nicht abwerten, um mich zu motivieren.",c:"#2f6f80"},
+ {n:"Antreiber",v:"„Mach weiter, werde besser.“",a:"Danke für den Antrieb. Pause ist kein Rückschritt.",c:"#3a8590"},
+ {n:"Verletzliches Kind",v:"Braucht Sicherheit, Trost, gesehen werden.",a:"Du bist wertvoll, egal was du erreichst.",c:"#449a94"},
+ {n:"Schützender Anteil",v:"Relativieren, lächeln, funktionieren, ablenken.",a:"Hilft mir das gerade, oder verdeckt es ein Bedürfnis?",c:"#56a98d"},
+ {n:"Erwachsenes Ich",v:"Nimmt alle wahr, setzt Grenzen, holt Hilfe.",a:"Ich sehe dich. Wir gehen Schritt für Schritt.",c:"#7bbf9f"}];
+const DRUCK=["Meinen inneren Anspruch runterschrauben. Auch mal nichts tun.","Trust the process. Veränderung braucht Zeit.","Mein Bewegungsdrang darf sein. Ich darf aufstehen.","Wer außen ruhig wirkt, ist nicht unbedingt innen ruhig.","Mit meinem jüngeren Ich mitfühlend sein.","Ich kann nicht kontrollieren, was andere sagen. Nur wie ich reagiere."];
+const wst=arr=>`<ol class="wsteps">${arr.map(([t,x],k)=>`<li><span class="n">${k+1}</span><b>${t}</b>${x?`<span>${x}</span>`:""}</li>`).join("")}</ol>`;
+const wqs=arr=>arr.map(t=>`<div class="wq">${t}</div>`).join("");
+const wtg=arr=>`<div class="wtags">${arr.map(t=>`<span>${t}</span>`).join("")}</div>`;
+const ONC=["#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
+const WTABS=[
+ {id:"imp",n:"Impulse",items:[
+  {id:"impulse",q:"Warum ist ein Impuls so schnell?",html:()=>`<p class="wp">Die gedankliche Steuerung fehlt während der Handlung. Sie ist lernbar, braucht aber viele bewusste Wiederholungen. Anfangs laut aussprechen.</p><div class="wflow"><span>Stopp</span><i>›</i><span>Denken</span><i>›</i><span>Prüfen</span><i>›</i><span>Tun</span></div><button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
+  {id:"zeit",q:"Wie gewinne ich Zeit?",html:()=>wqs(["„Ich brauche einen Moment.“","„Ich denke kurz darüber nach und melde mich gleich.“"])+wtg(["Kurz raus","Wasser holen","Ort wechseln","Erst die Aufgabe, dann das Handy","Post-it als Erinnerung"])},
+  {id:"drang",q:"Was tue ich bei starkem Drang?",html:()=>wst([["Drang benennen","„Da ist der Drang nach …“"],["Leichte Ablenkung","Aufräumen, tanzen, lesen, Kaugummi, kurz raus"],["Satz sagen","„Der Drang geht vorbei.“"]])}]},
+ {id:"gef",n:"Gefühle",items:[
+  {id:"emo",q:"Was mache ich, wenn es emotional wird?",html:()=>wst([["Körper zuerst","Ort wechseln, kaltes Wasser, Bewegung"],["Gefühl benennen","„Ich fühle mich …“ – ohne Wertung"],["Impuls benennen","„Ich hätte jetzt den Drang, …“"],["Langfristig sinnvoll?","Ja: handeln. Nein: abschwächen, Gegenteil tun"],["Andere Erklärung suchen","Was, wenn es nicht gegen mich gerichtet ist?"],["Akzeptieren","„Ich fühle mich …, weil …, und das ist in Ordnung.“"]])},
+  {id:"zwiebel",q:"Was liegt unter dem Ärger?",html:()=>{const L=["Ärger","Frustration","Enttäuschung","Ohnmacht","Angst","Minderwertigkeit"];let h="";for(let k=L.length-1;k>=0;k--)h=`<div class="onion" style="background:${ONC[k]};${k===5?"color:#1f4d3c;padding:12px 8px":""}">${L[k]}${h}</div>`;return `<p class="wp">Ärger liegt oft obenauf. Darunter steckt meist mehr.</p>${h}<p class="wp" style="margin:12px 0 0">Frühwarnzeichen erkennen: Früh gegensteuern ist leicht.</p>`}},
+  {id:"akzeptanz",q:"Wie nehme ich ein Gefühl an?",html:()=>`<div class="wflow"><span>Entspannen</span><i>›</i><span>Gefühl benennen</span><i>›</i><span>Auslöser benennen</span><i>›</i><span>Akzeptieren</span><i>›</i><span>Satz wiederholen</span></div>`+wqs(["„Hallo Gefühl, ich habe dich erwartet. Du gehst wieder vorbei.“"])}]},
+ {id:"ged",n:"Gedanken",items:[
+  {id:"denk",q:"Wie mache ich mir das Leben schwer?",html:()=>`<p class="wp">Diese Denkfehler passen zu mir:</p>${DENK.filter(d=>d.s).map(d=>`<div class="dcard"><b>${d.n}</b><div class="x">${d.nq?d.b:`„${d.b}“`}</div><div class="y">→ ${d.g}</div></div>`).join("")}<p class="wp" style="margin:14px 0 4px;font-weight:600">Weitere</p><div class="dlist">${DENK.filter(d=>!d.s).map(d=>`<div><b>${d.n}</b><span>${d.k}</span></div>`).join("")}</div>`},
+  {id:"sgfv",q:"Was ist eigentlich passiert?",html:()=>`<div class="sgfv"><div><b>1 Situation</b><span>Nur Fakten</span></div><div><b>2 Gedanke</b><span>Was ging mir durch den Kopf?</span></div><div><b>3 Gefühl</b><span>Was, wie stark (0–100)?</span></div><div><b>4 Verhalten</b><span>Was habe ich getan?</span></div></div>`}]},
+ {id:"ich",n:"Selbstwert",items:[
+  {id:"anteile",q:"Wer spricht gerade in mir?",html:()=>ANTEILE.map(a=>`<div class="acard" style="border-color:${a.c}"><div class="n">${a.n}</div><div class="v">${a.v}</div><div class="a">→ ${a.a}</div></div>`).join("")},
+  {id:"reihe",q:"Was denke ich selbst darüber?",html:()=>wst([["Zuerst","Was denke ICH über mein Verhalten?"],["Dann erst","Gibt es echtes Feedback – oder ist das nur meine Vermutung?"]])+wqs(["Feedback ist Information, kein Urteil.","Auffallen heißt sichtbar sein, nicht falsch sein."])},
+  {id:"bus",q:"Was, wenn ich falsch abgebogen bin?",html:()=>`<p class="wp">Es gibt viele Busse und viele Richtungen. Ich kann aussteigen und einen anderen nehmen.</p>`+wqs(["Meinen Wert nehme ich in jeden Bus mit.","Ein falscher Weg heißt nicht, dass ich falsch bin.","Wichtig sind die Menschen in meinem Bus."])},
+  {id:"druck",q:"Wie nehme ich Druck raus?",html:()=>wqs(DRUCK)}]},
+ {id:"vor",n:"Vorbeugen",items:[
+  {id:"needs",q:"Bin ich gut versorgt?",html:()=>`<div class="needs" id="needs">${["gegessen","getrunken","bewegt","geschlafen","Pause gehabt"].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><p class="wp" id="needsRes" style="margin:0">Ein Nein? Erst das lösen, dann reden oder entscheiden.</p>`,
+   bind:el=>{const bs=[...el.querySelectorAll("#needs button")];bs.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));el.querySelector("#needsRes").textContent=bs.every(x=>x.getAttribute("aria-pressed")==="true")?"Alles da. Gut vorbereitet.":"Ein Nein? Erst das lösen, dann reden oder entscheiden."})}},
+  {id:"trigger",q:"Was sind meine Trigger?",html:()=>wtg(["Stress und Druck","Frust, wenn es nicht läuft wie geplant","Ungeduld","Angegriffen oder nicht gesehen","Müde, hungrig, zu wenig Bewegung","Langweilige Themen"])+`<button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
+  {id:"abc",q:"Was hält mich gesund?",html:()=>`<div class="abcg">${[["A","Angenehmes sammeln"],["B","Beziehungen pflegen"],["C","Chaos vorbeugen"],["G","Bewegung"],["E","Essen und Trinken"],["S","Schlaf"],["UN","Behandlung, Medikamente"],["D","Drogen, Alkohol meiden"]].map(([l,t],k)=>`<div><span class="L" style="background:${ONC[k%5]}">${l}</span><b>${t}</b></div>`).join("")}</div>`}]},
+ {id:"saetze",n:"Meine Sätze",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
+let wTab="imp";
+function drawWissen(openId){
+  $("#wTabs").innerHTML=WTABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===wTab}">${t.n}</button>`).join("");
+  $("#wTabs").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=b.dataset.t;drawWissen()});
+  const T=WTABS.find(t=>t.id===wTab),box=$("#wBox");
+  box.innerHTML=T.items.map(it=>it.flat?`<div style="padding-top:6px">${it.html()}</div>`:`<details class="know" id="wi-${it.id}"${it.id===openId?" open":""}><summary>${it.q}</summary><div style="padding:2px 0 12px">${it.html()}</div></details>`).join("");
+  T.items.forEach(it=>{if(it.bind)it.bind(box)});
+  box.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)box.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false})}));
+  box.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>stopFlow());
+}
+function openTopic(id){const T=WTABS.find(t=>t.items.some(i=>i.id===id));if(!T)return;wTab=T.id;location.hash="werkzeuge";
+  setTimeout(()=>{drawWissen(id);const el=$("#wi-"+id)||$("#wBox");el.scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>scrollBy(0,-110),350)},120)}
 let showAll=false;
 function impulsToday(){
   const own=tools.cards.filter(c=>c.t||c.x).map(c=>({t:c.t||"Meine Merkkarte",b:c.x||"",own:1}));
   const D=DENK.filter(d=>d.b&&!d.nq).map(d=>({k:"denk",t:d.n,a:d.b,b:d.g,top:"denk"}));
-  const A=ANTEILE.slice(0,2).map(x=>({k:"ant",t:x.e+" "+x.n,a:x.v.replace(/[„“]/g,""),b:x.a,top:"anteile"}));
+  const A=ANTEILE.slice(0,2).map(x=>({k:"ant",t:x.n,a:x.v.replace(/[„“]/g,""),b:x.a,top:"anteile"}));
   const S=[...SAETZE.map(b=>({k:"satz",b,top:"saetze"})),...DRUCK.map(b=>({k:"satz",b,top:"druck"}))];
   const all=[];for(let m=0;m<Math.max(S.length,D.length+A.length);m++){if(S[m])all.push(S[m]);const o=[...D,...A][m];if(o)all.push(o)}all.push(...own);const t=new Date();
   const n=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
@@ -798,8 +795,8 @@ function drawList(){
     <div class="quick"><button class="qn" id="qNew"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Gefühl eintragen</button><button id="qDay"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Tages-Check</button><button class="qs" id="qStop"><span class="qi">${OCTSVG}</span>Stopp-Übung</button></div>`}
   if(!q&&cyc.on&&!cyc.starts.includes(dLocal(t))&&(!cycDay(t)||cycDay(t)>=cycLen()-5))top+=`<div class="note row" style="justify-content:space-between"><span>Hat deine Periode heute begonnen?</span><button class="btn link" id="perToday" style="min-height:36px;padding:0">Ja, heute</button></div>`;
   if(!q&&(entries.length||hasDay(days[dLocal(t)]))){const td=days[dLocal(t)];top+=hasDay(td)?`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between"><b>Tages-Check heute</b><span class="small" style="color:var(--pri)">ändern</span></div><div class="dgrid">${td.sleep!=null?`<span>Schlaf <b>${SLEEP[td.sleep]}</b></span>`:""}${enAvg(td)!=null?`<span>Energie ${enMini(td)} <b>${enTxt(td)}</b></span>`:""}${td.stress!=null?`<span>Druck ${mini(td.stress,"#e07b39")}</span>`:""}${td.mask!=null?`<span>Maskieren ${mini(td.mask,"#8e6bb0")}</span>`:""}${td.reg!=null?`<span>Regulation ${mini(td.reg,"#3a7a96")}</span>`:""}${Array.isArray(td.grat)&&td.grat.some(x=>x.trim())?`<span>Dankbar <b>${td.grat.filter(x=>x.trim()).length}/3</b></span>`:""}</div>${td[EN[slotNow()][0]]==null?`<p class="small mute" style="margin:8px 0 0">Wie ist deine Energie jetzt am ${["Morgen","Mittag","Abend"][slotNow()]}?</p>`:td.reg==null&&slotNow()===2?`<p class="small mute" style="margin:8px 0 0">Wie gut konntest du dich heute regulieren?</p>`:""}</button>`:`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Tages-Check</b><br><span class="small mute">Schlaf, Energie, Druck, Regulation · 30 Sekunden</span></span><span class="btn pri" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Los</span></div></button>`;if(home&&!hasDay(td))top=top.replace(/<button class="card daycard" id="dayOpen">[\s\S]*$/,"")}
-  if(home){const g=impulsToday();top+=`<button class="card impuls" id="impOpen" data-top="${g.top||""}"><span class="lbl">${g.own?"Aus meiner Therapie":g.k==="satz"?"💬 Mein Satz für heute":g.k==="denk"?"🧠 Denkfehler des Tages":"🎭 Wer spricht gerade?"}</span>${g.k==="satz"?`<b class="isatz">${esc(g.b)}</b>`:`<b>${esc(g.t)}</b>${g.a?`<p class="ia">„${esc(g.a)}“</p><p class="ib">→ ${esc(g.b)}</p>`:g.b?`<p class="ib">${esc(g.b)}</p>`:""}`}</button>`;
-    const gt=days[tk]&&days[tk].grat;if(hr>=17&&!(gt&&gt.some(x=>x)))top+=`<button class="card gratcta" id="gratHome"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">✨</span><span><b>Drei gute Dinge</b><br><span class="small mute">Was war heute schön?</span></span></span><span class="btn" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Eintragen</span></button>`}
+  if(home){const g=impulsToday();top+=`<button class="card impuls" id="impOpen" data-top="${g.top||""}"><span class="lbl">${g.own?"Aus meiner Therapie":g.k==="satz"?"Mein Satz für heute":g.k==="denk"?"Denkfehler des Tages":"Wer spricht gerade?"}</span>${g.k==="satz"?`<b class="isatz">${esc(g.b)}</b>`:`<b>${esc(g.t)}</b>${g.a?`<p class="ia">„${esc(g.a)}“</p><p class="ib">→ ${esc(g.b)}</p>`:g.b?`<p class="ib">${esc(g.b)}</p>`:""}`}</button>`;
+    const gt=days[tk]&&days[tk].grat;if(hr>=17&&!(gt&&gt.some(x=>x)))top+=`<button class="card gratcta" id="gratHome"><span><b>Drei gute Dinge</b><br><span class="small mute">Was war heute schön?</span></span><span class="btn" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Eintragen</span></button>`}
   if(demo)top+=`<div class="note">Du siehst Beispieldaten. Entfernen kannst du sie unter Export → Daten verwalten.</div>`;
   if(!entries.length)html+=`<div class="empty card"><img src="logo-mark-lg.png" alt="Dajana Logo" style="width:130px;height:auto;display:block;margin:0 auto 6px"><h2>Willkommen</h2><p class="mute">Halte fest, was dich gerade bewegt. Ein Eintrag dauert etwa zwei Minuten – nur Gefühl und Stärke reichen auch.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#neu" style="text-decoration:none;display:grid;place-items:center;flex:1 1 140px">Ersten Eintrag anlegen</a><button class="btn" id="demoEmpty">Beispiele ansehen</button></div><p class="small mute" style="margin:14px 0 0">Schon Einträge woanders, z. B. in Safari? <a href="#export" style="color:var(--pri)">Sicherung laden</a></p></div>`;
   else if(!list.length)html+=`<p class="mute" style="text-align:center;margin-top:24px">Keine Treffer.</p>`;
