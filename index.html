@@ -301,6 +301,34 @@ nav a.plus svg{stroke:#fff}
 @media (max-width:380px){.hello{padding:18px 16px}.hello h2{font-size:28px}.hello p{font-size:14.5px}.ring{width:86px;height:86px}.ring b{font-size:22px}.ring span{font-size:9.5px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav{background:var(--glass)}}
 :root[data-theme=dark] nav{background:var(--glass)}
+
+.bx{display:block;width:100%;height:auto;margin:2px 0 6px}
+.bx .ctx{fill:url(#bxG);stroke:#8cc7ab;stroke-width:2.2;stroke-linejoin:round}
+.bx .cb{fill:#e9f5ef;stroke:#a9d6c1;stroke-width:2;stroke-linejoin:round}
+.bx .gy{fill:none;stroke:#d3eadf;stroke-width:2;stroke-linecap:round}
+.bx .pfc{fill:#2f6f80;fill-opacity:.07;transition:fill-opacity .6s}.bx .pfc.on{fill-opacity:.3}.bx .pfc.weak{fill-opacity:.14}
+.bx .ln{fill:none;stroke:#c9e1d6;stroke-width:1.5;stroke-dasharray:2 4;stroke-linecap:round;transition:stroke .3s}
+.bx .ln.lit{stroke-dasharray:none;stroke-width:2.2}
+.bx #pIn.lit,.bx #pLow.lit,.bx #pHigh.lit{stroke:#3a8590}.bx #pDA.lit{stroke:#e8a33d}.bx #pNE.lit{stroke:#5a5f97}.bx #pBrake.lit{stroke:#244f60;stroke-width:3}.bx #pOut.lit{stroke:#e07b39}
+.bx .nuc{fill:#fff;stroke:#2f6f80;stroke-width:2;transition:fill .4s,stroke .4s}
+.bx .strt{fill:none;stroke:#2f6f80;stroke-width:5;stroke-linecap:round;opacity:.25}
+.bx g.on .nuc{fill:#3a8590}.bx g.weak .nuc{fill:#a9cdd5}
+.bx #xVta .nuc{stroke:#d18f2a}.bx #xVta.on .nuc{fill:#e8a33d}.bx #xLc .nuc{stroke:#5a5f97}.bx #xLc.on .nuc{fill:#5a5f97}
+.bx g.alarm .nuc{fill:#e07b39;stroke:#e07b39}.bx g.calm .nuc{fill:#7bbf9f;stroke:#56a98d}
+.bx .pulse{fill:#e07b39;opacity:0}.bx g.alarm .pulse{animation:bxp 1.1s ease-out infinite}
+@keyframes bxp{from{opacity:.5;r:8}to{opacity:0;r:20}}
+.bx text{font:600 10.5px "DM Sans",sans-serif;fill:#2b4a52}
+.bx .tpfc{font-size:12px;fill:#244f60}.bx .tda{fill:#a8701c}.bx .tne{fill:#4a4f86}
+.bx .reiz circle{fill:#fff;stroke:#3a8590;stroke-width:2.5}.bx .reiz.on circle{fill:#3a8590}
+.bx .out rect{fill:#fff;stroke:#d3e9df;stroke-width:2;transition:fill .3s}.bx .out.on rect{fill:#e07b39;stroke:#e07b39}.bx .out.calm rect{fill:#56a98d;stroke:#56a98d}.bx .out.on text,.bx .out.calm text{fill:#fff}
+.bx .stp polygon{fill:#d94841;stroke:#fff;stroke-width:1.5}.bx .stp{opacity:0;transition:opacity .3s}.bx .stp.on{opacity:1}
+.bx .dot{stroke:#fff;stroke-width:1.5}.bx .dR{fill:#3a8590}.bx .dD{fill:#e8a33d}.bx .dN{fill:#5a5f97}.bx .dI{fill:#e07b39}.bx .dB{fill:#244f60}
+.bxs{list-style:none;margin:10px 0 0;padding:0;counter-reset:bs}
+.bxs li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;padding:8px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.bxs li::before{counter-increment:bs;content:counter(bs);grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--soft);color:#2f6f80;font-size:13px;font-weight:700;display:grid;place-items:center}
+.bxs.play li{opacity:.4}.bxs.play li.on,.bxs.play li.done{opacity:1}.bxs li.on::before{background:#2f6f80;color:#fff}
+.bxs b{font-size:14.5px}.bxs span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.bxsrc{margin-top:8px}.bxsrc summary{font-size:13.5px;color:var(--pri);cursor:pointer;font-weight:600}.bxsrc ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--mute)}.bxsrc li{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -460,7 +488,7 @@ nav a.plus svg{stroke:#fff}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · i</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · j</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -794,27 +822,36 @@ const wqs=arr=>arr.map(t=>`<div class="wq">${t}</div>`).join("");
 const wtg=arr=>`<div class="wtags">${arr.map(t=>`<span>${t}</span>`).join("")}</div>`;
 const ONC=["#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
 const BARC=["#244f60","#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
-const BRAIN=`<svg id="brain" class="br" viewBox="0 0 320 235" role="img" aria-label="Gehirn von der Seite">
-<ellipse cx="243" cy="168" rx="34" ry="19" fill="#eef7f3" stroke="#bfded0" stroke-width="2"/>
-<path d="M50 120C30 70 70 25 140 22C215 18 285 45 290 100C294 140 270 158 235 158L205 158C200 178 198 196 193 214L171 214C174 196 174 178 169 160L110 158C75 158 58 145 50 120Z" fill="#f3faf7" stroke="#8cc7ab" stroke-width="2.5"/>
-<path d="M95 45C120 60 115 85 140 95M175 35C170 60 195 70 190 100M230 50C220 75 245 90 240 120M70 100C90 105 100 125 120 135" fill="none" stroke="#d9ede4" stroke-width="2"/>
-<path id="pN" class="ln nor" d="M183 192Q125 170 86 82"/>
-<path id="pR" class="ln" d="M28 205Q95 190 150 133"/>
-<path id="pA" class="ln" d="M150 133Q100 138 86 82"/>
-<path id="pB" class="ln brk" d="M86 82Q145 72 150 133"/>
-<path id="pI" class="ln" d="M150 133Q235 150 290 212"/>
-<g id="gReiz" class="reiz"><circle cx="24" cy="207" r="9"/><text x="24" y="229" text-anchor="middle">Reiz</text></g>
-<g id="gPfc" class="reg"><circle cx="86" cy="82" r="15"/><text x="86" y="56" text-anchor="middle">Stirnhirn</text></g>
-<g id="gStr" class="reg sm"><circle cx="152" cy="92" r="10"/><text x="166" y="88">Belohnung</text></g>
-<g id="gAmy" class="reg"><circle cx="150" cy="133" r="13"/><text x="174" y="162" text-anchor="middle">Alarm</text></g>
-<g id="gLc" class="reg sm"><circle cx="183" cy="192" r="8"/><text x="196" y="196">Noradrenalin</text></g>
-<g id="gAct" class="act"><rect x="252" y="200" width="64" height="26" rx="13"/><text x="284" y="217" text-anchor="middle">Handeln</text></g>
-<circle id="brDot" r="5.5" class="sig" style="opacity:0"/><circle id="brDot2" r="5.5" class="sig" style="opacity:0"/><circle id="brDotB" r="6.5" class="bdot" style="opacity:0"/>
+const BRAIN=`<svg id="brain" class="bx" viewBox="0 0 360 270" role="img" aria-label="Gehirn von der Seite mit Signalwegen">
+<defs><radialGradient id="bxG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fbfefd"/><stop offset="1" stop-color="#e3f2eb"/></radialGradient></defs>
+<path class="cb" d="M212 180C216 200 218 226 214 262L236 262C236 232 240 206 246 190C236 186 222 182 212 180Z"/>
+<path class="cb" d="M238 182C246 168 296 168 316 178C332 188 326 212 302 218C278 224 250 214 240 200C236 194 236 188 238 182Z"/>
+<path class="gy" d="M248 190C270 184 300 186 318 192M246 200C272 196 300 200 314 206M256 210C276 210 296 212 304 214"/>
+<path class="ctx" d="M46 142C30 104 44 62 86 40C124 20 178 14 224 22C270 30 310 56 326 96C338 126 332 158 312 172C300 180 284 180 270 176C254 172 240 172 228 176C214 190 196 200 172 202C148 204 128 196 118 182C112 174 112 166 118 160C104 164 86 166 70 164C56 160 48 152 46 142Z"/>
+<path class="gy" d="M120 160C150 146 180 134 214 124C226 120 236 122 244 126M196 20C190 44 198 64 186 86C180 100 184 112 178 126M70 70C90 64 104 78 122 70M58 108C80 100 96 116 120 104M140 34C132 58 150 74 144 96M236 34C228 60 250 76 244 104M272 48C266 74 288 90 304 92M292 126C284 142 302 152 296 166M150 182C176 174 198 182 222 170"/>
+<path id="xPfc" class="pfc" d="M50 140C38 104 52 66 90 46C108 38 124 34 138 34C128 70 134 112 118 152C96 160 66 158 50 140Z"/>
+<path id="pIn" class="ln" d="M28 192C80 196 150 152 200 128"/>
+<path id="pLow" class="ln" d="M204 132C188 150 168 164 156 170"/>
+<path id="pHigh" class="ln" d="M200 120C170 98 130 92 98 102"/>
+<path id="pDA" class="ln" d="M214 164C200 142 190 122 180 112C160 98 126 94 100 106"/>
+<path id="pNE" class="ln" d="M228 200C250 150 242 62 172 48C132 40 106 60 96 90"/>
+<path id="pBrake" class="ln" d="M94 112C100 146 126 170 142 172"/>
+<path id="pOut" class="ln" d="M146 180C136 212 116 234 102 242"/>
+<g id="xStr" class="nucg"><path class="strt" d="M184 104C200 100 220 106 234 118"/><ellipse class="nuc" cx="176" cy="108" rx="14" ry="9"/><text x="166" y="90" text-anchor="middle">Striatum</text></g>
+<g id="xThal" class="nucg"><ellipse class="nuc" cx="206" cy="124" rx="13" ry="8.5"/><text x="224" y="129">Thalamus</text></g>
+<g id="xAmy" class="nucg"><circle class="pulse" cx="150" cy="172" r="8"/><circle class="nuc" cx="150" cy="172" r="8"/><text x="150" y="194" text-anchor="middle">Amygdala</text></g>
+<g id="xVta" class="nucg src"><circle class="nuc" cx="214" cy="164" r="5"/><text x="224" y="167" class="tda">VTA · Dopamin</text></g>
+<g id="xLc" class="nucg src"><circle class="nuc" cx="228" cy="200" r="5"/><text x="240" y="236" class="tne">LC · Noradrenalin</text></g>
+<text x="66" y="124" text-anchor="middle" class="tpfc">Stirnhirn</text>
+<g id="xReiz" class="reiz"><circle cx="20" cy="192" r="8"/><text x="20" y="214" text-anchor="middle">Reiz</text></g>
+<g id="xStop" class="stp"><polygon points="113,217 121,217 127,223 127,231 121,237 113,237 107,231 107,223"/></g>
+<g id="xOut" class="out"><rect x="20" y="236" width="82" height="26" rx="13"/><text x="61" y="253" text-anchor="middle">Reaktion</text></g>
+<g id="bxDots"></g>
 </svg>`;
 const WTABS=[
  {id:"hirn",n:"Mein ADHS-Gehirn",sub:"Dopamin · Noradrenalin · Synapse · Reiz",items:[
   {id:"synapse",q:"Was ist an der Synapse anders?",html:()=>`<div class="seg3" id="synMode"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button><button type="button" data-m="med" aria-pressed="false">Mit Medikament</button></div><canvas id="syn" class="syn" height="240"></canvas><div class="smeter"><span>Signal kommt an</span><div><i id="synFill"></i></div><b id="synLvl">–</b></div><div class="slegend"><span><i style="background:#e8a33d"></i>Botenstoff</span><span><i style="background:#8a99a6;border-radius:3px"></i>Rückholpumpe</span><span><i style="background:#56a98d"></i>Empfänger</span></div><p class="wp" id="synCap"></p><p class="small mute" style="margin:0">Vereinfachtes Modell. Die Forschung zeigt bei ADHS eine veränderte Regulation von Dopamin und Noradrenalin, nicht einfach „zu wenig“.</p>`,bind:el=>synBind(el)},
-  {id:"reiz",q:"Was passiert bei einem Reiz?",html:()=>`<div class="seg3" id="brMode" style="grid-template-columns:1fr 1fr"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button></div>${BRAIN}<button class="btn pri" id="brPlay" style="width:100%;margin-top:4px">Reiz abspielen</button><div id="brRes" class="brres" hidden></div><div class="blegend"><div><b>Stirnhirn</b><span>Chef und Bremse: planen, Impulse stoppen, Gefühle regulieren</span></div><div><b>Belohnung</b><span>Striatum: Motivation, „Lohnt sich das?“</span></div><div><b>Alarm</b><span>Mandelkern (Amygdala): reagiert blitzschnell auf Gefühle</span></div><div><b>Noradrenalin</b><span>Locus coeruleus: macht wach und fokussiert</span></div></div>`,bind:el=>brainBind(el)},
+  {id:"reiz",q:"Was passiert bei einem Reiz?",html:()=>`<div class="seg3" id="brMode"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button><button type="button" data-m="stopp" aria-pressed="false">Mit Stopp</button></div>${BRAIN}<div class="slegend" style="margin:2px 0 10px"><span><i style="background:#3a8590"></i>Reiz-Signal</span><span><i style="background:#e8a33d"></i>Dopamin</span><span><i style="background:#5a5f97"></i>Noradrenalin</span><span><i style="background:#e07b39"></i>Impuls</span></div><button class="btn pri" id="brPlay" style="width:100%">Reiz abspielen</button><ol class="bxs" id="brSteps"></ol><div id="brRes" class="brres" hidden></div><p class="small mute" style="margin:6px 0 0">Vereinfachtes Modell. Die Unterschiede zeigen sich im Mittel von Studiengruppen, nicht bei jedem Menschen gleich.</p><details class="bxsrc"><summary>Wissenschaftliche Grundlage</summary><ul><li>LeDoux 1996: schnelle Bahn (Thalamus → Amygdala) und langsame Bahn über die Hirnrinde</li><li>Arnsten 2009: Dopamin und Noradrenalin stärken die Signale im präfrontalen Kortex</li><li>Shaw et al. 2007: Die Hirnrinde reift bei ADHS im Mittel später, vor allem im Stirnhirn</li><li>Cortese et al. 2012: Metaanalyse, schwächere Aktivierung von Stirnhirn-Striatum-Netzwerken</li><li>Faraone et al. 2021: Internationales Konsensus-Statement zu ADHS</li></ul></details>`,bind:el=>brainBind(el)},
   {id:"botenstoffe",q:"Wofür Dopamin und Noradrenalin?",html:()=>`<div class="nt2"><div><b>Dopamin</b><span>Motivation, Belohnung, dranbleiben</span><em>„Das lohnt sich.“</em></div><div><b>Noradrenalin</b><span>Wachheit, Fokus, Reize filtern</span><em>„Das ist wichtig.“</em></div></div><p class="wp">Bei ADHS ist die Regulation beider Botenstoffe verändert, vor allem im Netzwerk zwischen Stirnhirn und Belohnungssystem. Das ist keine Faulheit: Das Gehirn braucht ein stärkeres Signal, um dranzubleiben.</p><p class="wp" style="margin:0 0 6px;font-weight:600">Was das Signal stärkt</p>${wtg(["Medikament","Bewegung","Echtes Interesse","Neues","Zeitdruck","Belohnung sofort statt später"])}`}]},
  {id:"imp",n:"Impulse",sub:"Zeit gewinnen · Drang aufhalten",items:[
   {id:"impulse",q:"Warum ist ein Impuls so schnell?",html:()=>`<p class="wp">Die gedankliche Steuerung fehlt während der Handlung. Sie ist lernbar, braucht aber viele bewusste Wiederholungen. Anfangs laut aussprechen.</p><div class="wflow"><span>Stopp</span><i>›</i><span>Denken</span><i>›</i><span>Prüfen</span><i>›</i><span>Tun</span></div><button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
@@ -875,23 +912,41 @@ function synBind(el){
   setMode("typ");start();
 }
 function brainBind(el){
-  const svg=el.querySelector("#brain");if(!svg)return;let mode="typ",run=0;const res=el.querySelector("#brRes");
+  const svg=el.querySelector("#brain");if(!svg)return;let mode="typ",run=0;const res=el.querySelector("#brRes"),ol=el.querySelector("#brSteps"),dots=svg.querySelector("#bxDots"),NS="http://www.w3.org/2000/svg";
   const g=id=>svg.querySelector("#"+id);
-  const mv=(d,pid,dur,my)=>new Promise(ok=>{const p=g(pid),L=p.getTotalLength(),t0=performance.now();p.classList.add("lit");d.style.opacity=1;
-    const f=t=>{if(my!==run||!svg.isConnected){d.style.opacity=0;return}const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);d.setAttribute("cx",pt.x);d.setAttribute("cy",pt.y);if(k<1)requestAnimationFrame(f);else{d.style.opacity=0;ok()}};requestAnimationFrame(f)});
-  const reset=()=>{["gReiz","gAmy","gPfc","gAct"].forEach(i=>g(i).setAttribute("class",g(i).getAttribute("class").replace(/ (on|alarm|calm|weak)/g,"")));svg.querySelectorAll(".ln").forEach(l=>l.classList.remove("lit"));res.hidden=true};
-  const add=(i,c)=>g(i).classList.add(c),rm=(i,c)=>g(i).classList.remove(c);
-  const play=async()=>{const my=++run;reset();add("gReiz","on");
-    await mv(g("brDot"),"pR",700,my);if(my!==run)return;add("gAmy","alarm");
-    if(mode==="typ"){await mv(g("brDot"),"pA",500,my);if(my!==run)return;add("gPfc","on");g("brDotB").setAttribute("r","6.5");await mv(g("brDotB"),"pB",500,my);if(my!==run)return;rm("gAmy","alarm");add("gAmy","calm");
-      res.innerHTML=`<b>Die Bremse kommt rechtzeitig.</b> Das Stirnhirn meldet sich und dämpft den Alarm. Zwischen Gefühl und Handlung entsteht eine Pause.`}
-    else{const imp=mv(g("brDot2"),"pI",700,my).then(()=>{if(my===run)add("gAct","on")});
-      const slow=mv(g("brDot"),"pA",1000,my).then(async()=>{if(my!==run)return;add("gPfc","weak");g("brDotB").setAttribute("r","4");await mv(g("brDotB"),"pB",1100,my)});
-      await Promise.all([imp,slow]);if(my!==run)return;rm("gAmy","alarm");add("gAmy","calm");
-      res.innerHTML=`<b>Der Alarm ist schneller als die Bremse.</b> Der Impuls ist schon unterwegs, bevor das Stirnhirn bremst. Die Stopp-Übung schenkt dem Stirnhirn genau diese Zeit.<button class="btn" data-stop style="width:100%;margin-top:10px">Stopp-Übung starten</button>`;res.querySelector("[data-stop]").onclick=()=>stopFlow()}
-    res.hidden=false};
+  const STEPS={typ:[["Reiz kommt an","Der Thalamus leitet ihn weiter."],["Schnelle Bahn","Die Amygdala schlägt Alarm, noch bevor wir nachdenken."],["Langsame Bahn","Das Stirnhirn prüft: Wie wichtig ist das?"],["Botenstoffe","Dopamin und Noradrenalin machen das Signal im Stirnhirn klar."],["Bremse","Das Stirnhirn dämpft den Alarm. Reaktion mit Pause."]],
+    adhs:[["Reiz kommt an","Der Thalamus leitet ihn weiter."],["Schnelle Bahn","Die Amygdala schlägt Alarm, noch bevor wir nachdenken."],["Langsame Bahn","Das Stirnhirn prüft: Wie wichtig ist das?"],["Botenstoffe","Das Signal von Dopamin und Noradrenalin ist schwächer."],["Bremse kommt spät","Der Impuls ist schon unterwegs, bevor das Stirnhirn bremst."]],
+    stopp:[["Reiz kommt an","Der Thalamus leitet ihn weiter."],["Schnelle Bahn","Die Amygdala schlägt Alarm, noch bevor wir nachdenken."],["Langsame Bahn","Das Stirnhirn prüft: Wie wichtig ist das?"],["Botenstoffe","Das Signal von Dopamin und Noradrenalin ist schwächer."],["Stopp schenkt Zeit","Der Impuls wird angehalten, bis die Bremse ankommt."]]};
+  const drawSteps=()=>{ol.classList.remove("play");ol.innerHTML=STEPS[mode].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")};
+  const step=n=>{ol.classList.add("play");[...ol.children].forEach((li,i)=>{li.classList.toggle("on",i===n-1);li.classList.toggle("done",i<n-1)})};
+  const wait=(ms,my)=>new Promise(ok=>setTimeout(()=>ok(my===run),ms));
+  const mv=(pid,dur,my,o={})=>new Promise(ok=>{const p=g(pid),L=p.getTotalLength(),to=o.to??1,d=document.createElementNS(NS,"circle");d.setAttribute("r",o.r||5);d.setAttribute("class","dot "+(o.c||"dR"));const st=p.getPointAtLength(0);d.setAttribute("cx",st.x);d.setAttribute("cy",st.y);d.style.opacity=0;dots.appendChild(d);
+    setTimeout(()=>{if(my!==run){d.remove();return ok(null)}p.classList.add("lit");d.style.opacity=1;const t0=performance.now();
+      const f=t=>{if(my!==run||!svg.isConnected){d.remove();return ok(null)}const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*to*e);d.setAttribute("cx",pt.x);d.setAttribute("cy",pt.y);
+        if(o.fade&&k>.6)d.style.opacity=Math.max(0,1-(k-.6)/.4);
+        if(k<1)requestAnimationFrame(f);else{if(o.keep)ok(d);else{d.remove();ok(true)}}};requestAnimationFrame(f)},o.delay||0)});
+  const cls=(id,c)=>{const e=g(id);e.setAttribute("class",(e.getAttribute("class")||"").replace(/ (on|weak|alarm|calm)/g,"")+(c?" "+c:""))};
+  const reset=()=>{["xPfc","xStr","xThal","xAmy","xVta","xLc","xReiz","xOut","xStop"].forEach(i=>cls(i,""));svg.querySelectorAll(".ln").forEach(l=>l.classList.remove("lit"));dots.innerHTML="";res.hidden=true;drawSteps()};
+  const play=async()=>{const my=++run;reset();const ok=()=>my===run;
+    step(1);cls("xReiz","on");await mv("pIn",900,my);if(!ok())return;cls("xThal","on");
+    step(2);await mv("pLow",450,my,{r:5.5});if(!ok())return;cls("xAmy","alarm");
+    step(3);await mv("pHigh",mode==="typ"?800:1100,my);if(!ok())return;
+    step(4);cls("xVta","on");cls("xLc","on");let imp=null;
+    if(mode==="typ"){const a=[];for(let i=0;i<3;i++){a.push(mv("pDA",1300,my,{c:"dD",delay:i*220,r:4.5}));a.push(mv("pNE",1500,my,{c:"dN",delay:i*220+110,r:4.5}))}await Promise.all(a);if(!ok())return;cls("xPfc","on");cls("xStr","on")}
+    else{imp=mv("pOut",mode==="adhs"?1100:900,my,{c:"dI",r:6,to:mode==="adhs"?1:.4,keep:mode==="stopp"});
+      const a=[mv("pDA",1600,my,{c:"dD",r:4.5}),mv("pNE",1800,my,{c:"dN",r:4.5,delay:120}),mv("pDA",1600,my,{c:"dD",r:4.5,delay:300,to:.5,fade:1}),mv("pNE",1800,my,{c:"dN",r:4.5,delay:420,to:.45,fade:1})];
+      if(mode==="adhs")imp.then(r=>{if(r&&ok())cls("xOut","on")});else imp.then(r=>{if(r&&ok())cls("xStop","on")});
+      await Promise.all(a);if(!ok())return;cls("xPfc","weak");cls("xStr","weak")}
+    step(5);
+    if(mode==="typ"){await mv("pBrake",650,my,{c:"dB",r:7});if(!ok())return;cls("xAmy","calm");cls("xOut","calm");
+      res.innerHTML=`<b>Die Bremse kommt rechtzeitig.</b> Das Stirnhirn bekommt ein klares Signal und dämpft den Alarm. Zwischen Reiz und Reaktion entsteht eine Pause.`}
+    else{const id=await imp;if(!ok())return;await mv("pBrake",1300,my,{c:"dB",r:5});if(!ok())return;cls("xAmy","calm");
+      if(mode==="adhs")res.innerHTML=`<b>Der Impuls ist schneller als die Bremse.</b> Das Stirnhirn bremst, aber später und schwächer. Das ist keine Willensschwäche, sondern eine andere Regulation im Gehirn.<button class="btn" data-stop style="width:100%;margin-top:10px">Stopp-Übung starten</button>`;
+      else{if(id&&id.remove)id.remove();cls("xStop","");cls("xOut","calm");res.innerHTML=`<b>Die Pause gibt der Bremse Zeit.</b> Der Impuls wird kurz angehalten, bis das Stirnhirn nachkommt.<button class="btn" data-stop style="width:100%;margin-top:10px">Stopp-Übung starten</button>`}
+      res.querySelector("[data-stop]").onclick=()=>stopFlow()}
+    [...ol.children].forEach(li=>{li.classList.remove("on");li.classList.add("done")});res.hidden=false};
   el.querySelectorAll("#brMode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run++;reset();el.querySelectorAll("#brMode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
-  el.querySelector("#brPlay").onclick=play;
+  el.querySelector("#brPlay").onclick=play;reset();
 }
 function drawWissen(openId){const box=$("#wBox");
   box.innerHTML=WTABS.map((t,k)=>{const c=BARC[k],dark=k>=6,on=t.id===wTab;
