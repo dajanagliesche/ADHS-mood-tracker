@@ -205,6 +205,19 @@ ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .quad div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .quad b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
 .hint{font-size:13.5px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 0}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:#e6f4ee;margin:2px 0 12px}.seg3 button{padding:9px 4px;border:0;border-radius:10px;background:none;font:inherit;font-weight:600;font-size:13px;color:#2f6f80;cursor:pointer}.seg3 button[aria-pressed=true]{background:#2f6f80;color:#fff}
+.syn{display:block;width:100%;height:240px;border-radius:18px;overflow:hidden;background:#f6fbf9}
+.smeter{display:flex;align-items:center;gap:10px;margin:12px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}.smeter div{flex:1;height:10px;border-radius:99px;background:#e6f4ee;overflow:hidden}.smeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f0c06a);border-radius:99px;transition:width .25s}.smeter b{min-width:52px;text-align:right;color:#2f6f80}
+.slegend{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px;font-size:12px;color:var(--mute)}.slegend span{display:flex;align-items:center;gap:5px}.slegend i{width:10px;height:10px;border-radius:50%}
+.br{display:block;width:100%;height:auto;margin:0 0 8px}.br text{font:600 11px 'DM Sans',sans-serif;fill:#1f4d3c}
+.br .ln{fill:none;stroke:#d3e9df;stroke-width:2;stroke-dasharray:3 4;transition:stroke .3s}.br .ln.lit{stroke:#3a8f94;stroke-dasharray:none}.br .ln.nor{stroke:#e9d2a8}.br .ln.brk.lit{stroke:#2f6f80;stroke-width:3}
+.br .reg circle{fill:#fff;stroke:#2f6f80;stroke-width:2.5;transition:fill .3s,stroke .3s}.br .reg.sm circle{stroke:#7bbf9f}.br .reg.on circle{fill:#2f6f80}.br .reg.weak circle{fill:#a9cdd5}.br .reg.alarm circle{fill:#e07b39;stroke:#e07b39}.br .reg.calm circle{fill:#a8d5be;stroke:#56a98d}
+.br .reiz circle{fill:#fff;stroke:#e8a33d;stroke-width:2.5}.br .reiz.on circle{fill:#e8a33d}
+.br .act rect{fill:#fff;stroke:#d3e9df;stroke-width:2;transition:fill .3s}.br .act.on rect{fill:#e07b39;stroke:#e07b39}.br .act.on text{fill:#fff}
+.br .sig{fill:#e8a33d}.br .bdot{fill:#2f6f80;stroke:#fff;stroke-width:2}
+.brres{padding:14px 16px;border-radius:16px;background:#2f6f80;color:#fff;font-size:15px;line-height:1.4;margin:10px 0 12px}.brres b{display:block;margin-bottom:4px;font-size:16px}.brres .btn{background:#fff;color:#2f6f80}
+.blegend>div{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.blegend b{display:block;color:#2f6f80}.blegend span{color:var(--mute)}
+.nt2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}.nt2 div{padding:12px;border-radius:16px;background:#eef7f3}.nt2 div:first-child{background:#2f6f80;color:#fff}.nt2 b{display:block;font-size:16px}.nt2 span{display:block;font-size:13px;opacity:.85;margin:4px 0 6px}.nt2 em{font-size:14px;font-weight:600}
 .wtop{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 8px;padding:15px 16px;border:0;border-radius:18px;color:#fff;font:inherit;text-align:left;cursor:pointer}.wtop b{display:block;font-size:17px}.wtop small{display:block;font-size:13px;opacity:.88;margin-top:2px;font-weight:500}.wtop .ch{flex:none;font-size:22px;line-height:1;transition:transform .2s}.wtop.on .ch{transform:rotate(90deg)}.wtop.on{margin-bottom:0;border-radius:18px 18px 0 0}
 .wpanel{margin:0 0 8px;padding:2px 14px 4px;border-radius:0 0 18px 18px;background:#f3faf7;border:2px solid;border-top:0}.wpanel .know{border-color:#dcebe3}
 .wtabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 4px;padding:2px 18px 8px;scrollbar-width:none}.wtabs::-webkit-scrollbar{display:none}
@@ -413,7 +426,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 16.12.2026 · y</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · a</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -746,7 +759,29 @@ const wst=arr=>`<ol class="wsteps">${arr.map(([t,x],k)=>`<li><span class="n">${k
 const wqs=arr=>arr.map(t=>`<div class="wq">${t}</div>`).join("");
 const wtg=arr=>`<div class="wtags">${arr.map(t=>`<span>${t}</span>`).join("")}</div>`;
 const ONC=["#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
+const BARC=["#244f60","#2f6f80","#3a8590","#449a94","#56a98d","#7bbf9f","#a8d5be"];
+const BRAIN=`<svg id="brain" class="br" viewBox="0 0 320 235" role="img" aria-label="Gehirn von der Seite">
+<ellipse cx="243" cy="168" rx="34" ry="19" fill="#eef7f3" stroke="#bfded0" stroke-width="2"/>
+<path d="M50 120C30 70 70 25 140 22C215 18 285 45 290 100C294 140 270 158 235 158L205 158C200 178 198 196 193 214L171 214C174 196 174 178 169 160L110 158C75 158 58 145 50 120Z" fill="#f3faf7" stroke="#8cc7ab" stroke-width="2.5"/>
+<path d="M95 45C120 60 115 85 140 95M175 35C170 60 195 70 190 100M230 50C220 75 245 90 240 120M70 100C90 105 100 125 120 135" fill="none" stroke="#d9ede4" stroke-width="2"/>
+<path id="pN" class="ln nor" d="M183 192Q125 170 86 82"/>
+<path id="pR" class="ln" d="M28 205Q95 190 150 133"/>
+<path id="pA" class="ln" d="M150 133Q100 138 86 82"/>
+<path id="pB" class="ln brk" d="M86 82Q145 72 150 133"/>
+<path id="pI" class="ln" d="M150 133Q235 150 290 212"/>
+<g id="gReiz" class="reiz"><circle cx="24" cy="207" r="9"/><text x="24" y="229" text-anchor="middle">Reiz</text></g>
+<g id="gPfc" class="reg"><circle cx="86" cy="82" r="15"/><text x="86" y="56" text-anchor="middle">Stirnhirn</text></g>
+<g id="gStr" class="reg sm"><circle cx="152" cy="92" r="10"/><text x="166" y="88">Belohnung</text></g>
+<g id="gAmy" class="reg"><circle cx="150" cy="133" r="13"/><text x="174" y="162" text-anchor="middle">Alarm</text></g>
+<g id="gLc" class="reg sm"><circle cx="183" cy="192" r="8"/><text x="196" y="196">Noradrenalin</text></g>
+<g id="gAct" class="act"><rect x="252" y="200" width="64" height="26" rx="13"/><text x="284" y="217" text-anchor="middle">Handeln</text></g>
+<circle id="brDot" r="5.5" class="sig" style="opacity:0"/><circle id="brDot2" r="5.5" class="sig" style="opacity:0"/><circle id="brDotB" r="6.5" class="bdot" style="opacity:0"/>
+</svg>`;
 const WTABS=[
+ {id:"hirn",n:"Mein ADHS-Gehirn",sub:"Dopamin · Noradrenalin · Synapse · Reiz",items:[
+  {id:"synapse",q:"Was ist an der Synapse anders?",html:()=>`<div class="seg3" id="synMode"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button><button type="button" data-m="med" aria-pressed="false">Mit Medikament</button></div><canvas id="syn" class="syn" height="240"></canvas><div class="smeter"><span>Signal kommt an</span><div><i id="synFill"></i></div><b id="synLvl">–</b></div><div class="slegend"><span><i style="background:#e8a33d"></i>Botenstoff</span><span><i style="background:#8a99a6;border-radius:3px"></i>Rückholpumpe</span><span><i style="background:#56a98d"></i>Empfänger</span></div><p class="wp" id="synCap"></p><p class="small mute" style="margin:0">Vereinfachtes Modell. Die Forschung zeigt bei ADHS eine veränderte Regulation von Dopamin und Noradrenalin, nicht einfach „zu wenig“.</p>`,bind:el=>synBind(el)},
+  {id:"reiz",q:"Was passiert bei einem Reiz?",html:()=>`<div class="seg3" id="brMode" style="grid-template-columns:1fr 1fr"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button></div>${BRAIN}<button class="btn pri" id="brPlay" style="width:100%;margin-top:4px">Reiz abspielen</button><div id="brRes" class="brres" hidden></div><div class="blegend"><div><b>Stirnhirn</b><span>Chef und Bremse: planen, Impulse stoppen, Gefühle regulieren</span></div><div><b>Belohnung</b><span>Striatum: Motivation, „Lohnt sich das?“</span></div><div><b>Alarm</b><span>Mandelkern (Amygdala): reagiert blitzschnell auf Gefühle</span></div><div><b>Noradrenalin</b><span>Locus coeruleus: macht wach und fokussiert</span></div></div>`,bind:el=>brainBind(el)},
+  {id:"botenstoffe",q:"Wofür Dopamin und Noradrenalin?",html:()=>`<div class="nt2"><div><b>Dopamin</b><span>Motivation, Belohnung, dranbleiben</span><em>„Das lohnt sich.“</em></div><div><b>Noradrenalin</b><span>Wachheit, Fokus, Reize filtern</span><em>„Das ist wichtig.“</em></div></div><p class="wp">Bei ADHS ist die Regulation beider Botenstoffe verändert, vor allem im Netzwerk zwischen Stirnhirn und Belohnungssystem. Das ist keine Faulheit: Das Gehirn braucht ein stärkeres Signal, um dranzubleiben.</p><p class="wp" style="margin:0 0 6px;font-weight:600">Was das Signal stärkt</p>${wtg(["Medikament","Bewegung","Echtes Interesse","Neues","Zeitdruck","Belohnung sofort statt später"])}`}]},
  {id:"imp",n:"Impulse",sub:"Zeit gewinnen · Drang aufhalten",items:[
   {id:"impulse",q:"Warum ist ein Impuls so schnell?",html:()=>`<p class="wp">Die gedankliche Steuerung fehlt während der Handlung. Sie ist lernbar, braucht aber viele bewusste Wiederholungen. Anfangs laut aussprechen.</p><div class="wflow"><span>Stopp</span><i>›</i><span>Denken</span><i>›</i><span>Prüfen</span><i>›</i><span>Tun</span></div><button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
   {id:"zeit",q:"Wie gewinne ich Zeit?",html:()=>wqs(["„Ich brauche einen Moment.“","„Ich denke kurz darüber nach und melde mich gleich.“"])+wtg(["Kurz raus","Wasser holen","Ort wechseln","Erst die Aufgabe, dann das Handy","Post-it als Erinnerung"])},
@@ -771,8 +806,61 @@ const WTABS=[
   {id:"abc",q:"Was hält mich gesund?",html:()=>`<div class="abcg">${[["A","Angenehmes sammeln"],["B","Beziehungen pflegen"],["C","Chaos vorbeugen"],["G","Bewegung"],["E","Essen und Trinken"],["S","Schlaf"],["UN","Behandlung, Medikamente"],["D","Drogen, Alkohol meiden"]].map(([l,t],k)=>`<div><span class="L" style="background:${ONC[k%5]}">${l}</span><b>${t}</b></div>`).join("")}</div>`}]},
  {id:"saetze",n:"Meine Sätze",sub:"Acht Sätze für mich",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
 let wTab=null;
+function synBind(el){
+  const cv=el.querySelector("#syn");if(!cv)return;const det=cv.closest("details"),ctx=cv.getContext("2d");
+  const fill=el.querySelector("#synFill"),lvl=el.querySelector("#synLvl"),cap=el.querySelector("#synCap");
+  const CAP={typ:"Genug Botenstoff erreicht die Empfänger. Das Signal ist klar: „Das ist wichtig, dranbleiben.“",adhs:"Weniger Botenstoff kommt an, vieles wird schnell zurückgeholt. Das Signal bleibt schwach: Langweiliges hält kaum, der Kopf sucht den nächsten Reiz.",med:"Stimulanzien wie Methylphenidat bremsen die Rückholpumpen. Mehr Botenstoff bleibt im Spalt, das Signal wird stabiler."};
+  let mode="typ",parts=[],raf=0,last=0,next=0,ema=0,rec=[],pumps=[],W=0;const H=240,pre=78,post=H-62;
+  const layout=()=>{W=cv.clientWidth||300;const d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    rec=[.2,.35,.5,.65,.8].map(f=>({x:W*f,g:0}));pumps=(mode==="typ"?[.12,.88]:[.1,.24,.76,.9]).map(f=>({x:W*f,f:0}))};
+  const setMode=m=>{mode=m;parts=[];layout();next=0;el.querySelectorAll("#synMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));cap.textContent=CAP[m]};
+  const spawn=()=>{const n=mode==="typ"?10:mode==="adhs"?7:8,pd=mode==="typ"?.8:mode==="adhs"?.28:.82;
+    for(let i=0;i<n;i++){const x=W*(.36+Math.random()*.28),p={x0:x,y0:pre+2,t:-i*70,dock:Math.random()<pd};
+      if(p.dock){p.r=rec[Math.floor(Math.random()*rec.length)];p.x1=p.r.x+(Math.random()-.5)*8;p.y1=post-6;p.cx=(x+p.x1)/2+(Math.random()-.5)*50;p.cy=(pre+post)/2;p.dur=1000+Math.random()*500}
+      else{p.pu=pumps[Math.floor(Math.random()*pumps.length)];p.x1=p.pu.x;p.y1=pre+2;p.cx=(x+p.x1)/2;p.cy=pre+2*(post-pre)*(.3+Math.random()*.25);p.dur=800+Math.random()*400}
+      parts.push(p)}};
+  const draw=()=>{ctx.clearRect(0,0,W,H);ctx.fillStyle="#f6fbf9";ctx.fillRect(0,pre,W,post-pre);
+    ctx.fillStyle="#2f6f80";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,pre-22);ctx.quadraticCurveTo(W,pre,W-22,pre);ctx.lineTo(22,pre);ctx.quadraticCurveTo(0,pre,0,pre-22);ctx.closePath();ctx.fill();
+    ctx.font="700 10px 'DM Sans',sans-serif";ctx.fillStyle="rgba(255,255,255,.8)";ctx.fillText("SENDENDE NERVENZELLE",12,17);
+    [[.4,40],[.5,52],[.6,38],[.45,24],[.56,22]].forEach(([f,y])=>{ctx.fillStyle="#3a8590";ctx.strokeStyle="#7bbf9f";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(W*f,y,10,0,7);ctx.fill();ctx.stroke();ctx.fillStyle="#e8a33d";[[-3,-2],[3,1],[0,4]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(W*f+a,y+b,2,0,7);ctx.fill()})});
+    pumps.forEach(u=>{ctx.fillStyle=mode==="med"?"#d3dade":`rgb(${138-60*u.f},${153-60*u.f},${166-60*u.f})`;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(u.x-10,pre-7,20,13,4);else ctx.rect(u.x-10,pre-7,20,13);ctx.fill();if(mode==="med"){ctx.strokeStyle="#5c6b7d";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(u.x-7,pre-4);ctx.lineTo(u.x+7,pre+3);ctx.stroke()}});
+    ctx.fillStyle="#e6f4ee";ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,post+22);ctx.quadraticCurveTo(0,post,22,post);ctx.lineTo(W-22,post);ctx.quadraticCurveTo(W,post,W,post+22);ctx.lineTo(W,H);ctx.closePath();ctx.fill();ctx.strokeStyle="#a8d5be";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#4f9f7c";ctx.fillText("EMPFANGENDE NERVENZELLE",12,H-12);
+    rec.forEach(r=>{if(r.g>.03){ctx.fillStyle=`rgba(232,163,61,${r.g*.35})`;ctx.beginPath();ctx.arc(r.x,post,17,0,7);ctx.fill()}ctx.strokeStyle=r.g>.3?"#2f6f80":"#56a98d";ctx.lineWidth=4;ctx.beginPath();ctx.arc(r.x,post-2,8,0,Math.PI);ctx.stroke()});
+    parts.forEach(p=>{if(p.t<0)return;const k=Math.min(1,p.t/p.dur),a=1-k;const x=a*a*p.x0+2*a*k*p.cx+k*k*p.x1,y=a*a*p.y0+2*a*k*p.cy+k*k*p.y1;ctx.globalAlpha=p.hold!=null?Math.max(0,p.hold/350):1;ctx.fillStyle="#e8a33d";ctx.beginPath();ctx.arc(x,y,4.2,0,7);ctx.fill();ctx.globalAlpha=1})};
+  const frame=ts=>{if(!cv.isConnected||!det.open||curView!=="wissen"){raf=0;return}
+    const dt=Math.min(50,ts-(last||ts))/1000;last=ts;if(Math.abs(W-cv.clientWidth)>1)layout();
+    if(ts>next){spawn();next=ts+1000}
+    for(const p of parts){p.t+=dt*1000;if(p.t>=p.dur&&!p.done){p.done=1;if(p.dock){p.r.g=1;ema+=1;p.hold=350}else{p.pu.f=1;p.dead=1}}if(p.hold!=null){p.hold-=dt*1000;if(p.hold<=0)p.dead=1}}
+    parts=parts.filter(p=>!p.dead);ema*=Math.exp(-dt/1.6);rec.forEach(r=>r.g*=Math.exp(-dt/.45));pumps.forEach(u=>u.f*=Math.exp(-dt/.35));
+    draw();const q=Math.min(1,ema/12);fill.style.width=(q*100).toFixed(0)+"%";lvl.textContent=q>.66?"stark":q>.38?"mittel":"schwach";
+    raf=requestAnimationFrame(frame)};
+  const start=()=>{if(!raf&&det.open){last=0;raf=requestAnimationFrame(frame)}};
+  el.querySelectorAll("#synMode button").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);start()});
+  det.addEventListener("toggle",()=>{if(det.open){layout();start()}});
+  setMode("typ");start();
+}
+function brainBind(el){
+  const svg=el.querySelector("#brain");if(!svg)return;let mode="typ",run=0;const res=el.querySelector("#brRes");
+  const g=id=>svg.querySelector("#"+id);
+  const mv=(d,pid,dur,my)=>new Promise(ok=>{const p=g(pid),L=p.getTotalLength(),t0=performance.now();p.classList.add("lit");d.style.opacity=1;
+    const f=t=>{if(my!==run||!svg.isConnected){d.style.opacity=0;return}const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);d.setAttribute("cx",pt.x);d.setAttribute("cy",pt.y);if(k<1)requestAnimationFrame(f);else{d.style.opacity=0;ok()}};requestAnimationFrame(f)});
+  const reset=()=>{["gReiz","gAmy","gPfc","gAct"].forEach(i=>g(i).setAttribute("class",g(i).getAttribute("class").replace(/ (on|alarm|calm|weak)/g,"")));svg.querySelectorAll(".ln").forEach(l=>l.classList.remove("lit"));res.hidden=true};
+  const add=(i,c)=>g(i).classList.add(c),rm=(i,c)=>g(i).classList.remove(c);
+  const play=async()=>{const my=++run;reset();add("gReiz","on");
+    await mv(g("brDot"),"pR",700,my);if(my!==run)return;add("gAmy","alarm");
+    if(mode==="typ"){await mv(g("brDot"),"pA",500,my);if(my!==run)return;add("gPfc","on");g("brDotB").setAttribute("r","6.5");await mv(g("brDotB"),"pB",500,my);if(my!==run)return;rm("gAmy","alarm");add("gAmy","calm");
+      res.innerHTML=`<b>Die Bremse kommt rechtzeitig.</b> Das Stirnhirn meldet sich und dämpft den Alarm. Zwischen Gefühl und Handlung entsteht eine Pause.`}
+    else{const imp=mv(g("brDot2"),"pI",700,my).then(()=>{if(my===run)add("gAct","on")});
+      const slow=mv(g("brDot"),"pA",1000,my).then(async()=>{if(my!==run)return;add("gPfc","weak");g("brDotB").setAttribute("r","4");await mv(g("brDotB"),"pB",1100,my)});
+      await Promise.all([imp,slow]);if(my!==run)return;rm("gAmy","alarm");add("gAmy","calm");
+      res.innerHTML=`<b>Der Alarm ist schneller als die Bremse.</b> Der Impuls ist schon unterwegs, bevor das Stirnhirn bremst. Die Stopp-Übung schenkt dem Stirnhirn genau diese Zeit.<button class="btn" data-stop style="width:100%;margin-top:10px">Stopp-Übung starten</button>`;res.querySelector("[data-stop]").onclick=()=>stopFlow()}
+    res.hidden=false};
+  el.querySelectorAll("#brMode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run++;reset();el.querySelectorAll("#brMode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+  el.querySelector("#brPlay").onclick=play;
+}
 function drawWissen(openId){const box=$("#wBox");
-  box.innerHTML=WTABS.map((t,k)=>{const c=ONC[k],dark=k>=5,on=t.id===wTab;
+  box.innerHTML=WTABS.map((t,k)=>{const c=BARC[k],dark=k>=6,on=t.id===wTab;
     return `<button class="wtop${on?" on":""}" data-t="${t.id}" aria-expanded="${on}" style="background:${c};${dark?"color:#1f4d3c":""}"><span><b>${t.n}</b><small>${t.sub}</small></span><span class="ch">›</span></button>`+(on?`<div class="wpanel" style="border-color:${c}">${t.items.map(it=>it.flat?`<div style="padding:12px 0 6px">${it.html()}</div>`:`<details class="know" id="wi-${it.id}"${it.id===openId?" open":""}><summary>${it.q}</summary><div style="padding:2px 0 12px">${it.html()}</div></details>`).join("")}</div>`:"")}).join("");
   box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=wTab===b.dataset.t?null:b.dataset.t;drawWissen();if(wTab){const e=box.querySelector(".wtop.on");const r=e.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.6)scrollBy({top:r.top-100,behavior:"smooth"})}});
   const T=WTABS.find(t=>t.id===wTab);if(T)T.items.forEach(it=>{if(it.bind)it.bind(box)});
