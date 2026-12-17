@@ -267,6 +267,39 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
 .know{border-top:1px solid var(--line)}.know:first-of-type{border-top:0}.know p{margin:0 0 12px;font-size:15px}
 .bigsense{display:grid;gap:8px}.bigsense div{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px}.bigsense b{font-size:28px;color:var(--fill);width:1.2em;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Design 2026-12: klar, hell, Verlauf */
+:root:not([data-theme=dark]){--bg:#f3f6f5;--line:#e3ece8;--shadow:0 1px 2px rgba(22,40,40,.04),0 8px 24px rgba(36,79,96,.07);--glass:rgba(255,255,255,.88)}
+:root{--grad:linear-gradient(135deg,#2f6f80 0%,#3a8590 30%,#56a98d 70%,#7bbf9f 100%)}
+.card{border:0}
+.kpi{border:0}
+header{background:var(--glass);border-bottom:1px solid transparent;box-shadow:0 1px 0 var(--line)}
+.hello{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 14px;padding:22px 20px;border-radius:24px;background:var(--grad);color:#fff;box-shadow:0 14px 30px rgba(47,111,128,.25)}
+.hello h2{color:#fff;font-size:32px}
+.hello p{color:rgba(255,255,255,.85);margin:2px 0 0}
+.hello .hcnt{margin-top:12px;font-size:14px;color:rgba(255,255,255,.9)}
+.hello .hcnt b{font-size:22px;font-weight:700;color:#fff;margin-right:2px}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .rbg{stroke:rgba(255,255,255,.22)}
+.ring .rfg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring b{font-size:26px;font-weight:700;color:#fff}
+.ring span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-top:3px}
+.btn.pri{background:var(--grad);color:#fff}
+.savebar .btn{box-shadow:0 10px 24px rgba(47,111,128,.3)}
+nav{background:rgba(255,255,255,.94);border-top:0;box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(36,79,96,.05)}
+nav a.plus span{background:var(--grad);border-radius:50%;box-shadow:0 8px 20px rgba(47,111,128,.35)}
+nav a.plus svg{stroke:#fff}
+.kpi:first-child{background:var(--grad)}.kpi:first-child b,.kpi:first-child span{color:#fff}
+.quick button{border:0}
+.quick .qn .qi{background:var(--grad)}
+.day{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.bar .tr b{background:linear-gradient(90deg,#3a8590,#7bbf9f)}
+@media (max-width:380px){.hello{padding:18px 16px}.hello h2{font-size:28px}.hello p{font-size:14.5px}.ring{width:86px;height:86px}.ring b{font-size:22px}.ring span{font-size:9.5px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav{background:var(--glass)}}
+:root[data-theme=dark] nav{background:var(--glass)}
 </style>
 </head>
 <body>
@@ -426,7 +459,7 @@ header>div>div:nth-child(2){flex:1 1 auto;min-width:0}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · a</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · b</p>
 </section>
 
 <footer class="foot"><img src="logo-mark-lg.png" alt="Dajana Logo">© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -888,7 +921,8 @@ function drawList(){
   let html="",top=!storeOK?`<div class="note">Der Browser-Speicher ist in dieser Ansicht nicht verfügbar. Einträge gehen beim Schließen verloren – nutze „Sicherung speichern“.</div>`:"";
   const t=new Date(),hr=t.getHours(),tk=dLocal(t),home=entries.length&&!q;
   if(home){const te=entries.filter(e=>dLocal(new Date(e.ts))===tk),ti=te.filter(e=>e.int!=null);
-    top+=`<div class="hello"><h2>${hr<11?"Guten Morgen":hr<18?"Hallo":"Guten Abend"}</h2><p>${WD[t.getDay()]}, ${t.getDate()}. ${MON[t.getMonth()]}${cycDay(t)?` · Zyklustag ${cycDay(t)}`:""}</p><p class="small">${te.length?`Heute ${te.length} ${te.length===1?"Eintrag":"Einträge"}${ti.length?` · Ø Stärke ${(ti.reduce((a,e)=>a+e.int,0)/ti.length).toFixed(1).replace(".0","").replace(".",",")}`:""}`:"Heute noch kein Eintrag"}</p></div>
+    const av=ti.length?ti.reduce((a,e)=>a+e.int,0)/ti.length:null,C=2*Math.PI*40;
+    top+=`<div class="hello"><div class="htx"><h2>${hr<11?"Guten Morgen":hr<18?"Hallo":"Guten Abend"}</h2><p>${WD[t.getDay()]}, ${t.getDate()}. ${MON[t.getMonth()]}${cycDay(t)?` · Zyklustag ${cycDay(t)}`:""}</p><p class="hcnt"><b>${te.length}</b> ${te.length===1?"Eintrag":"Einträge"} heute</p></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="rbg"/><circle cx="50" cy="50" r="40" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-(av||0)/10)).toFixed(1)}"/></svg><div><b>${av!=null?av.toFixed(1).replace(".0","").replace(".",","):"–"}</b><span>Ø Stärke</span></div></div></div>
     <div class="quick"><button class="qn" id="qNew"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Gefühl eintragen</button><button id="qDay"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Tages-Check</button><button class="qs" id="qStop"><span class="qi">${OCTSVG}</span>Stopp-Übung</button></div>`}
   if(!q&&cyc.on&&!cyc.starts.includes(dLocal(t))&&(!cycDay(t)||cycDay(t)>=cycLen()-5))top+=`<div class="note row" style="justify-content:space-between"><span>Hat deine Periode heute begonnen?</span><button class="btn link" id="perToday" style="min-height:36px;padding:0">Ja, heute</button></div>`;
   if(!q&&(entries.length||hasDay(days[dLocal(t)]))){const td=days[dLocal(t)];top+=hasDay(td)?`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between"><b>Tages-Check heute</b><span class="small" style="color:var(--pri)">ändern</span></div><div class="dgrid">${td.sleep!=null?`<span>Schlaf <b>${SLEEP[td.sleep]}</b></span>`:""}${enAvg(td)!=null?`<span>Energie ${enMini(td)} <b>${enTxt(td)}</b></span>`:""}${td.stress!=null?`<span>Druck ${mini(td.stress,"#e07b39")}</span>`:""}${td.mask!=null?`<span>Maskieren ${mini(td.mask,"#8e6bb0")}</span>`:""}${td.reg!=null?`<span>Regulation ${mini(td.reg,"#3a7a96")}</span>`:""}${Array.isArray(td.grat)&&td.grat.some(x=>x.trim())?`<span>Dankbar <b>${td.grat.filter(x=>x.trim()).length}/3</b></span>`:""}</div>${td[EN[slotNow()][0]]==null?`<p class="small mute" style="margin:8px 0 0">Wie ist deine Energie jetzt am ${["Morgen","Mittag","Abend"][slotNow()]}?</p>`:td.reg==null&&slotNow()===2?`<p class="small mute" style="margin:8px 0 0">Wie gut konntest du dich heute regulieren?</p>`:""}</button>`:`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Tages-Check</b><br><span class="small mute">Schlaf, Energie, Druck, Regulation · 30 Sekunden</span></span><span class="btn pri" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Los</span></div></button>`;if(home&&!hasDay(td))top=top.replace(/<button class="card daycard" id="dayOpen">[\s\S]*$/,"")}
