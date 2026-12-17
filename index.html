@@ -413,6 +413,9 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
 .srch{border:0;background:transparent;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute);cursor:pointer}
 .srch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 .srch[aria-expanded=true]{color:var(--pri);background:var(--soft)}
+
+details.sub{margin-top:14px}details.sub>summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);padding:10px 0;display:flex;align-items:center;gap:6px}
+details.sub>summary::-webkit-details-marker{display:none}details.sub>summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400;color:var(--pri)}details.sub[open]>summary::after{content:"–"}
 </style>
 </head>
 <body>
@@ -438,9 +441,10 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
       <textarea id="sit" placeholder="Kurz die Situation, z. B. „Meeting wurde spontan vorverlegt“"></textarea>
       <label class="lbl">In welchem Zusammenhang?</label>
       <div class="chips" id="cCtx"></div>
-      <label class="lbl">Was war der konkrete Auslöser? <span class="opt">(mehrere möglich)</span></label>
+      <details class="sub" id="subTrig"><summary>Konkreter Auslöser <span class="opt">optional</span></summary>
       <div class="chips" id="cTrig"></div>
       <div class="addrow"><input type="text" id="trigNew" placeholder="Eigener Auslöser"><button type="button" class="btn" id="trigAdd">Hinzufügen</button></div>
+      </details>
     </div>
     <div class="card">
       <h3><span class="n">2</span>Was fühle ich?</h3>
@@ -452,8 +456,9 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
       <div class="range"><div style="flex:1"><input type="range" id="int" min="0" max="10" step="1" value="5" aria-label="Intensität" style="width:100%"><div class="scale"><span>kaum spürbar</span><span>sehr stark</span></div></div><div class="bigv"><output class="big" id="intOut">5</output><small id="intWord">deutlich</small></div></div>
       <div class="calm" id="calm" hidden><span>Ganz schön intensiv. Erst kurz runterfahren?</span><span class="row" style="gap:8px"><button type="button" class="btn" id="calmStop" style="color:#c43c3c">Stopp-Übung</button><button type="button" class="btn" id="calmBtn">1 Minute atmen</button></span></div>
     </div>
+    <details class="more" id="moreT"><summary><span>Anspannung &amp; Energie <span class="opt">optional</span></span></summary>
     <div class="card">
-      <h3><span class="n">4</span>Wie bin ich gerade drauf?</h3>
+      <h3>Wie bin ich gerade drauf?</h3>
       <p class="mute small" style="margin:-6px 0 4px">Dein Grundzustand, unabhängig vom Gefühl. Schieb den Regler, wenn du ihn erfassen magst.</p>
       <span class="q">Innere Grundanspannung</span>
       <div class="range unset" id="tenBox"><div style="flex:1"><input type="range" id="ten" min="0" max="10" step="1" value="5" aria-label="Innere Grundanspannung" style="width:100%"><div class="scale"><span>innerlich ruhig</span><span>am Limit</span></div></div><div class="bigv"><output class="big" id="tenOut">–</output><small id="tenWord">schieben</small></div></div>
@@ -462,11 +467,14 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
       <span class="q">Energie gerade</span>
       <div class="range unset" id="enBox"><div style="flex:1"><input type="range" id="en" min="0" max="10" step="1" value="5" aria-label="Energie gerade" style="width:100%"><div class="scale"><span>leer</span><span>voller Energie</span></div></div><div class="bigv"><output class="big" id="enOut">–</output><small id="enWord">schieben</small></div></div>
     </div>
+    </details>
+    <details class="more" id="moreK"><summary><span>Körper <span class="opt">optional</span></span></summary>
     <div class="card">
-      <h3><span class="n">5</span>Was spürt mein Körper? <span class="opt">optional</span></h3>
+      <h3>Was spürt mein Körper?</h3>
       <div class="chips" id="cBody"></div>
       <input type="text" id="bodyText" placeholder="Andere Körperreaktion" hidden style="margin-top:10px">
     </div>
+    </details>
     <details class="more" id="moreA"><summary><span>Gedanken &amp; Bedürfnisse <span class="opt">optional</span></span></summary>
       <div class="card">
         <h3>Was ging mir durch den Kopf?</h3>
@@ -523,9 +531,9 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
   <div class="card">
     <h3>Schnell runterfahren</h3>
     <div class="row"><button class="btn pri" id="tBreathe">1 Minute atmen</button><button class="btn" id="tSense">5-4-3-2-1 Sinne</button></div>
-    <p class="small" style="margin:16px 0 6px;font-weight:600">Bei sehr hoher Anspannung (8–10)</p>
+    <details class="sub"><summary>Bei sehr hoher Anspannung (8–10)</summary>
     <p class="small mute" style="margin:0 0 6px">Dann hilft Reden oder Nachdenken kaum. Erst den Körper runterholen:</p>
-    <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul>
+    <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul></details>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
@@ -553,8 +561,11 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
   </div>
   <div class="card">
     <h3>Datenschutz</h3>
+    <p class="small" style="margin:0">Alles bleibt nur auf diesem Gerät.</p>
+    <details class="sub"><summary>Mehr dazu</summary>
     <p class="small" style="margin:0 0 8px">Alle Einträge werden ausschließlich lokal auf diesem Gerät im Browser-Speicher abgelegt. Die App sendet nichts an Server, nutzt keine Analyse-Dienste und lädt keine externen Skripte oder Schriften. Exporte erstellst nur du selbst und entscheidest, wem du sie gibst.</p>
     <p class="small mute" style="margin:0">Wichtig auf dem iPhone: Die App auf dem Home-Bildschirm hat einen <b>eigenen Speicher</b>, getrennt von Safari. Wenn du schon in Safari Einträge hast: erst „Sicherung speichern“, dann in der Home-Bildschirm-App „Sicherung laden“. Speichere ab und zu eine Sicherung, z. B. in der Dateien-App.</p>
+    </details>
     <div id="installNote"></div>
   </div>
   <div class="card" id="cycCard">
@@ -577,7 +588,7 @@ header img.logo{cursor:pointer;-webkit-tap-highlight-color:transparent;transitio
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · s</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 17.12.2026 · t</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -748,7 +759,7 @@ function fillForm(){
   for(const k of["sit","emoText","bodyText","thoughts","needsText","react","afterText","helpText","worseText"])$("#"+k).value=f[k]||"";
   setInt(f.int);setTen(f.ten);setEn(f.en);$("#ts").value=f.ts;
   $("#ts").hidden=!tsEdited&&!editId;
-  $("#moreA").open=!!(f.thoughts||f.needs.length||f.needsText);$("#moreC").open=!!(f.react||f.imp||f.pause||f.cope||openAfter);$("#moreB").open=!!(f.after!==null||f.afterText||f.help.length||f.helpText||f.worse.length||f.worseText||f.dur||openAfter);if(openAfter)setTimeout(()=>$("#moreC").scrollIntoView({block:"start"}),60);openAfter=false;$("#quickTip").hidden=!!editId;
+  $("#moreA").open=!!(f.thoughts||f.needs.length||f.needsText);$("#subTrig").open=!!f.trig.length;$("#moreT").open=f.ten!=null||f.en!=null||!!(f.src&&f.src.length);$("#moreK").open=!!((f.body&&f.body.length)||f.bodyText);$("#moreC").open=!!(f.react||f.imp||f.pause||f.cope||openAfter);$("#moreB").open=!!(f.after!==null||f.afterText||f.help.length||f.helpText||f.worse.length||f.worseText||f.dur||openAfter);if(openAfter)setTimeout(()=>$("#moreC").scrollIntoView({block:"start"}),60);openAfter=false;$("#quickTip").hidden=!!editId;
   $("#saveBtn").textContent=editId?"Änderungen speichern":"Eintrag speichern";
   drawForm();
 }
@@ -1219,12 +1230,12 @@ function drawWeek(){
   h+=`<span></span><div class="ax">${axis.map(t=>`<span style="left:${t/24*100}%">${t}</span>`).join("")}</div></div><p class="mute small" style="margin:10px 0 0">Punktgröße = Intensität, Farbe = erstes gewähltes Gefühl.</p></div>`;
   if(a.n){
     const tot=a.emo.reduce((s,e)=>s+e.v,0);
-    h+=`<div class="card"><h3>Gefühlsmischung</h3><div class="stack-bar">${a.emo.map(e=>`<span style="width:${e.v/tot*100}%;background:${e.c}"></span>`).join("")}</div><div class="legend">${a.emo.map(e=>`<span><i style="background:${e.c}"></i>${esc(e.label)} ${e.v}</span>`).join("")}</div></div>`;
-    h+=`<div class="card"><h3>Beobachtungen dieser Woche</h3><ul class="obs">${observations(a,prev).map(o=>`<li>${o}</li>`).join("")}</ul><p class="mute small" style="margin:12px 0 0">Automatisch gezählte Häufungen – Hinweise zum Nachdenken, keine Bewertung.</p></div>`;
-    if(a.trig.length)h+=`<div class="card"><h3>Auslöser</h3>${bars(a.trig.slice(0,6),a.trig[0].v,r=>r.v+"×")}</div>`;
+    h+=fold(`<div class="card"><h3>Gefühlsmischung</h3><div class="stack-bar">${a.emo.map(e=>`<span style="width:${e.v/tot*100}%;background:${e.c}"></span>`).join("")}</div><div class="legend">${a.emo.map(e=>`<span><i style="background:${e.c}"></i>${esc(e.label)} ${e.v}</span>`).join("")}</div></div>`);
+    {const ob=observations(a,prev);h+=`<div class="card"><h3>Beobachtungen</h3><ul class="obs">${ob.slice(0,3).map(o=>`<li>${o}</li>`).join("")}</ul>${ob.length>3?`<details class="sub"><summary>Weitere Beobachtungen (${ob.length-3})</summary><ul class="obs">${ob.slice(3).map(o=>`<li>${o}</li>`).join("")}</ul></details>`:""}<p class="mute small" style="margin:12px 0 0">Automatisch gezählte Häufungen – Hinweise zum Nachdenken, keine Bewertung.</p></div>`}
+    if(a.trig.length)h+=fold(`<div class="card"><h3>Auslöser</h3>${bars(a.trig.slice(0,6),a.trig[0].v,r=>r.v+"×")}</div>`);
   }else h+=`<div class="card empty"><p class="mute">In dieser Woche gibt es noch keine Einträge.</p></div>`;
   {const ks=[...Array(7)].map((_,i)=>dLocal(addDays(wk,i)));if(ks.some(k=>hasDay(days[k]))){
-    h+=`<div class="card"><h3>Tagesform dieser Woche</h3><div class="tf"><span></span><span>Schlaf</span><span>Energie</span><span>Druck</span><span>Regulation</span>${ks.map(k=>{const d=days[k]||{},dd=parseDay(k);return`<button class="tfd" data-day="${k}">${WD[dd.getDay()].slice(0,2)}</button><span>${d.sleep!=null?SLEEP[d.sleep]:"–"}</span><span>${enAvg(d)!=null?`${enMini(d)} <span class="small">${enDrop(d)!=null?(enDrop(d)>0?"−":"+")+Math.abs(enDrop(d)):""}</span>`:"–"}</span><span>${mini(d.stress,"#e07b39")}</span><span>${mini(d.reg,"#3a7a96")}</span>`}).join("")}</div><p class="mute small" style="margin:10px 0 0">Energie: morgens, mittags, abends. Die Zahl zeigt, wie viel sie bis abends gefallen ist. Tippe auf einen Tag, um seinen Check nachzutragen.</p></div>`}
+    h+=fold(`<div class="card"><h3>Tagesform dieser Woche</h3><div class="tf"><span></span><span>Schlaf</span><span>Energie</span><span>Druck</span><span>Regulation</span>${ks.map(k=>{const d=days[k]||{},dd=parseDay(k);return`<button class="tfd" data-day="${k}">${WD[dd.getDay()].slice(0,2)}</button><span>${d.sleep!=null?SLEEP[d.sleep]:"–"}</span><span>${enAvg(d)!=null?`${enMini(d)} <span class="small">${enDrop(d)!=null?(enDrop(d)>0?"−":"+")+Math.abs(enDrop(d)):""}</span>`:"–"}</span><span>${mini(d.stress,"#e07b39")}</span><span>${mini(d.reg,"#3a7a96")}</span>`}).join("")}</div><p class="mute small" style="margin:10px 0 0">Energie: morgens, mittags, abends. Die Zahl zeigt, wie viel sie bis abends gefallen ist. Tippe auf einen Tag, um seinen Check nachzutragen.</p></div>`)}
   }
   $("#week").innerHTML=h;
 }
@@ -1232,6 +1243,7 @@ $("#wPrev").onclick=()=>{wk=addDays(wk,-7);drawWeek()};
 $("#wNext").onclick=()=>{if(addDays(wk,7)<=new Date()){wk=addDays(wk,7);drawWeek()}};
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b)dayCheck(b.dataset.day)});
+const fold=c=>c.replace(/^<div class="card"><h3>([\s\S]*?)<\/h3>([\s\S]*)<\/div>$/,(m,t,b)=>`<details class="more fold"><summary><span>${t}</span></summary><div class="card">${b}</div></details>`);
 /* ---------- Auswertung ---------- */
 const PER=[["30","30 Tage"],["90","90 Tage"],["all","Alles"]];let per="30",statsOpen=false;
 function drawStats(){
@@ -1286,8 +1298,13 @@ function drawStats(){
   if(a.body.length)h+=`<div class="card"><h3>Körperreaktionen</h3>${bars(a.body.slice(0,8),a.body[0].v,r=>r.v+"×")}</div>`;
   h+=`</details>`;
   h+=`<p class="mute small" style="text-align:center">Die Auswertung zählt nur, was du eingetragen hast. Sie stellt keine Diagnose.</p>`;
-  $("#stats").innerHTML=h;const ms=$("#moreStats");if(ms)ms.addEventListener("toggle",()=>{statsOpen=ms.open});
+  $("#stats").innerHTML=h;groupStats();const ms=$("#moreStats");if(ms)ms.addEventListener("toggle",()=>{statsOpen=ms.open});
 }
+const SGROUPS=[["Anspannung & Energie",["Gefühl und Grundanspannung","Woher kommt meine Anspannung?","Energie und Reizbarkeit","Tagesform und Gefühle","Energie im Tagesverlauf","Verlauf der letzten 14 Tage"]],["Auslöser & Muster",["Zusammenhang","Mögliche Auslöser","Wiederkehrende Verbindungen"]],["Umgang & danach",["Impulse und Pausen","Wie lange, bis ich wieder runter war?","Wie ging es dir danach?","Was dir geholfen hat"]]],sgOpen=new Set();
+function groupStats(){const box=$("#stats"),ms=$("#moreStats");
+  SGROUPS.forEach(([name,titles],gi)=>{const cards=[...box.children].filter(c=>c.classList.contains("card")&&titles.includes((c.querySelector(":scope>h3")||{}).textContent));if(!cards.length)return;
+    const d=document.createElement("details");d.className="more";d.open=sgOpen.has(gi);d.innerHTML=`<summary><span>${esc(name)} <span class="opt">${cards.length}</span></span></summary>`;
+    cards.forEach(c=>d.appendChild(c));box.insertBefore(d,ms||box.lastElementChild);d.addEventListener("toggle",()=>{d.open?sgOpen.add(gi):sgOpen.delete(gi)})})}
 $("#period").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){per=b.dataset.p;drawStats()}});
 
 /* ---------- Export ---------- */
