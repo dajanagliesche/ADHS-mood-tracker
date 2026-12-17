@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "mindwave",
-  "short_name": "mindwave",
-  "description": "understand your waves, find your flow. Persönliche ADHS-Begleitung: Gefühle, Anspannung, Energie und Muster verstehen, Wissen aus der Therapie. Alle Daten bleiben auf dem Gerät.",
+  "name": "Flowly",
+  "short_name": "Flowly",
+  "description": "Your Mind, Your Flow. Persönliche ADHS-Begleitung: Gefühle, Anspannung, Energie und Muster verstehen, Wissen aus der Therapie. Alle Daten bleiben auf dem Gerät.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./#liste",
