@@ -484,6 +484,49 @@ html.still .wcard{animation:none}
 .lgsum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
 .lgp{margin-bottom:12px}.lgi{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;margin-bottom:6px}
 .lgdot{width:10px;height:10px;border-radius:50%;flex:none}.lgt{flex:1;font-size:15px}.lgt small{display:block;color:var(--mute);font-size:12px}.lgm{font-size:13px;color:var(--mute);white-space:nowrap}
+/* Fokus & Anfangen */
+.ztile.live{border-color:var(--pri);box-shadow:0 0 0 2px rgba(31,184,220,.25)}.ztile.live>span:last-child{color:var(--pri);font-weight:600}
+.zform textarea{width:100%;margin-top:0;resize:vertical}
+.dmi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.dmi>span{display:block;font-size:15px;margin-bottom:8px}
+.dmb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dmb button{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--ink);border-radius:12px;min-height:38px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.dmh{justify-content:space-between}.dmh span{color:var(--c)!important}.dmh em{font-style:normal;font-size:12px;color:var(--mute)}
+.dma{font-size:13px;padding:4px 6px;min-height:0;white-space:nowrap}
+.sttask{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.sttask .sth{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.sttask .sth b{font-size:16px}
+.sttask .stm{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.stbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:10px}.stbar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .3s}
+.sttask .tdi{--c:#3a86e6}.sttask .tdi.now{background:var(--soft);border-color:var(--pri);--c:#1fb8dc}
+.sttask .tdi.now>span::before{content:"Jetzt dran: ";font-weight:700;color:var(--pri)}
+.sttask .tdi small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+#zClose{flex:0 0 auto}
+.stadd input.min{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;font-size:16px;text-align:center;color:var(--ink)}
+.stadd{display:flex;gap:6px;margin-top:6px}.stadd input{flex:1;min-width:0;margin:0}.stadd input.min{flex:0 0 64px}.stadd .btn{flex:0 0 auto;padding:0 14px}
+.fkring{position:relative;width:min(230px,66vw);aspect-ratio:1;margin:6px auto 10px}
+.fkring svg{width:100%;height:100%;transform:rotate(-90deg)}.fkring circle{fill:none;stroke-width:12}
+.fkring .bg{stroke:var(--soft)}.fkring .fg{stroke:url(#fkG);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.fkring.brk .fg{stroke:#9a9cc0}
+.fknum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fknum b{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}.fknum span{font-size:13px;color:var(--mute);margin-top:4px}
+.fktask{text-align:center;font-weight:700;font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}.fklab{text-align:center;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.fkmsg{text-align:center;font-weight:600;color:var(--pri);min-height:1.4em;margin:0 0 10px}
+.fkdur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.fkdur button,.tcest button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.fkdur button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+.fkpark{margin-top:16px}.fkpark .stadd{margin-top:8px}
+.tcfac{display:flex;align-items:center;gap:14px;border-radius:20px;padding:14px 16px;background:#221f45;color:#cfeefa;margin-bottom:14px}
+.tcfac b{font-size:36px;line-height:1;color:#5fd6ee;font-variant-numeric:tabular-nums;flex:none}.tcfac span{font-size:13.5px;line-height:1.4}
+.tcest{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.tcest button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+.tcreal{font-size:13.5px;color:var(--mute);margin:10px 0 0}.tcreal b{color:var(--ink)}
+.tcwatch{text-align:center;background:var(--soft);border-radius:20px;padding:16px}
+.tcclock{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0 10px}
+.tcmeter{height:10px;border-radius:99px;background:var(--card);overflow:hidden}.tcmeter i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px}
+.tcmeter.over i{background:#7a72d8}
+.tcrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;margin-bottom:6px}
+.tcrow>div{flex:1;min-width:0}.tcrow b{display:block;font-size:14.5px;overflow-wrap:anywhere}.tcrow small{font-size:12.5px;color:var(--mute)}
+.tcpill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:2px solid var(--c);color:var(--c);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -601,6 +644,10 @@ html.still .wcard{animation:none}
     <div class="ztiles"><button class="ztile" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button><button class="ztile" data-tool="plan"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Tagesplan</b><span>den Tag einteilen</span></button><button class="ztile" data-tool="todo"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do A·B·C</b><span>Wichtiges zuerst</span></button><button class="ztile" data-tool="log"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span><b>Mein Tag</b><span>wo bleibt meine Zeit?</span></button></div>
   </div>
   <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Fokus &amp; Anfangen</h3><span class="small mute" id="fkInfo"></span></div>
+    <div class="ztiles"><button class="ztile" data-tool="dump"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg></span><b>Kopf leeren</b><span>aufschreiben &amp; sortieren</span></button><button class="ztile" data-tool="steps"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/></svg></span><b>Kleine Schritte</b><span>Aufgabe zerlegen</span></button><button class="ztile" data-tool="focus" id="fkTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><b>Fokus-Timer</b><span id="fkTileS">nur diese eine Sache</span></button><button class="ztile" data-tool="tc" id="tcTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg></span><b>Zeit-Check</b><span id="tcTileS">schätzen &amp; messen</span></button></div>
+  </div>
+  <div class="card">
     <h3>Schnell runterfahren</h3>
     <div class="row"><button class="btn pri" id="tBreathe">1 Minute atmen</button><button class="btn" id="tSense">5-4-3-2-1 Sinne</button></div>
     <details class="sub"><summary>Bei sehr hoher Anspannung (8–10)</summary>
@@ -660,7 +707,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 18.12.2026 · a</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 18.12.2026 · b</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -949,7 +996,7 @@ function cardEdit(id){
   $("#ceS").onclick=()=>{const t=$("#ceT").value.trim(),x=$("#ceB").value.trim();if(!t&&!x)return toast("Bitte einen Titel oder eine Notiz eingeben");if(c.id){c.t=t;c.x=x}else tools.cards.unshift({id:uid(),t,x,ts:new Date().toISOString()});saveTools();closeSheet();drawTools();toast("Merkkarte gespeichert")};
   if($("#ceD"))$("#ceD").onclick=async()=>{if(await ask("Diese Merkkarte löschen?","Löschen")){tools.cards=tools.cards.filter(x=>x.id!==c.id);saveTools();drawTools()}};
 }
-function drawTools(){drawZeitInfo();
+function drawTools(){drawZeitInfo();drawFokusInfo();
   const wk0=weekStart(new Date()),n=tools.stops.filter(x=>new Date(x.ts)>=wk0).length;
   $("#stopCount").textContent=n?`Diese Woche ${n}× genutzt`:"";
   $("#tCards").innerHTML=tools.cards.length?tools.cards.map(c=>`<button class="tcard" data-card="${esc(c.id)}"><b>${esc(c.t||"Notiz")}</b>${c.x?`<span>${esc(c.x)}</span>`:""}</button>`).join(""):"";
@@ -1030,7 +1077,101 @@ function logDraw(){const L=$("#lgList");if(!L)return;const E=tools.log[lgDay]||[
   $("#lgParts").querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{lgPart=+b.dataset.lp;logDraw()});
   $("#lgAdd").onclick=()=>{const t=$("#lgT").value.trim();if(!t)return toast("Bitte eine Tätigkeit eintragen");const d=Math.max(0,Math.min(600,parseInt($("#lgD").value,10)||0));
     (tools.log[lgDay]=tools.log[lgDay]||[]).push({id:uid(),p:lgPart,t,d:d||null,c:$("#lgC").value.trim()});saveTools();$("#lgT").value="";$("#lgD").value="";logDraw()}}
-function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet})[t]?.()}
+
+/* ---------- Fokus & Anfangen ---------- */
+for(const f of ["dump","steps","tc"])if(!Array.isArray(tools[f]))tools[f]=[];
+const RUNKEY="flowly.run";let RUN={};try{RUN=JSON.parse(localStorage.getItem(RUNKEY)||"{}")||{}}catch(e){RUN={}}
+const saveRun=()=>{try{localStorage.setItem(RUNKEY,JSON.stringify(RUN))}catch(e){}};
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+pad(m):pad(Math.floor(s/60)))+":"+pad(s%60)};
+const nf1=x=>x.toLocaleString("de-DE",{maximumFractionDigits:1,minimumFractionDigits:1});
+let fkAudio=null;const fkWake=()=>{try{fkAudio=fkAudio||new(window.AudioContext||window.webkitAudioContext)();fkAudio.resume&&fkAudio.resume()}catch(e){}};
+const fkBeep=()=>{try{navigator.vibrate&&navigator.vibrate([200,120,200]);if(!fkAudio)return;[0,.4,.8].forEach(t=>{const o=fkAudio.createOscillator(),g=fkAudio.createGain();o.frequency.value=660;o.connect(g);g.connect(fkAudio.destination);const a=fkAudio.currentTime+t;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.22,a+.03);g.gain.exponentialRampToValueAtTime(.0001,a+.32);o.start(a);o.stop(a+.34)})}catch(e){}};
+/* Kopf leeren */
+const DBIN={now:["Jetzt","#1fb8dc","heute dran · höchstens 3"],later:["Später","#3a86e6","wichtig, aber nicht heute"],drop:["Loslassen","#9a9cc0","darf weg"]};
+function dumpSheet(){openSheet(zHead("Kopf leeren","Alles aufschreiben, was im Kopf herumschwirrt. Danach jeden Gedanken einsortieren.")+`<div class="zform" style="margin:0 0 14px"><textarea id="dmT" rows="4" placeholder="Einfach drauflos – ein Gedanke pro Zeile oder mit Komma getrennt"></textarea><button class="btn pri" id="dmAdd" style="width:100%;margin-top:10px">Raus aus dem Kopf</button></div><div id="dmList"></div>`);zBindClose();
+  $("#dmAdd").onclick=()=>{const parts=$("#dmT").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return toast("Schreib einfach los, egal wie ungeordnet");for(const t of parts)tools.dump.push({id:uid(),t:t.slice(0,200),b:null,ts:new Date().toISOString()});saveTools();$("#dmT").value="";dumpDraw()};dumpDraw()}
+function dumpDraw(){const L=$("#dmList");if(!L)return;const open=tools.dump.filter(x=>!x.b);let h="";
+  if(open.length)h+=`<div class="zgroup"><span class="zgl">Noch einsortieren · ${open.length}</span>${open.map(x=>`<div class="dmi"><span>${esc(x.t)}</span><div class="dmb">${Object.entries(DBIN).map(([k,[l,c]])=>`<button style="--c:${c}" data-dm="${esc(x.id)}" data-b="${k}">${l}</button>`).join("")}</div></div>`).join("")}</div>`;
+  for(const [k,[l,c,sub]] of Object.entries(DBIN)){const it=tools.dump.filter(x=>x.b===k);if(!it.length)continue;
+    h+=`<div class="tdg" style="--c:${c}"><div class="tdh dmh"><span>${l}</span><em>${sub}</em></div>${it.map(x=>`<div class="tdi${k==="drop"?" done":""}"><span>${esc(x.t)}</span>${k==="now"?`<button class="btn link dma" data-da="${esc(x.id)}">in To-do A</button>`:""}<button class="tdx" data-dx="${esc(x.id)}" aria-label="entfernen">×</button></div>`).join("")}</div>`}
+  const dr=tools.dump.filter(x=>x.b==="drop").length;if(dr)h+=`<button class="btn link" id="dmClean" style="width:100%">Losgelassenes entfernen (${dr})</button>`;
+  L.innerHTML=h||`<p class="mute small zempty">Der Kopf ist gerade leer.</p>`;
+  L.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const x=tools.dump.find(y=>y.id===b.dataset.dm);if(!x)return;if(b.dataset.b==="now"&&tools.dump.filter(y=>y.b==="now").length>=3)return toast("Jetzt hat schon 3 – vielleicht Später?");x.b=b.dataset.b;saveTools();dumpDraw()});
+  L.querySelectorAll("[data-dx]").forEach(b=>b.onclick=()=>{tools.dump=tools.dump.filter(y=>y.id!==b.dataset.dx);saveTools();dumpDraw()});
+  L.querySelectorAll("[data-da]").forEach(b=>b.onclick=()=>{const x=tools.dump.find(y=>y.id===b.dataset.da);if(!x)return;tools.todo.push({id:uid(),t:x.t,p:"A",done:false,ts:new Date().toISOString()});tools.dump=tools.dump.filter(y=>y.id!==x.id);saveTools();toast("In To-do A übernommen");dumpDraw()});
+  const cl=$("#dmClean");if(cl)cl.onclick=()=>{tools.dump=tools.dump.filter(y=>y.b!=="drop");saveTools();dumpDraw()}}
+/* Kleine Schritte */
+let stDel=null;
+function stepsSheet(){openSheet(zHead("Kleine Schritte","Eine große Aufgabe in kleine Schritte teilen. Der erste Schritt darf ganz leicht sein.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="stT" placeholder="Welche Aufgabe schiebe ich vor mir her?" style="margin-top:0"><button class="btn pri" id="stAdd" style="width:100%;margin-top:10px">Aufgabe anlegen</button></div><div id="stList"></div>`);zBindClose();
+  $("#stT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#stAdd").click()});
+  $("#stAdd").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");const id=uid();tools.steps.unshift({id,t:t.slice(0,120),s:[],ts:new Date().toISOString()});saveTools();$("#stT").value="";stepsDraw();const i=$(`#sti-${id}`);if(i)i.focus()};stepsDraw()}
+function stepsDraw(){const L=$("#stList");if(!L)return;
+  L.innerHTML=tools.steps.length?tools.steps.map(T=>{const n=T.s.length,d=T.s.filter(x=>x.done).length,rest=T.s.filter(x=>!x.done).reduce((a,x)=>a+(x.m||0),0),ni=T.s.findIndex(x=>!x.done);
+    return`<div class="sttask"><div class="sth"><b>${esc(T.t)}</b><button class="btn link" data-sd="${esc(T.id)}" style="padding:0;min-height:0;font-size:13px${stDel===T.id?";color:#c4677e":""}">${stDel===T.id?"Wirklich löschen?":"Löschen"}</button></div>
+    <div class="stm">${n?(d===n?`Alle ${n} Schritte erledigt`:`${d} von ${n} erledigt${rest?` · noch ca. ${rest} Min`:""}`):"Noch keine Schritte – womit fängst du an?"}</div>
+    ${n?`<div class="stbar"><i style="width:${n?d/n*100:0}%"></i></div>`:""}
+    ${T.s.map((x,i)=>`<div class="tdi${x.done?" done":""}${i===ni?" now":""}"><button class="tdc" data-sc="${esc(T.id)}|${i}" aria-pressed="${!!x.done}" aria-label="${x.done?"wieder öffnen":"erledigt"}"></button><span>${esc(x.t)}</span>${x.m?`<small>${x.m} Min</small>`:""}<button class="tdx" data-sx="${esc(T.id)}|${i}" aria-label="Schritt löschen">×</button></div>`).join("")}
+    <div class="stadd"><input type="text" id="sti-${esc(T.id)}" data-si="${esc(T.id)}" placeholder="${n?"Nächster kleiner Schritt":"Erster, ganz leichter Schritt"}"><input type="number" class="min" inputmode="numeric" min="1" max="120" placeholder="Min" data-sm="${esc(T.id)}"><button class="btn" data-sa="${esc(T.id)}">+</button></div></div>`}).join(""):`<p class="mute small zempty">Noch keine Aufgabe zerlegt.</p>`;
+  const get=id=>tools.steps.find(x=>x.id===id);
+  L.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.sc.split("|"),T=get(id);if(!T)return;T.s[+i].done=!T.s[+i].done;saveTools();if(T.s.length&&T.s.every(x=>x.done))toast("Alle Schritte geschafft");stepsDraw()});
+  L.querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.sx.split("|"),T=get(id);if(!T)return;T.s.splice(+i,1);saveTools();stepsDraw()});
+  L.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{const id=b.dataset.sd;if(stDel!==id){stDel=id;stepsDraw();setTimeout(()=>{if(stDel===id){stDel=null;stepsDraw()}},4000);return}stDel=null;tools.steps=tools.steps.filter(x=>x.id!==id);saveTools();stepsDraw()});
+  const add=id=>{const T=get(id),i=L.querySelector(`[data-si="${id}"]`),m=L.querySelector(`[data-sm="${id}"]`);const t=i.value.trim();if(!T||!t)return;T.s.push({t:t.slice(0,160),m:Math.max(0,Math.min(120,parseInt(m.value,10)||0))||null,done:false});saveTools();stepsDraw();const n=$(`#sti-${id}`);if(n)n.focus()};
+  L.querySelectorAll("[data-sa]").forEach(b=>b.onclick=()=>add(b.dataset.sa));
+  L.querySelectorAll("[data-si],[data-sm]").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")add(i.dataset.si||i.dataset.sm)}))}
+/* Fokus-Timer */
+const FKC=2*Math.PI*88;
+const ftNew=(m,mode)=>({mode:mode||"focus",min:m,total:m*60000,rem:m*60000,endAt:null,task:RUN.ft?.task||""});
+if(!RUN.ft)RUN.ft=ftNew(25);
+const ftRem=()=>RUN.ft.endAt?Math.max(0,RUN.ft.endAt-Date.now()):RUN.ft.rem;
+let fkMsg="";
+function focusSheet(){openSheet(zHead("Fokus-Timer","Eine Sache aufschreiben, Start drücken. Bis der Ring leer ist, zählt nur diese.")+`<div id="fkSet"><input type="text" id="fkT" placeholder="Woran arbeite ich jetzt?" style="width:100%"><div class="fkdur" id="fkDur">${[5,15,25,45].map(m=>`<button data-fm="${m}">${m} Min</button>`).join("")}</div></div>
+  <p class="fklab" id="fkLab" style="margin-top:16px"></p><p class="fktask" id="fkTk"></p>
+  <div class="fkring" id="fkRing"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fc6e4"/><stop offset=".55" stop-color="#3a86e6"/><stop offset="1" stop-color="#5a5fd0"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="fkArc" cx="100" cy="100" r="88" style="stroke-dasharray:${FKC}"/></svg><div class="fknum"><b id="fkNum" role="timer">25:00</b><span id="fkMode"></span></div></div>
+  <p class="fkmsg" id="fkMsg" aria-live="polite"></p>
+  <div class="row"><button class="btn pri" id="fkGo"></button><button class="btn" id="fkRst">Zurücksetzen</button></div>
+  <div class="fkpark zform"><span class="q" style="margin-top:0">Ablenkung parken</span><p class="mute small" style="margin:2px 0 0">Fällt dir etwas anderes ein? Hier notieren und weitermachen. Es landet unter „Kopf leeren“.</p><div class="stadd"><input type="text" id="fkP" placeholder="z. B. Zahnarzt anrufen"><button class="btn" id="fkPA">Parken</button></div></div>`);zBindClose();
+  $("#fkT").value=RUN.ft.task||"";$("#fkT").oninput=()=>{RUN.ft.task=$("#fkT").value;saveRun();fkDraw()};
+  $("#fkDur").querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{if(RUN.ft.endAt)return;const t=RUN.ft.task;RUN.ft=ftNew(+b.dataset.fm);RUN.ft.task=t;fkMsg="";saveRun();fkDraw()});
+  $("#fkGo").onclick=()=>{fkWake();const F=RUN.ft;if(F.endAt){F.rem=ftRem();F.endAt=null;fkMsg="Angehalten."}else{if(F.mode==="focus"&&!F.task.trim()){toast("Schreib kurz auf, woran du arbeitest");$("#fkT").focus();return}F.endAt=Date.now()+F.rem;fkMsg=F.mode==="focus"?"Nur diese eine Sache.":"Pause: aufstehen, trinken, strecken."}saveRun();fkLoop();fkDraw()};
+  $("#fkRst").onclick=()=>{const t=RUN.ft.task,m=RUN.ft.mode==="focus"?RUN.ft.min:25;RUN.ft=ftNew(m);RUN.ft.task=t;fkMsg="";saveRun();fkDraw()};
+  const park=()=>{const t=$("#fkP").value.trim();if(!t)return;tools.dump.push({id:uid(),t:t.slice(0,200),b:null,ts:new Date().toISOString()});saveTools();$("#fkP").value="";toast("Geparkt unter „Kopf leeren“")};
+  $("#fkPA").onclick=park;$("#fkP").addEventListener("keydown",e=>{if(e.key==="Enter")park()});fkDraw()}
+function fkDraw(){const F=RUN.ft,r=ftRem(),run=!!F.endAt,brk=F.mode==="break";
+  const tile=$("#fkTileS");if(tile){tile.textContent=run?`${brk?"Pause":"läuft"} · ${mmss(r)}`:"nur diese eine Sache";$("#fkTile").classList.toggle("live",run)}
+  if(!$("#fkRing"))return;
+  $("#fkNum").textContent=mmss(r);$("#fkArc").style.strokeDashoffset=FKC*(1-r/F.total);$("#fkRing").classList.toggle("brk",brk);
+  $("#fkMode").textContent=brk?"Pause":"Fokus";$("#fkLab").textContent=brk?"Jetzt":run?"Jetzt nur das":"Gleich dran";
+  $("#fkTk").textContent=brk?"Kurz weg vom Bildschirm":(F.task.trim()||"Deine eine Sache");
+  $("#fkGo").textContent=run?"Anhalten":r<F.total?"Weiter":brk?"Pause starten":"Start";
+  $("#fkSet").hidden=run;$("#fkMsg").textContent=fkMsg;
+  $("#fkDur").querySelectorAll("[data-fm]").forEach(b=>b.setAttribute("aria-pressed",String(!brk&&+b.dataset.fm===F.min)))}
+function fkFinish(){const F=RUN.ft;fkBeep();if(F.mode==="focus"){const t=F.task,m=F.min;RUN.ft=ftNew(5,"break");RUN.ft.task=t;RUN.ft.last=m;fkMsg="Geschafft. Lust auf 5 Minuten Pause?";toast("Fokus-Runde geschafft")}else{const t=F.task;RUN.ft=ftNew(F.last||25);RUN.ft.task=t;fkMsg="Pause vorbei.";toast("Pause vorbei")}saveRun()}
+/* Zeit-Check */
+const tcFactor=()=>{const r=tools.tc.slice(-20).filter(x=>x.e>0&&x.r>0).map(x=>x.r/x.e).sort((a,b)=>a-b);if(r.length<3)return null;const m=Math.floor(r.length/2);return r.length%2?r[m]:(r[m-1]+r[m])/2};
+let tcEst=15,tcDel=null;
+function tcSheet(){openSheet(zHead("Zeit-Check","Vorher schätzen, dann messen. So lerne ich, wie lange Dinge bei mir wirklich dauern.")+`<div class="tcfac" id="tcFac"></div><div id="tcBox"></div><span class="zgl" style="margin-top:16px">Meine Messungen</span><div id="tcList"></div>`);zBindClose();tcDraw()}
+function tcDraw(){const B=$("#tcBox");const tile=$("#tcTileS"),R=RUN.tc;if(tile){tile.textContent=R?`läuft · ${mmss(Date.now()-R.start)}`:"schätzen & messen";$("#tcTile").classList.toggle("live",!!R)}
+  if(!B)return;const f=tcFactor(),n=tools.tc.length;
+  $("#tcFac").innerHTML=f==null?`<b>–</b><span>${n?`Noch ${3-n} Messung${3-n>1?"en":""}, dann zeigt sich dein persönlicher Zeit-Faktor.`:"Ab 3 Messungen zeigt sich dein persönlicher Zeit-Faktor."}</span>`:`<b>${nf1(f)}×</b><span>${f>1.15?`So viel länger als geschätzt dauert es bei dir meist. Gut zu wissen für die Planung.`:f<.85?"Du bist meist schneller als gedacht.":"Deine Schätzungen passen ziemlich gut."}</span>`;
+  if(R){B.innerHTML=`<div class="tcwatch"><p class="fklab">Läuft gerade</p><p class="fktask" style="margin-top:4px">${esc(R.t)}</p><div class="tcclock" id="tcClk" role="timer"></div><div class="tcmeter" id="tcMt"><i></i></div><p class="mute small" id="tcNote" style="margin:8px 0 12px"></p><div class="row"><button class="btn pri" id="tcStop">Fertig</button><button class="btn" id="tcCan">Abbrechen</button></div></div>`;
+    $("#tcStop").onclick=()=>{const r=Math.max(.1,Math.round((Date.now()-R.start)/6000)/10);tools.tc.push({id:uid(),t:R.t,e:R.e,r,ts:new Date().toISOString()});saveTools();delete RUN.tc;saveRun();toast(r/R.e<=1.15?"Gut geschätzt":`${nf1(r)} statt ${R.e} Minuten – gut zu wissen`);tcDraw()};
+    $("#tcCan").onclick=()=>{delete RUN.tc;saveRun();tcDraw()};tcTick()}
+  else{B.innerHTML=`<div class="zform" style="margin-top:0"><input type="text" id="tcT" placeholder="Was mache ich gleich?" style="margin-top:0"><span class="q">Wie lange schätze ich?</span><div class="tcest" id="tcE">${[5,10,15,30,60].map(m=>`<button data-te="${m}" aria-pressed="${m===tcEst}">${m}</button>`).join("")}</div>${f!=null?`<p class="tcreal">Mit deinem Faktor realistisch: <b>ca. ${Math.round(tcEst*f)} Min</b></p>`:""}<button class="btn pri" id="tcGo" style="width:100%;margin-top:12px">Stoppuhr starten</button></div>`;
+    $("#tcE").querySelectorAll("[data-te]").forEach(b=>b.onclick=()=>{const t=$("#tcT").value;tcEst=+b.dataset.te;tcDraw();$("#tcT").value=t});
+    $("#tcGo").onclick=()=>{const t=$("#tcT").value.trim();if(!t)return toast("Schreib kurz auf, was du machst");RUN.tc={t:t.slice(0,120),e:tcEst,start:Date.now()};saveRun();fkLoop();tcDraw()}}
+  const L=$("#tcList"),E=tools.tc.slice(-12).reverse();
+  L.innerHTML=E.length?E.map(x=>{const q=x.r/x.e,c=q<=1.15?"#1fb8dc":q<=1.6?"#3a86e6":"#7a72d8";return`<div class="tcrow"><div><b>${esc(x.t)}</b><small>geschätzt ${x.e} Min · echt ${x.r<10?nf1(x.r):Math.round(x.r)} Min</small></div><span class="tcpill" style="--c:${c}">${nf1(q)}×</span><button class="tdx" data-tx2="${esc(x.id)}" aria-label="Messung löschen" style="${tcDel===x.id?"color:#c4677e;font-size:13px;width:auto":""}">${tcDel===x.id?"Sicher?":"×"}</button></div>`}).join(""):`<p class="mute small zempty">Noch keine Messungen.</p>`;
+  L.querySelectorAll("[data-tx2]").forEach(b=>b.onclick=()=>{const id=b.dataset.tx2;if(tcDel!==id){tcDel=id;tcDraw();setTimeout(()=>{if(tcDel===id){tcDel=null;tcDraw()}},4000);return}tcDel=null;tools.tc=tools.tc.filter(x=>x.id!==id);saveTools();tcDraw()})}
+function tcTick(){const R=RUN.tc;if(!R||!$("#tcClk"))return;const ms=Date.now()-R.start,est=R.e*60000;$("#tcClk").textContent=mmss(ms);$("#tcMt").classList.toggle("over",ms>est);$("#tcMt").firstElementChild.style.width=Math.min(100,ms/est*100)+"%";
+  const left=est-ms;$("#tcNote").textContent=left>0?`Geschätzt ${R.e} Min · noch ${Math.ceil(left/60000)} Min bis dahin`:`${Math.ceil(-left/60000)} Min über der Schätzung – genau das wollen wir sehen.`}
+/* gemeinsamer Takt */
+let fkInt=null;
+function fkLoop(){if(fkInt)return;fkInt=setInterval(()=>{if(RUN.ft.endAt&&ftRem()<=0)fkFinish();fkDraw();if(RUN.tc){const t=$("#tcTileS");if(t)t.textContent=`läuft · ${mmss(Date.now()-RUN.tc.start)}`;tcTick()}if(!RUN.ft.endAt&&!RUN.tc){clearInterval(fkInt);fkInt=null}},500)}
+if(RUN.ft.endAt||RUN.tc)fkLoop();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(RUN.ft.endAt||RUN.tc)){fkLoop();if(RUN.ft.endAt&&ftRem()<=0){fkFinish();fkDraw()}}});
+function drawFokusInfo(){const el=$("#fkInfo");if(el){const o=tools.dump.filter(x=>!x.b).length;el.textContent=o?`${o} Gedanke${o>1?"n":""} zum Sortieren`:""}fkDraw();tcDraw()}
+function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet,tc:tcSheet})[t]?.()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){e.preventDefault();openTool(b.dataset.tool)}});
 function drawZeitInfo(){const el=$("#zInfo");if(!el)return;const o=tools.todo.filter(x=>!x.done).length,p=Object.keys(tools.plan[dLocal(new Date())]||{}).length;
   el.textContent=[o?`${o} offene Aufgabe${o>1?"n":""}`:"",p?`heute ${p} Zeile${p>1?"n":""} geplant`:""].filter(Boolean).join(" · ")}
@@ -1585,7 +1726,7 @@ function drawCyc(){
 $("#cycOn").addEventListener("change",e=>{cyc.on=e.target.checked;saveCyc();drawCyc()});
 
 /* ---------- Sicherung ---------- */
-$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
+$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!tools.dump.length&&!tools.steps.length&&!tools.tc.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
 const BKEY="gefuehlstagebuch.lastBackup";
 const standalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 function drawBk(){const l=load(BKEY,null),el=$("#bkInfo");if(!el)return;const days_=l?Math.floor((Date.now()-new Date(l))/864e5):null;
@@ -1597,7 +1738,7 @@ $("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.
     if(d.days&&typeof d.days==="object")for(const [k,v] of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object"&&!hasDay(days[k]))days[k]=v;saveDays();
     if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
     if(d.tools&&typeof d.tools==="object"){const ci=new Set(tools.cards.map(x=>x.id)),si=new Set(tools.stops.map(x=>x.ts));for(const c of d.tools.cards||[])if(c&&c.id&&!ci.has(c.id))tools.cards.push({id:c.id,t:String(c.t||""),x:String(c.x||""),ts:c.ts});for(const x of d.tools.stops||[])if(x&&x.ts&&!si.has(x.ts))tools.stops.push(x);
-      for(const f of ["zf","todo"]){const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
+      for(const f of ["zf","todo","dump","steps","tc"]){if(!Array.isArray(tools[f]))tools[f]=[];const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
       for(const f of ["plan","log"])if(d.tools[f]&&typeof d.tools[f]==="object")for(const [k,v] of Object.entries(d.tools[f]))if(/^\d{4}-\d\d-\d\d$/.test(k)&&!tools[f][k])tools[f][k]=v;
       saveTools()}
     if(Array.isArray(d.customTrig))for(const t of d.customTrig)if(typeof t==="string"&&!customTrig.includes(t))customTrig.push(t);
