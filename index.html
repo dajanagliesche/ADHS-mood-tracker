@@ -501,6 +501,18 @@ html.still .wcard{animation:none}
 .sttask .tdi.now>span::before{content:"Jetzt dran: ";font-weight:700;color:var(--pri)}
 .sttask .tdi small{color:var(--mute);font-size:12.5px;white-space:nowrap}
 #zClose{flex:0 0 auto}
+.ztiles .ztile.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.ztile.wide .zic{grid-row:span 2;margin:0}
+.cbr{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cbr .btn{width:100%}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbox{background:var(--card);border:1px dashed var(--pri);border-radius:18px;padding:12px;margin:0 0 14px}
+.pbox p{margin:0 0 8px;font-size:13px;color:var(--mute)}.pbox p b{color:var(--ink)}
+.pbox textarea{width:100%;margin:0 0 8px}
+.plink{display:block;width:100%;text-align:center;margin:-4px 0 12px}
+.tdh.q b{background:#9a9cc0}
+.tdab{display:flex;gap:4px}.tdab button{width:34px;height:34px;border-radius:10px;border:1px solid var(--c);background:none;color:var(--c);font:inherit;font-weight:700;cursor:pointer}
 .stadd input.min{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;font-size:16px;text-align:center;color:var(--ink)}
 .stadd{display:flex;gap:6px;margin-top:6px}.stadd input{flex:1;min-width:0;margin:0}.stadd input.min{flex:0 0 64px}.stadd .btn{flex:0 0 auto;padding:0 14px}
 .fkring{position:relative;width:min(230px,66vw);aspect-ratio:1;margin:6px auto 10px}
@@ -645,7 +657,7 @@ html.still .wcard{animation:none}
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Fokus &amp; Anfangen</h3><span class="small mute" id="fkInfo"></span></div>
-    <div class="ztiles"><button class="ztile" data-tool="dump"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg></span><b>Kopf leeren</b><span>aufschreiben &amp; sortieren</span></button><button class="ztile" data-tool="steps"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/></svg></span><b>Kleine Schritte</b><span>Aufgabe zerlegen</span></button><button class="ztile" data-tool="focus" id="fkTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><b>Fokus-Timer</b><span id="fkTileS">nur diese eine Sache</span></button><button class="ztile" data-tool="tc" id="tcTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg></span><b>Zeit-Check</b><span id="tcTileS">schätzen &amp; messen</span></button></div>
+    <div class="ztiles"><button class="ztile" data-tool="dump"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg></span><b>Kopf leeren</b><span>aufschreiben &amp; sortieren</span></button><button class="ztile" data-tool="steps"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/></svg></span><b>Kleine Schritte</b><span>Aufgabe zerlegen</span></button><button class="ztile wide" data-tool="focus" id="fkTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><b>Fokus-Timer</b><span id="fkTileS">nur diese eine Sache</span></button></div>
   </div>
   <div class="card">
     <h3>Schnell runterfahren</h3>
@@ -707,7 +719,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 18.12.2026 · b</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 18.12.2026 · c</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1034,13 +1046,16 @@ function zfDraw(){const L=$("#zfList");if(!L)return;
 function zfReset(){zfEdit=null;$("#zfT").value="";$("#zfG").value="";$("#zfFormT").textContent="Neuer Zeitfresser";$("#zfAdd").textContent="Hinzufügen";$("#zfDel").hidden=true;zfDraw()}
 /* To-do A B C */
 let tdP="A";
-function todoSheet(){openSheet(zHead("To-do nach Wichtigkeit","Erst A, dann B, zuletzt C. Erledigtes abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="tdT" placeholder="Was möchte ich tun?"><div class="zabcsel" id="tdP"></div><button class="btn pri" id="tdAdd" style="width:100%;margin-top:10px">Hinzufügen</button></div><div id="tdList"></div>`);zBindClose();
+function todoSheet(){openSheet(zHead("To-do nach Wichtigkeit","Erst A, dann B, zuletzt C. Erledigtes abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="tdT" placeholder="Was möchte ich tun?"><div class="zabcsel" id="tdP"></div><button class="btn pri" id="tdAdd" style="width:100%;margin-top:10px">Hinzufügen</button></div><button class="btn link plink" id="tdIn">Liste einfügen (z. B. aus einem Foto)</button>${pasteBox("tdBox","Im Foto den Finger auf die Schrift legen, <b>„Alles kopieren“</b> tippen, dann hier einfügen. Jede Zeile wird eine Aufgabe.")}<div id="tdList"></div>`);zBindClose();
+  $("#tdIn").onclick=()=>pasteOpen("tdBox",t=>{const it=t.split(/\r?\n/).map(cleanLine).filter(x=>x&&x.length>1);if(!it.length){toast("Darin habe ich keine Aufgaben gefunden");return false}for(const x of it)tools.todo.push({id:uid(),t:x.slice(0,160),p:"?",done:false,ts:new Date().toISOString()});saveTools();toast(`${it.length} Aufgaben – jetzt A, B oder C wählen`);todoDraw()});
   $("#tdT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#tdAdd").click()});todoDraw()}
 function todoDraw(){const L=$("#tdList");if(!L)return;
   $("#tdP").innerHTML=Object.entries(ABC).map(([k,[l,c]])=>`<button type="button" data-p="${k}" aria-pressed="${k===tdP}" style="--c:${c}"><b>${k}</b><span>${l}</span></button>`).join("");
   $("#tdP").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{tdP=b.dataset.p;todoDraw()});
   const open=tools.todo.filter(x=>!x.done).length,done=tools.todo.length-open;
-  L.innerHTML=tools.todo.length?Object.entries(ABC).map(([k,[l,c]])=>{const it=tools.todo.filter(x=>x.p===k).sort((a,b)=>(a.done?1:0)-(b.done?1:0));return it.length?`<div class="tdg" style="--c:${c}"><div class="tdh"><b>${k}</b><span>${l}</span></div>${it.map(x=>`<div class="tdi${x.done?" done":""}"><button class="tdc" data-td="${esc(x.id)}" aria-label="${x.done?"wieder öffnen":"erledigt"}" aria-pressed="${!!x.done}"></button><span>${esc(x.t)}</span><button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:""}).join("")+(done?`<button class="btn link" id="tdClean" style="width:100%">Erledigte entfernen (${done})</button>`:""):`<p class="mute small zempty">Noch keine Aufgaben.</p>`;
+  const uns=tools.todo.filter(x=>x.p==="?");
+  L.innerHTML=tools.todo.length?(uns.length?`<div class="tdg" style="--c:#9a9cc0"><div class="tdh q"><b>?</b><span>noch einsortieren</span></div>${uns.map(x=>`<div class="tdi"><span>${esc(x.t)}</span><div class="tdab">${Object.entries(ABC).map(([k,[,c]])=>`<button style="--c:${c}" data-tp="${esc(x.id)}" data-pp="${k}" aria-label="${k}">${k}</button>`).join("")}</div><button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:"")+Object.entries(ABC).map(([k,[l,c]])=>{const it=tools.todo.filter(x=>x.p===k).sort((a,b)=>(a.done?1:0)-(b.done?1:0));return it.length?`<div class="tdg" style="--c:${c}"><div class="tdh"><b>${k}</b><span>${l}</span></div>${it.map(x=>`<div class="tdi${x.done?" done":""}"><button class="tdc" data-td="${esc(x.id)}" aria-label="${x.done?"wieder öffnen":"erledigt"}" aria-pressed="${!!x.done}"></button><span>${esc(x.t)}</span><button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:""}).join("")+(done?`<button class="btn link" id="tdClean" style="width:100%">Erledigte entfernen (${done})</button>`:""):`<p class="mute small zempty">Noch keine Aufgaben.</p>`;
+  L.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.tp);if(x){x.p=b.dataset.pp;saveTools();todoDraw()}});
   L.querySelectorAll("[data-td]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.td);if(x){x.done=!x.done;saveTools();todoDraw()}});
   L.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{tools.todo=tools.todo.filter(y=>y.id!==b.dataset.tx);saveTools();todoDraw()});
   const cl=$("#tdClean");if(cl)cl.onclick=()=>{tools.todo=tools.todo.filter(y=>!y.done);saveTools();todoDraw()};
@@ -1086,9 +1101,38 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Ma
 const nf1=x=>x.toLocaleString("de-DE",{maximumFractionDigits:1,minimumFractionDigits:1});
 let fkAudio=null;const fkWake=()=>{try{fkAudio=fkAudio||new(window.AudioContext||window.webkitAudioContext)();fkAudio.resume&&fkAudio.resume()}catch(e){}};
 const fkBeep=()=>{try{navigator.vibrate&&navigator.vibrate([200,120,200]);if(!fkAudio)return;[0,.4,.8].forEach(t=>{const o=fkAudio.createOscillator(),g=fkAudio.createGain();o.frequency.value=660;o.connect(g);g.connect(fkAudio.destination);const a=fkAudio.currentTime+t;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.22,a+.03);g.gain.exponentialRampToValueAtTime(.0001,a+.32);o.start(a);o.stop(a+.34)})}catch(e){}};
+
+/* Brücke zu Claude (Cockpit) */
+const CL_STEPS="https://claude.ai/artifact/Ce8Gmx1Vxs88eaqDBpBzZg",CL_DUMP="https://claude.ai/artifact/YVn9oZANL7kwK51q9ydkA2";
+const CLSVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>`;
+async function toClaude(text,url){try{await navigator.clipboard.writeText(text)}catch(e){}window.open(url,"_blank","noopener")}
+const cleanLine=l=>l.replace(/^\s*(?:[-–•*·▪◦]|\d+[.)]|\[[ xX✓]?\]|☐|✓|✔)\s*/,"").replace(/\s+/g," ").trim();
+function pasteBox(id,hint){return`<div class="pbox" id="${id}" hidden><p>${hint}</p><textarea rows="5" placeholder="Hier einfügen: Finger lange drücken, dann „Einsetzen“"></textarea><div class="row"><button class="btn pri" data-pok>Übernehmen</button><button class="btn" data-pno>Abbrechen</button></div></div>`}
+function pasteOpen(id,onOk){const B=$("#"+id);if(!B)return;B.hidden=false;const ta=B.querySelector("textarea");ta.value="";
+  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{if(t&&!ta.value)ta.value=t}).catch(()=>{});
+  B.querySelector("[data-pno]").onclick=()=>{B.hidden=true};B.querySelector("[data-pok]").onclick=()=>{const t=ta.value.trim();if(!t)return toast("Erst den Text aus Claude einfügen");if(onOk(t)!==false)B.hidden=true};
+  B.scrollIntoView({block:"center",behavior:"smooth"})}
+function parseSteps(t){const L=t.split(/\r?\n/);let title="",steps=[];
+  for(let raw of L){const l=raw.trim();if(!l||/^FLOWLY/i.test(l))continue;
+    let m=l.match(/^(?:#+\s*|titel:\s*|aufgabe:\s*)(.+)$/i);if(m&&!title&&!steps.length){title=m[1].trim();continue}
+    if(/^(?:\d+ von \d+|alle \d+ schritte|geschafft|beispiel)/i.test(l))continue;
+    let x=cleanLine(l);if(!x)continue;let min=null;const mm=x.match(/[\s(–-]*\(?\s*(?:ca\.\s*)?(\d{1,3})\s*min(?:uten)?\.?\s*\)?\s*$/i);if(mm){min=+mm[1];x=x.slice(0,mm.index).replace(/[\s–-]+$/,"").trim()}
+    x=x.replace(/^jetzt dran:\s*/i,"");if(x)steps.push({t:x.slice(0,160),m:min&&min<=120?min:null,done:false})}
+  return{title,steps}}
+function parseDump(t){const out=[];let bin=null;
+  for(let raw of t.split(/\r?\n/)){const l=raw.trim();if(!l||/^FLOWLY/i.test(l))continue;
+    const h=l.replace(/[:：]\s*$/,"").toLowerCase();
+    if(/^(jetzt|heute)$/.test(h)){bin="now";continue}if(/^(später|spaeter)$/.test(h)){bin="later";continue}if(/^(kann weg|loslassen|weg)$/.test(h)){bin="drop";continue}
+    if(/^(fokus|wenn du nur eine sache)/i.test(l)){continue}
+    for(const part of (bin?[l]:l.split(/[,;]+/))){const x=cleanLine(part);if(x)out.push({id:uid(),t:x.slice(0,200),b:bin,ts:new Date().toISOString()})}}
+  if(out.filter(x=>x.b==="now").length>3)out.filter(x=>x.b==="now").slice(3).forEach(x=>x.b="later");
+  return out}
 /* Kopf leeren */
 const DBIN={now:["Jetzt","#1fb8dc","heute dran · höchstens 3"],later:["Später","#3a86e6","wichtig, aber nicht heute"],drop:["Loslassen","#9a9cc0","darf weg"]};
-function dumpSheet(){openSheet(zHead("Kopf leeren","Alles aufschreiben, was im Kopf herumschwirrt. Danach jeden Gedanken einsortieren.")+`<div class="zform" style="margin:0 0 14px"><textarea id="dmT" rows="4" placeholder="Einfach drauflos – ein Gedanke pro Zeile oder mit Komma getrennt"></textarea><button class="btn pri" id="dmAdd" style="width:100%;margin-top:10px">Raus aus dem Kopf</button></div><div id="dmList"></div>`);zBindClose();
+function dumpSheet(){openSheet(zHead("Kopf leeren","Alles aufschreiben, was im Kopf herumschwirrt. Claude sortiert es dir in Jetzt, Später und Loslassen.")+`<div class="zform" style="margin:0 0 14px"><textarea id="dmT" rows="4" placeholder="Einfach drauflos – egal wie ungeordnet"></textarea><div class="cbr"><button class="btn pri cbtn" id="dmCl">${CLSVG}Mit Claude sortieren</button><button class="btn" id="dmAdd">Selbst sortieren</button></div></div><button class="btn link plink" id="dmIn">Ergebnis aus Claude einfügen</button>${pasteBox("dmBox","In Claude auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="dmList"></div>`);zBindClose();
+  const dmPaste=()=>pasteOpen("dmBox",t=>{const it=parseDump(t);if(!it.length){toast("Darin habe ich nichts gefunden");return false}const room=3-tools.dump.filter(x=>x.b==="now").length;let n=0;it.forEach(x=>{if(x.b==="now"){if(n<room)n++;else x.b="later"}});tools.dump.push(...it);saveTools();toast(`${it.length} Gedanken übernommen`);dumpDraw()});
+  $("#dmCl").onclick=()=>{const t=$("#dmT").value.trim();if(!t)return toast("Schreib erst auf, was dir im Kopf herumgeht");toClaude(t,CL_DUMP);$("#dmT").value="";toast("Kopiert – in Claude einfügen und „Entwirren“");setTimeout(dmPaste,600)};
+  $("#dmIn").onclick=dmPaste;
   $("#dmAdd").onclick=()=>{const parts=$("#dmT").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return toast("Schreib einfach los, egal wie ungeordnet");for(const t of parts)tools.dump.push({id:uid(),t:t.slice(0,200),b:null,ts:new Date().toISOString()});saveTools();$("#dmT").value="";dumpDraw()};dumpDraw()}
 function dumpDraw(){const L=$("#dmList");if(!L)return;const open=tools.dump.filter(x=>!x.b);let h="";
   if(open.length)h+=`<div class="zgroup"><span class="zgl">Noch einsortieren · ${open.length}</span>${open.map(x=>`<div class="dmi"><span>${esc(x.t)}</span><div class="dmb">${Object.entries(DBIN).map(([k,[l,c]])=>`<button style="--c:${c}" data-dm="${esc(x.id)}" data-b="${k}">${l}</button>`).join("")}</div></div>`).join("")}</div>`;
@@ -1102,8 +1146,12 @@ function dumpDraw(){const L=$("#dmList");if(!L)return;const open=tools.dump.filt
   const cl=$("#dmClean");if(cl)cl.onclick=()=>{tools.dump=tools.dump.filter(y=>y.b!=="drop");saveTools();dumpDraw()}}
 /* Kleine Schritte */
 let stDel=null;
-function stepsSheet(){openSheet(zHead("Kleine Schritte","Eine große Aufgabe in kleine Schritte teilen. Der erste Schritt darf ganz leicht sein.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="stT" placeholder="Welche Aufgabe schiebe ich vor mir her?" style="margin-top:0"><button class="btn pri" id="stAdd" style="width:100%;margin-top:10px">Aufgabe anlegen</button></div><div id="stList"></div>`);zBindClose();
-  $("#stT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#stAdd").click()});
+function stepsSheet(){openSheet(zHead("Kleine Schritte","Aufgabe eintippen – Claude zerlegt sie in kleine Schritte zum Abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="stT" placeholder="z. B. Retoure von Paket" style="margin-top:0"><div class="cbr"><button class="btn pri cbtn" id="stCl">${CLSVG}Mit Claude zerlegen</button><button class="btn" id="stAdd">Selbst Schritte anlegen</button></div></div><button class="btn link plink" id="stIn">Schritte aus Claude einfügen</button>${pasteBox("stBox","In Claude bei der Aufgabe auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="stList"></div>`);zBindClose();
+  let pend="";
+  const stPaste=()=>pasteOpen("stBox",t=>{const r=parseSteps(t);if(!r.steps.length){toast("Darin habe ich keine Schritte gefunden");return false}tools.steps.unshift({id:uid(),t:(r.title||pend||"Aufgabe").slice(0,120),s:r.steps,ts:new Date().toISOString()});pend="";saveTools();toast(`${r.steps.length} Schritte übernommen`);stepsDraw()});
+  $("#stCl").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");pend=t;toClaude(t,CL_STEPS);$("#stT").value="";toast("Kopiert – in Claude einfügen und „Zerlegen“");setTimeout(stPaste,600)};
+  $("#stIn").onclick=stPaste;
+  $("#stT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#stCl").click()});
   $("#stAdd").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");const id=uid();tools.steps.unshift({id,t:t.slice(0,120),s:[],ts:new Date().toISOString()});saveTools();$("#stT").value="";stepsDraw();const i=$(`#sti-${id}`);if(i)i.focus()};stepsDraw()}
 function stepsDraw(){const L=$("#stList");if(!L)return;
   L.innerHTML=tools.steps.length?tools.steps.map(T=>{const n=T.s.length,d=T.s.filter(x=>x.done).length,rest=T.s.filter(x=>!x.done).reduce((a,x)=>a+(x.m||0),0),ni=T.s.findIndex(x=>!x.done);
@@ -1147,31 +1195,13 @@ function fkDraw(){const F=RUN.ft,r=ftRem(),run=!!F.endAt,brk=F.mode==="break";
   $("#fkSet").hidden=run;$("#fkMsg").textContent=fkMsg;
   $("#fkDur").querySelectorAll("[data-fm]").forEach(b=>b.setAttribute("aria-pressed",String(!brk&&+b.dataset.fm===F.min)))}
 function fkFinish(){const F=RUN.ft;fkBeep();if(F.mode==="focus"){const t=F.task,m=F.min;RUN.ft=ftNew(5,"break");RUN.ft.task=t;RUN.ft.last=m;fkMsg="Geschafft. Lust auf 5 Minuten Pause?";toast("Fokus-Runde geschafft")}else{const t=F.task;RUN.ft=ftNew(F.last||25);RUN.ft.task=t;fkMsg="Pause vorbei.";toast("Pause vorbei")}saveRun()}
-/* Zeit-Check */
-const tcFactor=()=>{const r=tools.tc.slice(-20).filter(x=>x.e>0&&x.r>0).map(x=>x.r/x.e).sort((a,b)=>a-b);if(r.length<3)return null;const m=Math.floor(r.length/2);return r.length%2?r[m]:(r[m-1]+r[m])/2};
-let tcEst=15,tcDel=null;
-function tcSheet(){openSheet(zHead("Zeit-Check","Vorher schätzen, dann messen. So lerne ich, wie lange Dinge bei mir wirklich dauern.")+`<div class="tcfac" id="tcFac"></div><div id="tcBox"></div><span class="zgl" style="margin-top:16px">Meine Messungen</span><div id="tcList"></div>`);zBindClose();tcDraw()}
-function tcDraw(){const B=$("#tcBox");const tile=$("#tcTileS"),R=RUN.tc;if(tile){tile.textContent=R?`läuft · ${mmss(Date.now()-R.start)}`:"schätzen & messen";$("#tcTile").classList.toggle("live",!!R)}
-  if(!B)return;const f=tcFactor(),n=tools.tc.length;
-  $("#tcFac").innerHTML=f==null?`<b>–</b><span>${n?`Noch ${3-n} Messung${3-n>1?"en":""}, dann zeigt sich dein persönlicher Zeit-Faktor.`:"Ab 3 Messungen zeigt sich dein persönlicher Zeit-Faktor."}</span>`:`<b>${nf1(f)}×</b><span>${f>1.15?`So viel länger als geschätzt dauert es bei dir meist. Gut zu wissen für die Planung.`:f<.85?"Du bist meist schneller als gedacht.":"Deine Schätzungen passen ziemlich gut."}</span>`;
-  if(R){B.innerHTML=`<div class="tcwatch"><p class="fklab">Läuft gerade</p><p class="fktask" style="margin-top:4px">${esc(R.t)}</p><div class="tcclock" id="tcClk" role="timer"></div><div class="tcmeter" id="tcMt"><i></i></div><p class="mute small" id="tcNote" style="margin:8px 0 12px"></p><div class="row"><button class="btn pri" id="tcStop">Fertig</button><button class="btn" id="tcCan">Abbrechen</button></div></div>`;
-    $("#tcStop").onclick=()=>{const r=Math.max(.1,Math.round((Date.now()-R.start)/6000)/10);tools.tc.push({id:uid(),t:R.t,e:R.e,r,ts:new Date().toISOString()});saveTools();delete RUN.tc;saveRun();toast(r/R.e<=1.15?"Gut geschätzt":`${nf1(r)} statt ${R.e} Minuten – gut zu wissen`);tcDraw()};
-    $("#tcCan").onclick=()=>{delete RUN.tc;saveRun();tcDraw()};tcTick()}
-  else{B.innerHTML=`<div class="zform" style="margin-top:0"><input type="text" id="tcT" placeholder="Was mache ich gleich?" style="margin-top:0"><span class="q">Wie lange schätze ich?</span><div class="tcest" id="tcE">${[5,10,15,30,60].map(m=>`<button data-te="${m}" aria-pressed="${m===tcEst}">${m}</button>`).join("")}</div>${f!=null?`<p class="tcreal">Mit deinem Faktor realistisch: <b>ca. ${Math.round(tcEst*f)} Min</b></p>`:""}<button class="btn pri" id="tcGo" style="width:100%;margin-top:12px">Stoppuhr starten</button></div>`;
-    $("#tcE").querySelectorAll("[data-te]").forEach(b=>b.onclick=()=>{const t=$("#tcT").value;tcEst=+b.dataset.te;tcDraw();$("#tcT").value=t});
-    $("#tcGo").onclick=()=>{const t=$("#tcT").value.trim();if(!t)return toast("Schreib kurz auf, was du machst");RUN.tc={t:t.slice(0,120),e:tcEst,start:Date.now()};saveRun();fkLoop();tcDraw()}}
-  const L=$("#tcList"),E=tools.tc.slice(-12).reverse();
-  L.innerHTML=E.length?E.map(x=>{const q=x.r/x.e,c=q<=1.15?"#1fb8dc":q<=1.6?"#3a86e6":"#7a72d8";return`<div class="tcrow"><div><b>${esc(x.t)}</b><small>geschätzt ${x.e} Min · echt ${x.r<10?nf1(x.r):Math.round(x.r)} Min</small></div><span class="tcpill" style="--c:${c}">${nf1(q)}×</span><button class="tdx" data-tx2="${esc(x.id)}" aria-label="Messung löschen" style="${tcDel===x.id?"color:#c4677e;font-size:13px;width:auto":""}">${tcDel===x.id?"Sicher?":"×"}</button></div>`}).join(""):`<p class="mute small zempty">Noch keine Messungen.</p>`;
-  L.querySelectorAll("[data-tx2]").forEach(b=>b.onclick=()=>{const id=b.dataset.tx2;if(tcDel!==id){tcDel=id;tcDraw();setTimeout(()=>{if(tcDel===id){tcDel=null;tcDraw()}},4000);return}tcDel=null;tools.tc=tools.tc.filter(x=>x.id!==id);saveTools();tcDraw()})}
-function tcTick(){const R=RUN.tc;if(!R||!$("#tcClk"))return;const ms=Date.now()-R.start,est=R.e*60000;$("#tcClk").textContent=mmss(ms);$("#tcMt").classList.toggle("over",ms>est);$("#tcMt").firstElementChild.style.width=Math.min(100,ms/est*100)+"%";
-  const left=est-ms;$("#tcNote").textContent=left>0?`Geschätzt ${R.e} Min · noch ${Math.ceil(left/60000)} Min bis dahin`:`${Math.ceil(-left/60000)} Min über der Schätzung – genau das wollen wir sehen.`}
 /* gemeinsamer Takt */
 let fkInt=null;
-function fkLoop(){if(fkInt)return;fkInt=setInterval(()=>{if(RUN.ft.endAt&&ftRem()<=0)fkFinish();fkDraw();if(RUN.tc){const t=$("#tcTileS");if(t)t.textContent=`läuft · ${mmss(Date.now()-RUN.tc.start)}`;tcTick()}if(!RUN.ft.endAt&&!RUN.tc){clearInterval(fkInt);fkInt=null}},500)}
-if(RUN.ft.endAt||RUN.tc)fkLoop();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(RUN.ft.endAt||RUN.tc)){fkLoop();if(RUN.ft.endAt&&ftRem()<=0){fkFinish();fkDraw()}}});
-function drawFokusInfo(){const el=$("#fkInfo");if(el){const o=tools.dump.filter(x=>!x.b).length;el.textContent=o?`${o} Gedanke${o>1?"n":""} zum Sortieren`:""}fkDraw();tcDraw()}
-function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet,tc:tcSheet})[t]?.()}
+function fkLoop(){if(fkInt)return;fkInt=setInterval(()=>{if(RUN.ft.endAt&&ftRem()<=0)fkFinish();fkDraw();if(!RUN.ft.endAt){clearInterval(fkInt);fkInt=null}},500)}
+if(RUN.ft.endAt)fkLoop();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RUN.ft.endAt){fkLoop();if(RUN.ft.endAt&&ftRem()<=0){fkFinish();fkDraw()}}});
+function drawFokusInfo(){const el=$("#fkInfo");if(el){const o=tools.dump.filter(x=>!x.b).length;el.textContent=o?`${o} Gedanke${o>1?"n":""} zum Sortieren`:""}fkDraw()}
+function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet})[t]?.()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){e.preventDefault();openTool(b.dataset.tool)}});
 function drawZeitInfo(){const el=$("#zInfo");if(!el)return;const o=tools.todo.filter(x=>!x.done).length,p=Object.keys(tools.plan[dLocal(new Date())]||{}).length;
   el.textContent=[o?`${o} offene Aufgabe${o>1?"n":""}`:"",p?`heute ${p} Zeile${p>1?"n":""} geplant`:""].filter(Boolean).join(" · ")}
