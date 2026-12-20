@@ -540,6 +540,49 @@ html.still .wcard{animation:none}
 .tcrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;margin-bottom:6px}
 .tcrow>div{flex:1;min-width:0}.tcrow b{display:block;font-size:14.5px;overflow-wrap:anywhere}.tcrow small{font-size:12.5px;color:var(--mute)}
 .tcpill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:2px solid var(--c);color:var(--c);font-variant-numeric:tabular-nums}
+/* Tension Check & Let it be */
+.tnhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tnhead h3{margin:0}
+.tnstep{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:2px 0 10px}
+.tnsl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 4px;margin-bottom:10px}
+.tnsl .tnl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tnsl .tnl b{font-size:15.5px}.tnsl .tnl output{font-size:26px;font-weight:700;color:var(--rc,var(--pri));font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+.tnsl p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.tnsl .range input{margin:12px 0 6px}
+.tnsl .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-bottom:6px}
+.tnq{margin-bottom:12px}.tnq textarea{width:100%;margin:0}
+.tnsum{display:grid;gap:8px;margin:4px 0 14px}
+.tnrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}.tnrow .tr{grid-column:1/-1;grid-row:2}
+.tnrow .tr{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.tnrow .tr i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.tnrow b{text-align:right;font-variant-numeric:tabular-nums}
+.tnans{background:var(--soft);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.tnans div{margin:4px 0}.tnans span{display:block;font-size:12px;color:var(--mute)}
+.tnrec{border-radius:20px;padding:16px;margin:0 0 14px;background:#221f45;color:#d9f2fb}
+.tnrec p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.tnrec .btn.pri{width:100%}.tnrec .btn.link{color:#9fdcf0;width:100%;margin-top:4px}
+.tnchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tnchips span{font-size:12.5px;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.tnchips span b{color:var(--c)}
+.tnleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute);margin:6px 0 4px}.tnleg i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:5px}
+.tnchart{width:100%;height:auto;display:block}.tnlg{border:0;background:none;font:inherit;color:inherit;padding:4px 0;cursor:pointer}.tnlg[aria-pressed=true]{color:var(--ink);font-weight:700}
+.tnlist .tdi{--c:#3a86e6;font-size:13.5px}.tnlist .tdi small{color:var(--mute);display:block;font-size:12px}
+.tnrange{display:flex;gap:6px;margin-bottom:10px}.tnrange .chip{flex:1;justify-content:center;min-height:36px;font-size:13.5px}
+.lbdots{display:flex;gap:5px;margin:2px 0 14px}.lbdots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.lbdots i.on{background:var(--grad)}
+.lbq{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:600;line-height:1.15;margin:4px 0 4px}
+.lbsub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lbch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.lbch .chip{justify-content:center;text-align:center;min-height:48px;border-radius:16px}
+.lbthought{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:16px;padding:13px 14px;margin-bottom:8px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);cursor:pointer}
+.lbthought[aria-pressed=true]{background:linear-gradient(135deg,rgba(31,198,228,.16),rgba(90,95,208,.14));border-color:var(--pri);font-weight:600}
+.lbex{display:grid;gap:8px;margin-bottom:12px}
+.lbex button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+.lbex button b{font-size:15.5px}.lbex button span{font-size:12.5px;color:var(--mute)}
+.lbex button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:var(--soft)}
+.lbtimer{text-align:center;background:#221f45;color:#d9f2fb;border-radius:22px;padding:18px 16px;margin-bottom:12px}
+.lbtimer .lbt{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;color:#5fd6ee;line-height:1.1}
+.lbtimer p{margin:6px 0 12px;font-size:15px;min-height:2.6em}
+.lbtimer .btn{background:rgba(255,255,255,.1);color:#fff;border-color:transparent}
+.lbnav{display:flex;gap:8px;margin-top:16px}.lbnav .btn{flex:1}
+.lbres{text-align:center;padding:8px 0 4px}.lbres .lbbig{font-size:34px;font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -653,6 +696,10 @@ html.still .wcard{animation:none}
 <section data-v="werkzeuge">
   <button class="card stopcard" id="stopBig"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg><span><b style="font-size:18px">Impuls? Stopp-Übung</b><br><span class="small mute">Stopp · Denken · Prüfen · Handeln<br>Dauert etwa eine Minute.</span><br><span class="small" id="stopCount" style="color:var(--pri);font-weight:600"></span></span></button>
   <div class="card">
+    <h3 style="margin:0 0 12px">Innehalten</h3>
+    <div class="ztiles"><button class="ztile" data-tool="tension"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-7 2 4h5"/></svg></span><b>Tension Check</b><span>Was ist gerade in mir los?</span></button><button class="ztile" data-tool="letbe"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3-4 5-4 8 0s5 4 8 0"/><path d="M4 9c3-4 5-4 8 0s5 4 8 0" opacity=".55"/></svg></span><b>Let it be</b><span>aushalten statt reagieren</span></button></div>
+  </div>
+  <div class="card">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Zeit &amp; Struktur</h3><span class="small mute" id="zInfo"></span></div>
     <div class="ztiles"><button class="ztile" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button><button class="ztile" data-tool="plan"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Tagesplan</b><span>den Tag einteilen</span></button><button class="ztile" data-tool="todo"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do A·B·C</b><span>Wichtiges zuerst</span></button><button class="ztile" data-tool="log"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span><b>Mein Tag</b><span>wo bleibt meine Zeit?</span></button></div>
   </div>
@@ -720,7 +767,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 18.12.2026 · e</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · a</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1096,6 +1143,109 @@ function logDraw(){const L=$("#lgList");if(!L)return;const E=tools.log[lgDay]||[
   $("#lgAdd").onclick=()=>{const t=$("#lgT").value.trim();if(!t)return toast("Bitte eine Tätigkeit eintragen");const d=Math.max(0,Math.min(600,parseInt($("#lgD").value,10)||0));
     (tools.log[lgDay]=tools.log[lgDay]||[]).push({id:uid(),p:lgPart,t,d:d||null,c:$("#lgC").value.trim()});saveTools();$("#lgT").value="";$("#lgD").value="";logDraw()}}
 
+
+/* ---------- Tension Check ---------- */
+for(const f of ["tension","letbe"])if(!Array.isArray(tools[f]))tools[f]=[];
+if(!tools.tset||typeof tools.tset!=="object")tools.tset={thr:7};
+const TNS=[["ten","Innere Anspannung","Wie angespannt fühlt sich mein Körper an?","locker","zum Zerreißen","#1fb8dc"],
+  ["unr","Innere Unruhe","Kann ich gerade stillsitzen – oder treibt es mich an?","ruhig","getrieben","#3a86e6"],
+  ["akt","Emotionale Aktivierung","Wie stark sind meine Gefühle gerade?","gelassen","aufgewühlt","#7a72d8"],
+  ["rei","Reizüberlastung","Ist mir gerade zu viel laut, hell oder los?","gut auszuhalten","alles zu viel","#e07b39"]];
+const TNQ=[["was","Was beschäftigt mich gerade?"],["ausl","Gibt es einen konkreten Auslöser?"],["brauch","Was brauche ich gerade?"],["hilf","Was könnte mir jetzt helfen?"]];
+const tnRec=v=>{const t=tools.tset.thr;return t>0&&v&&(v.ten>=t||v.akt>=t)};
+const fmtTs=ts=>{const d=new Date(ts);return`${WD[d.getDay()].slice(0,2)}, ${d.getDate()}. ${MON[d.getMonth()]} · ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+let TN=null,tnHide=false,tnDays=30,tnFoc=null;
+const tnSlider=(k,n,desc,lo,hi,v,c)=>`<div class="tnsl"><div class="tnl"><b>${n}</b><output id="tno_${k}" style="--rc:${c||"var(--pri)"}">${v}</output></div><p>${desc}</p><div class="range"><input type="range" min="0" max="10" step="1" value="${v}" data-tn="${k}" aria-label="${n}" style="width:100%;--p:${v*10}%;--rc:${c||"var(--pri)"}"></div><div class="scale"><span>${lo}</span><span>${hi}</span></div></div>`;
+function tensionSheet(step){TN={step:step||0,v:{ten:5,unr:5,akt:5,rei:5},q:{},id:null};tnHide=false;openSheet(`<div id="tnBody"></div>`);tnDraw()}
+function tnDraw(){const B=$("#tnBody");if(!B)return;const S=TN;let h=`<div class="tnhead"><h3>${S.step===3?"Mein Verlauf":"Tension Check"}</h3><button class="btn link" id="tnX" style="flex:0 0 auto">${S.step===2||S.step===3?"Fertig":"Abbrechen"}</button></div>`;
+  if(S.step===0){h+=`<p class="tnstep">1 von 3 · Wahrnehmen</p><p class="mute small" style="margin:-4px 0 12px">Was ist gerade in mir los? Einfach schieben – 0 heißt gar nicht, 10 sehr stark.</p>${TNS.map(([k,n,d,lo,hi,c])=>tnSlider(k,n,d,lo,hi,S.v[k],c)).join("")}<div class="lbnav"><button class="btn pri" id="tnN">Weiter</button></div><button class="btn link" id="tnH" style="width:100%;margin-top:6px">Verlauf ansehen</button>`}
+  else if(S.step===1){h+=`<p class="tnstep">2 von 3 · Verstehen</p><p class="mute small" style="margin:-4px 0 12px">Ein paar Worte reichen. Alles ist freiwillig.</p>${TNQ.map(([k,q])=>`<div class="tnq"><span class="q" style="margin-top:0">${q}</span><textarea rows="2" data-tq="${k}">${esc(S.q[k]||"")}</textarea></div>`).join("")}<div class="lbnav"><button class="btn" id="tnB">Zurück</button><button class="btn pri" id="tnN">Zusammenfassung</button></div>`}
+  else if(S.step===2){const e=tools.tension.find(x=>x.id===S.id);const v=e.v;
+    h+=`<p class="tnstep">3 von 3 · Überblick · ${fmtTs(e.ts)}</p><div class="tnsum">${TNS.map(([k,n,,, ,c])=>`<div class="tnrow" style="--c:${c}"><span>${n}</span><span class="tr"><i style="width:${v[k]*10}%"></i></span><b>${v[k]}</b></div>`).join("")}</div>`;
+    const qa=TNQ.filter(([k])=>e.q[k]);if(qa.length)h+=`<div class="tnans">${qa.map(([k,q])=>`<div><span>${q}</span>${esc(e.q[k])}</div>`).join("")}</div>`;
+    if(tnRec(v)&&!tnHide)h+=`<div class="tnrec"><p>Du scheinst gerade ziemlich aktiviert zu sein. Vielleicht hilft es dir, einen Moment innezuhalten, statt direkt auf deine Gedanken oder Impulse zu reagieren.</p><button class="btn pri" id="tnLb">Let it be ausprobieren</button><button class="btn link" id="tnNo">Nicht jetzt</button></div>`;
+    h+=`<p class="mute small" style="text-align:center">Gespeichert. Du kannst das Fenster einfach schließen.</p><button class="btn" id="tnH" style="width:100%">Verlauf ansehen</button>`}
+  else h+=tnHist();
+  B.innerHTML=h;sheet.scrollTop=0;
+  $("#tnX").onclick=()=>{closeSheet();TN=null;if(curView==="werkzeuge")drawTools();if(curView==="auswertung")render()};
+  B.querySelectorAll("[data-tn]").forEach(r=>r.oninput=()=>{const v=+r.value,k=r.dataset.tn;S.v[k]=v;r.style.setProperty("--p",v*10+"%");const o=$("#tno_"+k);o.textContent=v});
+  B.querySelectorAll("[data-tq]").forEach(t=>t.oninput=()=>{S.q[t.dataset.tq]=t.value});
+  const N=$("#tnN");if(N)N.onclick=()=>{if(S.step===1){const q={};for(const [k] of TNQ){const t=(S.q[k]||"").trim();if(t)q[k]=t.slice(0,500)}S.id=uid();tools.tension.push({id:S.id,ts:new Date().toISOString(),v:{...S.v},q});saveTools()}S.step++;tnDraw()};
+  const Bk=$("#tnB");if(Bk)Bk.onclick=()=>{S.step--;tnDraw()};
+  const H=$("#tnH");if(H)H.onclick=()=>{S.step=3;tnDraw()};
+  const L=$("#tnLb");if(L)L.onclick=()=>letbeSheet(S.id);
+  const No=$("#tnNo");if(No)No.onclick=()=>{tnHide=true;tnDraw()};
+  if(S.step===3)tnHistBind()}
+function tnChart(E,inter){const W=320,H=150,pl=22,pr=8,pt=8,pb=18,iw=W-pl-pr,ih=H-pt-pb,n=E.length;
+  const x=i=>pl+(n<2?iw/2:i*iw/(n-1)),y=v=>pt+ih-v/10*ih;
+  let g=`<svg class="tnchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf der Tension Checks, ${n} Werte">`;
+  for(const v of [0,5,10])g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  for(const [k,,,,,c] of TNS){const op=inter&&tnFoc&&tnFoc!==k?.15:1;g+=`<g opacity="${op}">`;const pts=E.map((e,i)=>`${x(i).toFixed(1)},${y(e.v[k]).toFixed(1)}`);if(n>1)g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;if(n<=20)g+=E.map((e,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(e.v[k]).toFixed(1)}" r="2.8" fill="${c}"/>`).join("");g+=`</g>`}
+  const d0=new Date(E[0].ts),d1=new Date(E[n-1].ts);g+=`<text x="${pl}" y="${H-3}" font-size="10" fill="var(--mute)">${d0.getDate()}. ${MON[d0.getMonth()]}</text><text x="${W-pr}" y="${H-3}" font-size="10" text-anchor="end" fill="var(--mute)">${d1.getDate()}. ${MON[d1.getMonth()]}</text>`;
+  return g+`</svg><div class="tnleg">${TNS.map(([k,n,,, ,c])=>(inter?`<button type="button" class="tnlg" data-foc="${k}" aria-pressed="${tnFoc===k}" style="--c:${c}"><i></i>${n}</button>`:`<span style="--c:${c}"><i></i>${n}</span>`)).join("")}</div>`}
+const TPARTS=[["Morgens",5,10],["Mittags",10,14],["Nachmittags",14,18],["Abends",18,22],["Nachts",22,29]];
+function tnHist(){const from=tnDays?Date.now()-tnDays*864e5:0,E=tools.tension.filter(e=>Date.parse(e.ts)>=from).sort((a,b)=>a.ts<b.ts?-1:1);
+  let h=`<div class="tnrange">${[[7,"7 Tage"],[30,"30 Tage"],[0,"Alles"]].map(([d,l])=>`<button class="chip" data-td2="${d}" aria-pressed="${d===tnDays}">${l}</button>`).join("")}</div>`;
+  if(!E.length)return h+`<p class="mute small zempty">In diesem Zeitraum gibt es noch keinen Tension Check.</p><button class="btn pri" id="tnNew" style="width:100%">Jetzt einchecken</button>`+tnSet();
+  const avg=k=>E.reduce((a,e)=>a+e.v[k],0)/E.length;
+  h+=`<div class="card" style="margin:0 0 12px;padding:14px"><h3 style="margin:0 0 6px">Verlauf</h3>${tnChart(E,true)}<p class="mute small" style="margin:4px 0 0">Tipp auf einen Namen, um nur diese Linie hervorzuheben.</p></div>`;
+  h+=`<div class="card" style="margin:0 0 12px;padding:14px"><h3 style="margin:0 0 8px">Durchschnitt</h3><div class="tnsum" style="margin:0">${TNS.map(([k,n,,, ,c])=>`<div class="tnrow" style="--c:${c}"><span>${n}</span><span class="tr"><i style="width:${avg(k)*10}%"></i></span><b>${nf1(avg(k))}</b></div>`).join("")}</div></div>`;
+  const pg=TPARTS.map(([l,a,b])=>{const xs=E.filter(e=>{let hr=new Date(e.ts).getHours();if(hr<5)hr+=24;return hr>=a&&hr<b});return{label:l,n:xs.length,v:xs.length?xs.reduce((s,e)=>s+(e.v.ten+e.v.akt)/2,0)/xs.length:0}}).filter(r=>r.n);
+  if(pg.length>=2)h+=`<div class="card" style="margin:0 0 12px;padding:14px"><h3 style="margin:0 0 2px">Nach Tageszeit</h3><p class="mute small" style="margin:0 0 8px">Ø aus Anspannung und Aktivierung</p>${bars(pg.map(r=>({...r,c:"#5a5fd0"})),10,r=>nf1(r.v))}</div>`;
+  const L=tools.letbe.filter(x=>x.s0!=null&&x.s1!=null&&Date.parse(x.ts)>=from);
+  if(L.length)h+=`<div class="card" style="margin:0 0 12px;padding:14px"><h3 style="margin:0 0 6px">Let it be</h3><p class="small" style="margin:0">Handlungsimpuls im Schnitt <b>${nf1(L.reduce((a,x)=>a+x.s0,0)/L.length)}</b> vorher, <b>${nf1(L.reduce((a,x)=>a+x.s1,0)/L.length)}</b> nachher.</p></div>`;
+  h+=`<span class="zgl" style="margin-top:6px">Einzelne Check-ins</span><div class="tnlist">${E.slice().reverse().slice(0,30).map(e=>`<div class="tdi"><span>${fmtTs(e.ts)}<small>${TNS.map(([k,n])=>`${n.split(" ").pop()} ${e.v[k]}`).join(" · ")}${e.q.was?" · „"+esc(e.q.was.slice(0,60))+"“":""}</small></span><button class="tdx" data-tx3="${esc(e.id)}" aria-label="Check-in löschen">×</button></div>`).join("")}</div>`;
+  return h+tnSet()}
+const tnSet=()=>`<details class="more" style="margin-top:12px"><summary>Hinweis auf Let it be</summary><p class="mute small" style="margin:6px 0 8px">Ab welchem Wert bei Anspannung oder Aktivierung soll der Hinweis erscheinen?</p><div class="chips">${[5,6,7,8,9,0].map(t=>`<button class="chip" data-thr="${t}" aria-pressed="${tools.tset.thr===t}">${t?"ab "+t:"nie"}</button>`).join("")}</div></details>`;
+let tnDelA=null;
+function tnHistBind(){const B=$("#tnBody");
+  B.querySelectorAll("[data-foc]").forEach(b=>b.onclick=()=>{tnFoc=tnFoc===b.dataset.foc?null:b.dataset.foc;const y=sheet.scrollTop;tnDraw();sheet.scrollTop=y});
+  B.querySelectorAll("[data-td2]").forEach(b=>b.onclick=()=>{tnDays=+b.dataset.td2;tnDraw()});
+  B.querySelectorAll("[data-thr]").forEach(b=>b.onclick=()=>{tools.tset.thr=+b.dataset.thr;saveTools();tnDraw();const d=$("#tnBody details.more");if(d)d.open=true});
+  B.querySelectorAll("[data-tx3]").forEach(b=>b.onclick=()=>{const id=b.dataset.tx3;if(tnDelA!==id){tnDelA=id;b.textContent="?";b.style.color="#c4677e";setTimeout(()=>{if(tnDelA===id){tnDelA=null;b.textContent="×";b.style.color=""}},3500);return toast("Nochmal tippen zum Löschen")}tnDelA=null;tools.tension=tools.tension.filter(x=>x.id!==id);saveTools();tnDraw()});
+  const n=$("#tnNew");if(n)n.onclick=()=>{TN.step=0;tnDraw()}}
+/* ---------- Let it be ---------- */
+const LBIMP=["Sofort reagieren","Etwas klären","Mich rechtfertigen","Rückversicherung suchen","Die Situation vermeiden","Weiter grübeln"];
+const LBFEEL=["Unsicherheit","Ärger","Angst","Enttäuschung","Traurigkeit","Anspannung","Überforderung"];
+const LBTH=["Ich muss nicht sofort reagieren.","Nicht jede Unsicherheit muss sofort aufgelöst werden.","Ich darf ein unangenehmes Gefühl haben, ohne danach handeln zu müssen.","Ich kann etwas offenlassen, ohne dass etwas Schlimmes passieren muss.","Ein Gefühl ist nicht automatisch eine Handlungsaufforderung."];
+const LBEX=[["breath","60 Sekunden warten und atmen","langsam ein, länger aus"],["watch","Den Impuls beobachten","nur hinschauen, nicht folgen"],["now","Zurück in den Moment","Aufmerksamkeit ins Hier und Jetzt"]];
+const LBEXT={breath:["Einatmen …","Ausatmen … langsam"],watch:["Wo spüre ich den Impuls im Körper?","Wird er stärker, schwächer – oder bleibt er gleich?","Ich schaue nur zu. Ich muss nichts tun."],now:["Was sehe ich gerade um mich herum?","Was höre ich gerade?","Wo berühren meine Füße den Boden?"]};
+let LB=null,lbInt=null;
+const lbStop=()=>{clearInterval(lbInt);lbInt=null};
+function letbeSheet(fromId){lbStop();const T=fromId?tools.tension.find(x=>x.id===fromId):null,thr=tools.tset.thr||7;
+  LB={step:1,from:T?T.id:null,tv:T?{...T.v}:null,sit:T&&T.q.was?T.q.was:"",imp:[],s0:5,feel:T?[...(T.v.ten>=thr?["Anspannung"]:[]),...(T.v.rei>=thr?["Überforderung"]:[])]:[],th:null,ex:null,chg:"",s1:null,stand:null,done:false};
+  openSheet(`<div id="lbBody"></div>`);lbDraw()}
+function lbDraw(){const B=$("#lbBody");if(!B)return;const S=LB;lbStop();
+  let h=`<div class="tnhead"><h3>Let it be</h3><button class="btn link" id="lbX" style="flex:0 0 auto">${S.done?"Fertig":"Abbrechen"}</button></div>`;
+  if(!S.done)h+=`<div class="lbdots">${[1,2,3,4,5,6].map(i=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}</div>`;
+  const tv=S.tv?`<div class="tnchips">${TNS.map(([k,n,,, ,c])=>`<span style="--c:${c}">${n.split(" ").pop()} <b>${S.tv[k]}</b></span>`).join("")}</div>`:"";
+  const ch=(arr,sel,attr)=>`<div class="lbch">${arr.map(x=>`<button class="chip" ${attr}="${esc(x)}" aria-pressed="${sel.includes(x)}">${x}</button>`).join("")}</div>`;
+  if(S.done){h+=`<div class="lbres"><p class="lbq">Gut, dass du innegehalten hast.</p>${S.s1!=null?`<p class="mute small" style="margin:6px 0 2px">Handlungsimpuls</p><div class="lbbig">${S.s0} → ${S.s1}</div>`:""}</div>${S.th?`<div class="lbthought" aria-pressed="true" style="cursor:default;margin-top:12px">${esc(S.th)}</div>`:""}<p class="mute small" style="text-align:center">Gespeichert.</p>${S.from?`<button class="btn" id="lbTc" style="width:100%">Kurzer Tension Check jetzt</button>`:""}`}
+  else if(S.step===1)h+=`<p class="tnstep">Situation erkennen</p><p class="lbq">Was beschäftigt mich gerade?</p>${tv}<textarea id="lbSit" rows="4" placeholder="Ein paar Worte reichen">${esc(S.sit)}</textarea>`;
+  else if(S.step===2)h+=`<p class="tnstep">Impuls wahrnehmen</p><p class="lbq">Was möchte ich gerade am liebsten tun?</p><p class="lbsub">Mehrere sind möglich.</p>${ch(LBIMP,S.imp,"data-li")}${tnSlider("s0","Wie stark ist der Impuls?","Nur wahrnehmen – nicht bewerten.","kaum","sehr stark",S.s0)}`;
+  else if(S.step===3)h+=`<p class="tnstep">Gefühl zulassen</p><p class="lbq">Welches Gefühl ist gerade da?</p><p class="lbsub">Es darf da sein, so wie es ist.</p>${ch(LBFEEL,S.feel,"data-lf")}`;
+  else if(S.step===4)h+=`<p class="tnstep">Perspektivwechsel</p><p class="lbq">Ein anderer Blick</p><p class="lbsub">Lies in Ruhe. Tipp den Satz an, der gerade am besten passt.</p>${LBTH.map(t=>`<button class="lbthought" data-lt="${esc(t)}" aria-pressed="${S.th===t}">${t}</button>`).join("")}`;
+  else if(S.step===5){h+=`<p class="tnstep">Bewusst innehalten</p><p class="lbq">Einen Moment nichts tun</p><p class="lbsub">Wähle eine kleine Übung – oder geh einfach weiter.</p><div class="lbex">${LBEX.map(([k,n,d])=>`<button data-lx="${k}" aria-pressed="${S.ex===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>`;
+    if(S.ex)h+=`<div class="lbtimer"><div class="lbt" id="lbT">1:00</div><p id="lbP">${LBEXT[S.ex][0]}</p><button class="btn" id="lbGo">Starten</button></div>`}
+  else if(S.step===6)h+=`<p class="tnstep">Abschluss</p><p class="lbq">Was hat sich verändert?</p><textarea id="lbChg" rows="3" placeholder="optional">${esc(S.chg)}</textarea>${tnSlider("s1","Wie stark ist der Impuls jetzt?",`Vorher: ${S.s0}`,"kaum","sehr stark",S.s1??S.s0)}<span class="q">Kann ich die Situation gerade etwas mehr stehen lassen?</span>${ch(["Ja","Ein bisschen","Noch nicht"],S.stand?[S.stand]:[],"data-ls")}`;
+  if(!S.done)h+=`<div class="lbnav">${S.step>1?`<button class="btn" id="lbB">Zurück</button>`:""}<button class="btn pri" id="lbN">${S.step===6?"Abschließen":"Weiter"}</button></div>`;
+  B.innerHTML=h;sheet.scrollTop=0;
+  $("#lbX").onclick=()=>{lbStop();closeSheet();LB=null;if(curView==="werkzeuge")drawTools()};
+  const sit=$("#lbSit");if(sit)sit.oninput=()=>{S.sit=sit.value};const cg=$("#lbChg");if(cg)cg.oninput=()=>{S.chg=cg.value};
+  B.querySelectorAll("[data-tn]").forEach(r=>r.oninput=()=>{const v=+r.value,k=r.dataset.tn;S[k]=v;r.style.setProperty("--p",v*10+"%");const o=$("#tno_"+k);o.textContent=v});
+  const tog=(arr,x)=>{const i=arr.indexOf(x);i<0?arr.push(x):arr.splice(i,1)};
+  B.querySelectorAll("[data-li]").forEach(b=>b.onclick=()=>{tog(S.imp,b.dataset.li);b.setAttribute("aria-pressed",S.imp.includes(b.dataset.li))});
+  B.querySelectorAll("[data-lf]").forEach(b=>b.onclick=()=>{tog(S.feel,b.dataset.lf);b.setAttribute("aria-pressed",S.feel.includes(b.dataset.lf))});
+  B.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{S.th=S.th===b.dataset.lt?null:b.dataset.lt;B.querySelectorAll("[data-lt]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lt===S.th))});
+  B.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{S.stand=b.dataset.ls;B.querySelectorAll("[data-ls]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ls===S.stand))});
+  B.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{S.ex=b.dataset.lx;lbDraw();const t=$("#lbT");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})});
+  const go=$("#lbGo");if(go)go.onclick=()=>{if(lbInt){lbStop();go.textContent="Weiter";return}fkWake();const end=Date.now()+60000-((60-(+go.dataset.left||60))*1000),txt=LBEXT[S.ex];go.textContent="Pause";
+    const tick=()=>{const t=$("#lbT"),P=$("#lbP");if(!t){lbStop();return}const left=Math.max(0,Math.ceil((end-Date.now())/1000)),el=60-left;go.dataset.left=left;t.textContent=`${Math.floor(left/60)}:${pad(left%60)}`;
+      P.textContent=S.ex==="breath"?txt[(el%10)<4?0:1]:txt[Math.min(txt.length-1,Math.floor(el/20))];if(!left){lbStop();fkBeep();P.textContent="Gut gemacht. Spür kurz nach.";go.textContent="Nochmal";go.dataset.left=60}};tick();lbInt=setInterval(tick,250)};
+  const Bk=$("#lbB");if(Bk)Bk.onclick=()=>{S.step--;lbDraw()};
+  const N=$("#lbN");if(N)N.onclick=()=>{if(S.step<6){S.step++;lbDraw();return}
+    tools.letbe.push({id:uid(),ts:new Date().toISOString(),from:S.from,sit:S.sit.trim().slice(0,800),imp:[...S.imp],s0:S.s0,feel:[...S.feel],th:S.th,ex:S.ex,chg:S.chg.trim().slice(0,800),s1:S.s1??S.s0,stand:S.stand});saveTools();S.s1=S.s1??S.s0;S.done=true;lbDraw()};
+  const tc=$("#lbTc");if(tc)tc.onclick=()=>tensionSheet(0)}
 /* ---------- Fokus & Anfangen ---------- */
 for(const f of ["dump","steps","tc"])if(!Array.isArray(tools[f]))tools[f]=[];
 const RUNKEY="flowly.run";let RUN={};try{RUN=JSON.parse(localStorage.getItem(RUNKEY)||"{}")||{}}catch(e){RUN={}}
@@ -1204,7 +1354,7 @@ function fkLoop(){if(fkInt)return;fkInt=setInterval(()=>{if(RUN.ft.endAt&&ftRem(
 if(RUN.ft.endAt)fkLoop();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RUN.ft.endAt){fkLoop();if(RUN.ft.endAt&&ftRem()<=0){fkFinish();fkDraw()}}});
 function drawFokusInfo(){const el=$("#fkInfo");if(el){const o=tools.dump.filter(x=>!x.b).length;el.textContent=o?`${o} Gedanke${o>1?"n":""} zum Sortieren`:""}fkDraw()}
-function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet})[t]?.()}
+function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet,tension:()=>tensionSheet(0),tensionHist:()=>{tensionSheet(0);TN.step=3;tnDraw()},letbe:()=>letbeSheet(null)})[t]?.()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){e.preventDefault();openTool(b.dataset.tool)}});
 function drawZeitInfo(){const el=$("#zInfo");if(!el)return;const o=tools.todo.filter(x=>!x.done).length,p=Object.keys(tools.plan[dLocal(new Date())]||{}).length;
   el.textContent=[o?`${o} offene Aufgabe${o>1?"n":""}`:"",p?`heute ${p} Zeile${p>1?"n":""} geplant`:""].filter(Boolean).join(" · ")}
@@ -1628,6 +1778,7 @@ function drawStats(){
    {const ds=Object.entries(days).filter(([k,d])=>parseDay(k)>=from&&enAvg(d)!=null).map(([,d])=>d);if(ds.length){const av=EN.map(([k,n,c])=>{const v=ds.map(d=>d[k]).filter(x=>x!=null);return{label:n,v:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,cnt:v.length,c}});const dr=ds.map(enDrop).filter(x=>x!=null);const big=dr.filter(x=>x>=4).length;
      h+=`<div class="card"><h3>Energie im Tagesverlauf</h3><p class="mute small" style="margin-top:-4px">Ø Energie zu jeder Tageszeit. Dass sie abends sinkt, ist normal. Spannend ist, wie stark.</p>${bars(av.filter(x=>x.cnt),10,r=>`Ø ${fmt1(r.v)}`)}${dr.length?`<p class="small" style="margin:14px 0 0">Ø Abfall morgens → abends: <b>${fmt1(dr.reduce((a,b)=>a+b,0)/dr.length)} Punkte</b>. An <b>${big} von ${dr.length}</b> Tagen fiel sie um 4 oder mehr.</p>`:""}</div>`}}
    if(last.some(k=>hasDay(days[k])))h+=`<div class="card"><h3>Verlauf der letzten 14 Tage</h3>${[["energy","Energie morgens","#8fd0b2"],["energyA","Energie abends","#3f9a76"],["stress","Druck von außen","#e07b39"],["mask","Maskieren","#8e6bb0"],["reg","Regulation","#3a7a96"]].map(([k,n,c])=>`<p class="small" style="margin:10px 0 4px;font-weight:600">${n}</p><div class="spark">${last.map(x=>{const v=(days[x]||{})[k];return`<span title="${fmtDate(parseDay(x))}: ${v??"–"}"><b style="height:${v==null?0:Math.max(6,v*10)}%;background:${c}"></b></span>`}).join("")}</div>`).join("")}<div class="row small mute" style="justify-content:space-between;margin-top:4px"><span>vor 2 Wochen</span><span>heute</span></div></div>`;}
+  if(tools.tension.length){const E=tools.tension.slice().sort((a,b)=>a.ts<b.ts?-1:1).slice(-20);h+=`<div class="card"><h3>Tension Check</h3><p class="mute small" style="margin-top:-4px">Deine letzten ${E.length} Check-ins.</p>${tnChart(E)}<button class="btn" data-tool="tensionHist" style="width:100%;margin-top:10px">Ganzen Verlauf ansehen</button></div>`}
   if(a.withAfter.length)h+=`<div class="card"><h3>Wie ging es dir danach?</h3>${bars(a.after,Math.max(...a.after.map(x=>x.v)),r=>r.v+"×")}</div>`;
   if(a.helpful.length)h+=`<div class="card"><h3>Was dir geholfen hat</h3><p class="mute small" style="margin-top:-4px">Reaktionen, nach denen es dir besser ging.</p><ul class="obs">${a.helpful.slice(0,5).map(e=>`<li>${esc(e.react)} <span class="mute small">(${fmtDate(new Date(e.ts))})</span></li>`).join("")}</ul></div>`;
   h+=`<details class="more" id="moreStats"${statsOpen?" open":""}><summary><span>Weitere Auswertungen <span class="opt">Tageszeit, Wochentag, Zyklus, Körper</span></span></summary>`;
@@ -1639,7 +1790,7 @@ function drawStats(){
   h+=`<p class="mute small" style="text-align:center">Die Auswertung zählt nur, was du eingetragen hast. Sie stellt keine Diagnose.</p>`;
   $("#stats").innerHTML=h;groupStats();const ms=$("#moreStats");if(ms)ms.addEventListener("toggle",()=>{statsOpen=ms.open});
 }
-const SGROUPS=[["Anspannung & Energie",["Gefühl und Grundanspannung","Woher kommt meine Anspannung?","Energie und Reizbarkeit","Tagesform und Gefühle","Energie im Tagesverlauf","Verlauf der letzten 14 Tage"]],["Auslöser & Muster",["Zusammenhang","Mögliche Auslöser","Wiederkehrende Verbindungen"]],["Umgang & danach",["Impulse und Pausen","Wie lange, bis ich wieder runter war?","Wie ging es dir danach?","Was dir geholfen hat"]]],sgOpen=new Set();
+const SGROUPS=[["Anspannung & Energie",["Gefühl und Grundanspannung","Woher kommt meine Anspannung?","Energie und Reizbarkeit","Tagesform und Gefühle","Energie im Tagesverlauf","Verlauf der letzten 14 Tage","Tension Check"]],["Auslöser & Muster",["Zusammenhang","Mögliche Auslöser","Wiederkehrende Verbindungen"]],["Umgang & danach",["Impulse und Pausen","Wie lange, bis ich wieder runter war?","Wie ging es dir danach?","Was dir geholfen hat"]]],sgOpen=new Set();
 function groupStats(){const box=$("#stats"),ms=$("#moreStats");
   SGROUPS.forEach(([name,titles],gi)=>{const cards=[...box.children].filter(c=>c.classList.contains("card")&&titles.includes((c.querySelector(":scope>h3")||{}).textContent));if(!cards.length)return;
     const d=document.createElement("details");d.className="more";d.open=sgOpen.has(gi);d.innerHTML=`<summary><span>${esc(name)} <span class="opt">${cards.length}</span></span></summary>`;
@@ -1759,7 +1910,7 @@ function drawCyc(){
 $("#cycOn").addEventListener("change",e=>{cyc.on=e.target.checked;saveCyc();drawCyc()});
 
 /* ---------- Sicherung ---------- */
-$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!tools.dump.length&&!tools.steps.length&&!tools.tc.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
+$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!tools.dump.length&&!tools.steps.length&&!tools.tc.length&&!tools.tension.length&&!tools.letbe.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
 const BKEY="gefuehlstagebuch.lastBackup";
 const standalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 function drawBk(){const l=load(BKEY,null),el=$("#bkInfo");if(!el)return;const days_=l?Math.floor((Date.now()-new Date(l))/864e5):null;
@@ -1771,7 +1922,7 @@ $("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.
     if(d.days&&typeof d.days==="object")for(const [k,v] of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object"&&!hasDay(days[k]))days[k]=v;saveDays();
     if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
     if(d.tools&&typeof d.tools==="object"){const ci=new Set(tools.cards.map(x=>x.id)),si=new Set(tools.stops.map(x=>x.ts));for(const c of d.tools.cards||[])if(c&&c.id&&!ci.has(c.id))tools.cards.push({id:c.id,t:String(c.t||""),x:String(c.x||""),ts:c.ts});for(const x of d.tools.stops||[])if(x&&x.ts&&!si.has(x.ts))tools.stops.push(x);
-      for(const f of ["zf","todo","dump","steps","tc"]){if(!Array.isArray(tools[f]))tools[f]=[];const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
+      for(const f of ["zf","todo","dump","steps","tc","tension","letbe"]){if(!Array.isArray(tools[f]))tools[f]=[];const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
       for(const f of ["plan","log"])if(d.tools[f]&&typeof d.tools[f]==="object")for(const [k,v] of Object.entries(d.tools[f]))if(/^\d{4}-\d\d-\d\d$/.test(k)&&!tools[f][k])tools[f][k]=v;
       saveTools()}
     if(Array.isArray(d.customTrig))for(const t of d.customTrig)if(typeof t==="string"&&!customTrig.includes(t))customTrig.push(t);
