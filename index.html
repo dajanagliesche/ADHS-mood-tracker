@@ -178,7 +178,7 @@ details.more>summary::after{color:var(--pri)}
 ul.help{margin:6px 0 0;padding-left:20px}ul.help li{margin:4px 0}
 .chk{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--fill)}
 .cyc{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:7px;color:var(--ink);background:color-mix(in srgb,var(--pc) 22%,var(--card));vertical-align:2px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}.quick button:active{transform:scale(.97)}.quick .qi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.quick .qi svg{width:26px;height:26px;fill:none;stroke:var(--pri);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.quick .qn .qi{background:var(--fill)}.quick .qn .qi svg{stroke:#fff}.quick .qs .qi{background:none;width:50px;height:50px}.quick .qs .qi svg{width:50px;height:50px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}.quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}.quick button:active{transform:scale(.97)}.quick .qi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.quick .qi svg{width:26px;height:26px;fill:none;stroke:var(--pri);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.quick .qn .qi{background:var(--fill)}.quick .qn .qi svg{stroke:#fff}.quick .qs .qi{background:none;width:50px;height:50px}.quick .qs .qi svg{width:50px;height:50px}
 .impuls{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;border-left:5px solid var(--fill)}.impuls .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri)}.impuls b{display:block;margin:6px 0 2px;font-size:17px}.impuls p{margin:0;color:var(--mute)}.impuls .ia{font-style:italic}.impuls .ib{color:#2a5fa8;font-weight:600;margin-top:4px}.impuls .isatz{font-size:20px;line-height:1.3;margin:8px 0 2px}.impuls .if{margin-top:10px;color:var(--pri);font-weight:600}
 .gratcta{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;cursor:pointer;font:inherit;color:inherit}.grat input{margin-top:8px}.gratlist{margin:10px 0 0;padding:0;list-style:none}.gratlist li{padding:8px 0;border-top:1px solid var(--line)}.gratlist li:first-child{border-top:0}.gratlist .d{font-size:12px;color:var(--mute);font-weight:600}
 .lhead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 4px}.lhead h3{margin:0;font-size:18px}
@@ -582,6 +582,31 @@ html.still .wcard{animation:none}
 .lbtimer p{margin:6px 0 12px;font-size:15px;min-height:2.6em}
 .lbtimer .btn{background:rgba(255,255,255,.1);color:#fff;border-color:transparent}
 .lbnav{display:flex;gap:8px;margin-top:16px}.lbnav .btn{flex:1}
+.tdt{flex:1;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:4px 0;cursor:pointer;min-width:0}
+.tdi.done .tdt{text-decoration:line-through;color:var(--mute)}
+.tdt em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--pri);background:var(--soft);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.tdact{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-2px 0 8px 14px}
+.tdact .btn{min-height:40px;font-size:14px}
+.tdtools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.tdtools button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.tdtools button.live{border-color:var(--pri);color:var(--pri)}
+.tdtools svg{width:22px;height:22px;fill:none;stroke:var(--pri);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zic.oct{background:none}.zic.oct svg{width:40px;height:40px}
+.nowbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:22px;padding:16px 18px;margin:0 0 14px;background:#221f45;color:#e6f6fc;font:inherit;cursor:pointer;box-shadow:0 8px 24px -14px rgba(34,31,69,.6)}
+.nowbtn b{display:block;font-size:17px}.nowbtn span{font-size:13px;color:#9fdcf0}
+.nowbtn i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.nowbtn i svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nowopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:18px;padding:14px 16px;margin-bottom:10px;font:inherit;color:var(--ink);cursor:pointer}
+.nowopt b{font-size:16.5px}.nowopt span{font-size:13px;color:var(--mute)}
+.nowpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 10px}
+.tenlink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:16px;padding:10px 12px;margin:0 0 6px}
+.tenlink b{color:var(--pri)}
+.sesbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-radius:20px;padding:15px 16px;margin:0 0 14px;background:var(--grad);color:#fff;font:inherit;cursor:pointer}
+.sesbtn b{display:block;font-size:16.5px}.sesbtn span{font-size:13px;opacity:.9}
+.ses h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.ses .obs{margin:0}
+.ses .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.ses .kv:last-child{border:0}
+.ses .kv b{font-variant-numeric:tabular-nums}
 .lbres{text-align:center;padding:8px 0 4px}.lbres .lbbig{font-size:34px;font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -627,8 +652,9 @@ html.still .wcard{animation:none}
     <div class="card">
       <h3>Wie bin ich gerade drauf?</h3>
       <p class="mute small" style="margin:-6px 0 4px">Dein Grundzustand, unabhängig vom Gefühl. Schieb den Regler, wenn du ihn erfassen magst.</p>
-      <span class="q">Innere Grundanspannung</span>
-      <div class="range unset" id="tenBox"><div style="flex:1"><input type="range" id="ten" min="0" max="10" step="1" value="5" aria-label="Innere Grundanspannung" style="width:100%"><div class="scale"><span>innerlich ruhig</span><span>am Limit</span></div></div><div class="bigv"><output class="big" id="tenOut">–</output><small id="tenWord">schieben</small></div></div>
+      <span class="q">Innere Anspannung</span>
+      <div id="tenLink"></div>
+      <div class="range unset" id="tenBox" hidden><div style="flex:1"><input type="range" id="ten" min="0" max="10" step="1" value="5" aria-label="Innere Grundanspannung" style="width:100%"><div class="scale"><span>innerlich ruhig</span><span>am Limit</span></div></div><div class="bigv"><output class="big" id="tenOut">–</output><small id="tenWord">schieben</small></div></div>
       <span class="q" style="margin-top:6px">Woher kommt die Anspannung gerade? <span class="opt">optional</span></span>
       <div class="chips" id="cSrc"></div>
       <span class="q">Energie gerade</span>
@@ -694,25 +720,16 @@ html.still .wcard{animation:none}
   <div id="wBox" style="margin-top:4px"></div>
 </section>
 <section data-v="werkzeuge">
-  <button class="card stopcard" id="stopBig"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg><span><b style="font-size:18px">Impuls? Stopp-Übung</b><br><span class="small mute">Stopp · Denken · Prüfen · Handeln<br>Dauert etwa eine Minute.</span><br><span class="small" id="stopCount" style="color:var(--pri);font-weight:600"></span></span></button>
   <div class="card">
-    <h3 style="margin:0 0 12px">Innehalten</h3>
-    <div class="ztiles"><button class="ztile" data-tool="tension"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-7 2 4h5"/></svg></span><b>Tension Check</b><span>Was ist gerade in mir los?</span></button><button class="ztile" data-tool="letbe"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3-4 5-4 8 0s5 4 8 0"/><path d="M4 9c3-4 5-4 8 0s5 4 8 0" opacity=".55"/></svg></span><b>Let it be</b><span>aushalten statt reagieren</span></button></div>
-  </div>
-  <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Zeit &amp; Struktur</h3><span class="small mute" id="zInfo"></span></div>
-    <div class="ztiles"><button class="ztile" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button><button class="ztile" data-tool="todo"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do A·B·C</b><span>Wichtiges zuerst</span></button></div>
-  </div>
-  <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Fokus &amp; Anfangen</h3><span class="small mute" id="fkInfo"></span></div>
-    <div class="ztiles"><button class="ztile" data-tool="dump"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg></span><b>Kopf leeren</b><span>aufschreiben &amp; sortieren</span></button><button class="ztile" data-tool="steps"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/></svg></span><b>Kleine Schritte</b><span>Aufgabe zerlegen</span></button><button class="ztile wide" data-tool="focus" id="fkTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><b>Fokus-Timer</b><span id="fkTileS">nur diese eine Sache</span></button></div>
-  </div>
-  <div class="card">
-    <h3>Schnell runterfahren</h3>
-    <div class="row"><button class="btn pri" id="tBreathe">1 Minute atmen</button><button class="btn" id="tSense">5-4-3-2-1 Sinne</button></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Runterkommen</h3><span class="small mute" id="stopCount"></span></div>
+    <div class="ztiles"><button class="ztile wide" data-tool="tension"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-7 2 4h5"/></svg></span><b>Tension Check</b><span>Was ist gerade in mir los?</span></button><button class="ztile" id="stopBig"><span class="zic oct"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" style="fill:#d64545;stroke:#fff;stroke-width:5"/><text x="50" y="57.5" text-anchor="middle" font-size="21" font-weight="800" style="fill:#fff;stroke:none" font-family="DM Sans,Arial,sans-serif">STOPP</text></svg></span><b>Stopp-Übung</b><span>bevor ich handle</span></button><button class="ztile" data-tool="letbe"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3-4 5-4 8 0s5 4 8 0"/><path d="M4 9c3-4 5-4 8 0s5 4 8 0" opacity=".55"/></svg></span><b>Let it be</b><span>aushalten statt reagieren</span></button><button class="ztile" id="tBreathe"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity=".6"/><circle cx="12" cy="12" r="10" opacity=".3"/></svg></span><b>1 Minute atmen</b><span>länger aus als ein</span></button><button class="ztile" id="tSense"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>5-4-3-2-1</b><span>zurück in den Moment</span></button></div>
     <details class="sub"><summary>Bei sehr hoher Anspannung (8–10)</summary>
     <p class="small mute" style="margin:0 0 6px">Dann hilft Reden oder Nachdenken kaum. Erst den Körper runterholen:</p>
     <ul class="help small"><li>Kaltes Wasser über Gesicht oder Handgelenke, Eiswürfel in die Hand</li><li>1 Minute kräftig bewegen: Treppe, Kniebeugen, schnell gehen</li><li>Sehr langsam ausatmen, länger aus als ein</li><li>Muskeln 5 Sekunden fest anspannen, dann loslassen</li></ul></details>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Organisieren</h3><span class="small mute" id="zInfo"></span></div>
+    <div class="ztiles"><button class="ztile wide" data-tool="todo" id="fkTile"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do</b><span id="fkTileS">Kopf leeren · A·B·C · Schritte · Fokus</span></button><button class="ztile wide" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button></div>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Aus meiner Therapie</h3><button class="btn link" id="tAdd">+ Neu</button></div>
@@ -767,7 +784,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · b</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · c</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -936,7 +953,7 @@ function drawForm(){
 }
 function fillForm(){
   for(const k of["sit","emoText","bodyText","thoughts","needsText","react","afterText","helpText","worseText"])$("#"+k).value=f[k]||"";
-  setInt(f.int);setTen(f.ten);setEn(f.en);$("#ts").value=f.ts;
+  setInt(f.int);setTen(f.ten);tenLinkDraw();setEn(f.en);$("#ts").value=f.ts;
   $("#ts").hidden=!tsEdited&&!editId;
   $("#moreA").open=!!(f.thoughts||f.needs.length||f.needsText);$("#subTrig").open=!!f.trig.length;$("#moreT").open=f.ten!=null||f.en!=null||!!(f.src&&f.src.length);$("#moreK").open=!!((f.body&&f.body.length)||f.bodyText);$("#moreC").open=!!(f.react||f.imp||f.pause||f.cope||openAfter);$("#moreB").open=!!(f.after!==null||f.afterText||f.help.length||f.helpText||f.worse.length||f.worseText||f.dur||openAfter);if(openAfter)setTimeout(()=>$("#moreC").scrollIntoView({block:"start"}),60);openAfter=false;$("#quickTip").hidden=!!editId;
   $("#saveBtn").textContent=editId?"Änderungen speichern":"Eintrag speichern";
@@ -1058,7 +1075,7 @@ function cardEdit(id){
 }
 function drawTools(){drawZeitInfo();drawFokusInfo();
   const wk0=weekStart(new Date()),n=tools.stops.filter(x=>new Date(x.ts)>=wk0).length;
-  $("#stopCount").textContent=n?`Diese Woche ${n}× genutzt`:"";
+  $("#stopCount").textContent=n?`Stopp diese Woche ${n}×`:"";
   $("#tCards").innerHTML=tools.cards.length?tools.cards.map(c=>`<button class="tcard" data-card="${esc(c.id)}"><b>${esc(c.t||"Notiz")}</b>${c.x?`<span>${esc(c.x)}</span>`:""}</button>`).join(""):"";
   $("#tCards").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>cardEdit(b.dataset.card));
   const gl=Object.keys(days).filter(k=>Array.isArray(days[k].grat)&&days[k].grat.some(x=>x.trim())).sort().reverse();
@@ -1073,7 +1090,9 @@ const DAYPARTS=["Morgens","Vormittags","Mittags","Nachmittags","Abends"];
 if(!Array.isArray(tools.zf))tools.zf=[];if(!Array.isArray(tools.todo))tools.todo=[];
 if(!tools.plan||typeof tools.plan!=="object")tools.plan={};if(!tools.log||typeof tools.log!=="object")tools.log={};
 const zHead=(t,sub)=>`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${t}</h3><button class="btn link" id="zClose">Fertig</button></div>${sub?`<p class="mute small" style="margin:4px 0 14px">${sub}</p>`:""}`;
-const zBindClose=()=>{$("#zClose").onclick=()=>{closeSheet();if(curView==="werkzeuge")drawTools()}};
+let zBack=null;
+const zBindClose=()=>{const b=$("#zClose");if(zBack){b.textContent="‹ To-do";const f=zBack;zBack=null;b.onclick=()=>f();return}b.onclick=()=>{closeSheet();if(curView==="werkzeuge")drawTools()}};
+const viaTodo=fn=>{zBack=todoSheet;fn()};
 const dayNav=(k,id)=>{const d=parseDay(k),t=dLocal(new Date()),lab=k===t?"Heute":k===dLocal(addDays(new Date(),1))?"Morgen":k===dLocal(addDays(new Date(),-1))?"Gestern":`${WD[d.getDay()].slice(0,2)}, ${d.getDate()}. ${MON[d.getMonth()]}`;
   return`<div class="zday"><button class="btn" data-dn="-1" aria-label="Tag zurück">‹</button><b>${lab}</b><button class="btn" data-dn="1" aria-label="Tag vor">›</button></div>`};
 /* Zeitfresser */
@@ -1093,18 +1112,22 @@ function zfDraw(){const L=$("#zfList");if(!L)return;
   $("#zfDel").onclick=()=>{tools.zf=tools.zf.filter(x=>x.id!==zfEdit);saveTools();zfReset()}}
 function zfReset(){zfEdit=null;$("#zfT").value="";$("#zfG").value="";$("#zfFormT").textContent="Neuer Zeitfresser";$("#zfAdd").textContent="Hinzufügen";$("#zfDel").hidden=true;zfDraw()}
 /* To-do A B C */
-let tdP="A",tdMove=null;
-function todoSheet(){openSheet(zHead("To-do nach Wichtigkeit","Erst A, dann B, zuletzt C. Erledigtes abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="tdT" placeholder="Was möchte ich tun?"><div class="zabcsel" id="tdP"></div><button class="btn pri" id="tdAdd" style="width:100%;margin-top:10px">Hinzufügen</button></div><button class="btn cbtn" id="tdFoto" style="width:100%;margin:0 0 8px">${CAMSVG}Liste aus Foto</button><button class="btn link plink" id="tdIn">Liste einfügen</button>${pasteBox("tdBox","In Claude auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen. Jede Zeile wird eine Aufgabe.")}<div id="tdList"></div>`);zBindClose();
+let tdP="A",tdMove=null,tdOpen=null;
+function todoSheet(){openSheet(zHead("To-do","Erst A, dann B, zuletzt C. Aufgabe antippen für kleine Schritte oder Fokus.")+`<div class="tdtools"><button id="tdDump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/></svg>Kopf leeren${tools.dump.filter(x=>!x.b).length?` (${tools.dump.filter(x=>!x.b).length})`:""}</button><button id="tdFoto">${CAMSVG}Liste aus Foto</button><button id="tdFocus" class="${RUN.ft.endAt?"live":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>${RUN.ft.endAt?"Fokus läuft":"Fokus-Timer"}</button></div><div class="zform" style="margin:0 0 14px"><input type="text" id="tdT" placeholder="Was möchte ich tun?"><div class="zabcsel" id="tdP"></div><button class="btn pri" id="tdAdd" style="width:100%;margin-top:10px">Hinzufügen</button></div><button class="btn link plink" id="tdIn">Liste einfügen</button>${pasteBox("tdBox","In Claude auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen. Jede Zeile wird eine Aufgabe.")}<div id="tdList"></div>`);zBindClose();
   const tdPaste=()=>pasteOpen("tdBox",t=>{const it=t.split(/\r?\n/).map(l=>{const m=l.trim().match(/^([ABC])\s*[:.)–-]\s*(.+)$/);return m?{p:m[1],t:cleanLine(m[2])}:{p:"?",t:cleanLine(l)}}).filter(x=>x.t&&x.t.length>1);if(!it.length){toast("Darin habe ich keine Aufgaben gefunden");return false}for(const x of it)tools.todo.push({id:uid(),t:x.t.slice(0,160),p:x.p,done:false,ts:new Date().toISOString()});saveTools();const q=it.filter(x=>x.p==="?").length;toast(q?`${it.length} Aufgaben – jetzt A, B oder C wählen`:`${it.length} Aufgaben übernommen`);todoDraw()});
   $("#tdIn").onclick=tdPaste;$("#tdFoto").onclick=()=>{window.open(CL_FOTO,"_blank","noopener");setTimeout(tdPaste,600)};
+  $("#tdDump").onclick=()=>viaTodo(dumpSheet);$("#tdFocus").onclick=()=>viaTodo(()=>focusSheet());
   $("#tdT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#tdAdd").click()});todoDraw()}
 function todoDraw(){const L=$("#tdList");if(!L)return;
   $("#tdP").innerHTML=Object.entries(ABC).map(([k,[l,c]])=>`<button type="button" data-p="${k}" aria-pressed="${k===tdP}" style="--c:${c}"><b>${k}</b><span>${l}</span></button>`).join("");
   $("#tdP").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{tdP=b.dataset.p;todoDraw()});
   const open=tools.todo.filter(x=>!x.done).length,done=tools.todo.length-open;
   const uns=tools.todo.filter(x=>x.p==="?");
-  L.innerHTML=tools.todo.length?(uns.length?`<div class="tdg" style="--c:#9a9cc0"><div class="tdh q"><b>?</b><span>noch einsortieren</span></div>${uns.map(x=>`<div class="tdi"><span>${esc(x.t)}</span><div class="tdab">${Object.entries(ABC).map(([k,[,c]])=>`<button style="--c:${c}" data-tp="${esc(x.id)}" data-pp="${k}" aria-label="${k}">${k}</button>`).join("")}</div><button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:"")+Object.entries(ABC).map(([k,[l,c]])=>{const it=tools.todo.filter(x=>x.p===k).sort((a,b)=>(a.done?1:0)-(b.done?1:0));return it.length?`<div class="tdg" style="--c:${c}"><div class="tdh"><b>${k}</b><span>${l}</span></div>${it.map(x=>`<div class="tdi${x.done?" done":""}"><button class="tdc" data-td="${esc(x.id)}" aria-label="${x.done?"wieder öffnen":"erledigt"}" aria-pressed="${!!x.done}"></button><span>${esc(x.t)}</span>${tdMove===x.id?`<div class="tdab">${Object.entries(ABC).filter(([kk])=>kk!==k).map(([kk,[,cc]])=>`<button style="--c:${cc}" data-tp="${esc(x.id)}" data-pp="${kk}" aria-label="nach ${kk} verschieben">${kk}</button>`).join("")}</div>`:`<button class="tdk" data-tk="${esc(x.id)}" aria-label="Priorität ${k} ändern">${k}</button>`}<button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:""}).join("")+(done?`<button class="btn link" id="tdClean" style="width:100%">Erledigte entfernen (${done})</button>`:""):`<p class="mute small zempty">Noch keine Aufgaben.</p>`;
+  L.innerHTML=tools.todo.length?(uns.length?`<div class="tdg" style="--c:#9a9cc0"><div class="tdh q"><b>?</b><span>noch einsortieren</span></div>${uns.map(x=>`<div class="tdi"><span>${esc(x.t)}</span><div class="tdab">${Object.entries(ABC).map(([k,[,c]])=>`<button style="--c:${c}" data-tp="${esc(x.id)}" data-pp="${k}" aria-label="${k}">${k}</button>`).join("")}</div><button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:"")+Object.entries(ABC).map(([k,[l,c]])=>{const it=tools.todo.filter(x=>x.p===k).sort((a,b)=>(a.done?1:0)-(b.done?1:0));return it.length?`<div class="tdg" style="--c:${c}"><div class="tdh"><b>${k}</b><span>${l}</span></div>${it.map(x=>`<div class="tdi${x.done?" done":""}"><button class="tdc" data-td="${esc(x.id)}" aria-label="${x.done?"wieder öffnen":"erledigt"}" aria-pressed="${!!x.done}"></button><button class="tdt" data-to="${esc(x.id)}">${esc(x.t)}${(()=>{const T=tools.steps.find(y=>y.todo===x.id);return T&&T.s.length?`<em>${T.s.filter(z=>z.done).length}/${T.s.length} Schritte</em>`:""})()}</button>${tdMove===x.id?`<div class="tdab">${Object.entries(ABC).filter(([kk])=>kk!==k).map(([kk,[,cc]])=>`<button style="--c:${cc}" data-tp="${esc(x.id)}" data-pp="${kk}" aria-label="nach ${kk} verschieben">${kk}</button>`).join("")}</div>`:`<button class="tdk" data-tk="${esc(x.id)}" aria-label="Priorität ${k} ändern">${k}</button>`}<button class="tdx" data-tx="${esc(x.id)}" aria-label="löschen">×</button></div>${tdOpen===x.id&&!x.done?`<div class="tdact"><button class="btn" data-tsp="${esc(x.id)}">Kleine Schritte</button><button class="btn pri" data-tfc="${esc(x.id)}">Fokus starten</button></div>`:""}`).join("")}</div>`:""}).join("")+(done?`<button class="btn link" id="tdClean" style="width:100%">Erledigte entfernen (${done})</button>`:""):`<p class="mute small zempty">Noch keine Aufgaben.</p>`;
   L.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.tp);if(x){const moved=x.p!=="?";x.p=b.dataset.pp;tdMove=null;saveTools();if(moved)toast(`Nach ${x.p} verschoben`);todoDraw()}});
+  L.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>{tdOpen=tdOpen===b.dataset.to?null:b.dataset.to;todoDraw()});
+  L.querySelectorAll("[data-tsp]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.tsp);if(x)viaTodo(()=>stepsSheet({todo:x.id,text:x.t}))});
+  L.querySelectorAll("[data-tfc]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.tfc);if(!x)return;const T=tools.steps.find(y=>y.todo===x.id),nx=T&&T.s.find(z=>!z.done);viaTodo(()=>focusSheet(nx?nx.t:x.t))});
   L.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{tdMove=tdMove===b.dataset.tk?null:b.dataset.tk;todoDraw()});
   L.querySelectorAll("[data-td]").forEach(b=>b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.td);if(x){x.done=!x.done;saveTools();todoDraw()}});
   L.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{tools.todo=tools.todo.filter(y=>y.id!==b.dataset.tx);saveTools();todoDraw()});
@@ -1112,6 +1135,48 @@ function todoDraw(){const L=$("#tdList");if(!L)return;
   $("#tdAdd").onclick=()=>{const t=$("#tdT").value.trim();if(!t)return;tools.todo.push({id:uid(),t,p:tdP,done:false,ts:new Date().toISOString()});saveTools();$("#tdT").value="";todoDraw();$("#tdT").focus()}}
 
 
+
+/* ---------- Jetzt gerade ---------- */
+function nowSheet(){openSheet(`<div class="tnhead"><h3>Was ist gerade los?</h3><button class="btn link" id="nwX" style="flex:0 0 auto">Schließen</button></div><p class="mute small" style="margin:4px 0 14px">Wähl, was am ehesten passt. Es gibt kein Falsch.</p>
+  <button class="nowopt" style="--c:#d64545" id="nwStop"><b>Ich will gleich etwas tun</b><span>Stopp-Übung · etwa eine Minute</span></button>
+  <button class="nowopt" style="--c:#7a72d8" id="nwLb"><b>Ein Gefühl ist schwer auszuhalten</b><span>Let it be · innehalten statt reagieren</span></button>
+  <button class="nowopt" style="--c:#1fb8dc" id="nwMuch" aria-expanded="false"><b>Alles ist zu viel</b><span>Erst den Körper runterholen</span></button><div class="nowpair" id="nwPair" hidden><button class="btn pri" id="nwBr">1 Minute atmen</button><button class="btn" id="nwSe">5-4-3-2-1</button></div>
+  <button class="nowopt" style="--c:#3a86e6" id="nwTc"><b>Ich weiß es nicht genau</b><span>Tension Check · kurz nachspüren</span></button>`);
+  $("#nwX").onclick=closeSheet;$("#nwStop").onclick=()=>{closeSheet();stopFlow()};$("#nwLb").onclick=()=>letbeSheet(null);$("#nwTc").onclick=()=>tensionSheet(0);
+  $("#nwMuch").onclick=()=>{const p=$("#nwPair");p.hidden=!p.hidden;$("#nwMuch").setAttribute("aria-expanded",!p.hidden)};$("#nwBr").onclick=()=>{closeSheet();breathe()};$("#nwSe").onclick=()=>{closeSheet();senses()}}
+
+/* Anspannung im Eintrag = Tension Check */
+function tenLinkDraw(){const B=$("#tenLink");if(!B||!f)return;
+  const rec=tools.tension.filter(x=>Date.now()-Date.parse(x.ts)<90*60000).sort((a,b)=>a.ts<b.ts?1:-1)[0];
+  if(f.ten!=null)B.innerHTML=`<div class="tenlink"><span>Anspannung <b>${f.ten}/10</b></span><span class="row" style="gap:4px;flex:0 0 auto"><button type="button" class="btn link" id="tlEdit" style="min-height:0;padding:4px 6px">ändern</button><button type="button" class="tdx" id="tlClr" aria-label="entfernen">×</button></span></div>`;
+  else B.innerHTML=`${rec?`<button type="button" class="btn" id="tlUse" style="width:100%;margin-bottom:8px">Aus Tension Check ${pad(new Date(rec.ts).getHours())}:${pad(new Date(rec.ts).getMinutes())} übernehmen (${rec.v.ten}/10)</button>`:""}<button type="button" class="btn ${rec?"":"pri"}" id="tlNew" style="width:100%">Tension Check machen</button>`;
+  const ed=$("#tlEdit"),cl=$("#tlClr"),us=$("#tlUse"),nw=$("#tlNew");
+  if(ed)ed.onclick=()=>tensionSheet(0,true);if(nw)nw.onclick=()=>tensionSheet(0,true);
+  if(cl)cl.onclick=()=>{f.ten=null;setTen(null);tenLinkDraw()};if(us)us.onclick=()=>{f.ten=rec.v.ten;setTen(rec.v.ten);tenLinkDraw()}}
+
+/* ---------- Für meine nächste Stunde ---------- */
+if(!tools.sess||typeof tools.sess!=="object")tools.sess={};
+function sesData(){const end=addDays(wk,7),inW=ts=>{const d=new Date(ts);return d>=wk&&d<end};
+  const list=inRange(wk,end),a=analyse(list),prev=analyse(inRange(addDays(wk,-7),wk)),obs=observations(a,prev).slice(0,3);
+  const T=tools.tension.filter(x=>inW(x.ts)).sort((x,y)=>x.ts<y.ts?-1:1),L=tools.letbe.filter(x=>inW(x.ts)),St=tools.stops.filter(x=>inW(x.ts));
+  const av=k=>T.length?T.reduce((s,e)=>s+e.v[k],0)/T.length:null;
+  return{key:dLocal(wk),range:`${fmtDate(wk)} – ${fmtDate(addDays(wk,6))}`,a,obs,T,L,St,av}}
+function sesSheet(){const D=sesData(),note=tools.sess[D.key]||"";let h=`<div class="tnhead"><h3>Für meine nächste Stunde</h3><button class="btn link" id="sesX" style="flex:0 0 auto">Fertig</button></div><p class="tnstep">${D.range}</p><div class="ses">
+  <h4>Was ich ansprechen möchte</h4><textarea id="sesN" rows="3" placeholder="z. B. eine Situation, eine Frage, etwas, das gut lief">${esc(note)}</textarea>`;
+  h+=`<h4>Meine Woche</h4>${D.obs.length?`<ul class="obs">${D.obs.map(o=>`<li>${o}</li>`).join("")}</ul>`:`<p class="mute small">${D.a.n?"Noch zu wenige Einträge für Beobachtungen.":"Diese Woche keine Gefühls-Einträge."}</p>`}`;
+  if(D.T.length)h+=`<h4>Anspannung · ${D.T.length} Tension Check${D.T.length>1?"s":""}</h4>${D.T.length>=2?tnChart(D.T):""}<div>${TNS.map(([k,n])=>`<div class="kv"><span>${n}</span><b>Ø ${nf1(D.av(k))}</b></div>`).join("")}</div>`;
+  const Lv=D.L.filter(x=>x.s0!=null&&x.s1!=null);
+  if(D.St.length||D.L.length)h+=`<h4>Innehalten</h4>${D.St.length?`<div class="kv"><span>Stopp-Übung</span><b>${D.St.length}×</b></div>`:""}${D.L.length?`<div class="kv"><span>Let it be</span><b>${D.L.length}×</b></div>`:""}${Lv.length?`<div class="kv"><span>Handlungsimpuls vorher → nachher</span><b>${nf1(Lv.reduce((s,x)=>s+x.s0,0)/Lv.length)} → ${nf1(Lv.reduce((s,x)=>s+x.s1,0)/Lv.length)}</b></div>`:""}`;
+  const C=tools.cards.slice(-3).reverse();if(C.length)h+=`<h4>Aus meiner Therapie</h4>${C.map(c=>`<div class="kv"><span>${esc(c.t||"Notiz")}</span></div>`).join("")}`;
+  h+=`</div><button class="btn pri" id="sesShare" style="width:100%;margin-top:18px">Als Text teilen</button><p class="mute small" style="text-align:center;margin:8px 0 0">Bleibt auf deinem Gerät, bis du selbst teilst.</p>`;
+  openSheet(h);
+  $("#sesX").onclick=closeSheet;$("#sesN").oninput=e=>{const v=e.target.value.trim();if(v)tools.sess[D.key]=v.slice(0,2000);else delete tools.sess[D.key];saveTools()};
+  $("#sesShare").onclick=async()=>{const strip=x=>x.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    const t=[`Für meine nächste Stunde (${D.range})`,tools.sess[D.key]?`\nAnsprechen:\n${tools.sess[D.key]}`:"",D.obs.length?`\nMeine Woche:\n${D.obs.map(o=>"– "+strip(o)).join("\n")}`:"",
+      D.T.length?`\nAnspannung (${D.T.length} Checks, Ø):\n${TNS.map(([k,n])=>`– ${n}: ${nf1(D.av(k))}`).join("\n")}`:"",
+      (D.St.length||D.L.length)?`\nInnehalten:\n${D.St.length?`– Stopp-Übung: ${D.St.length}×\n`:""}${D.L.length?`– Let it be: ${D.L.length}×`:""}${Lv.length?`\n– Impuls vorher → nachher: ${nf1(Lv.reduce((s,x)=>s+x.s0,0)/Lv.length)} → ${nf1(Lv.reduce((s,x)=>s+x.s1,0)/Lv.length)}`:""}`:""].filter(Boolean).join("\n");
+    try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch(e){toast("Teilen ging nicht")}}}
 /* ---------- Tension Check ---------- */
 for(const f of ["tension","letbe"])if(!Array.isArray(tools[f]))tools[f]=[];
 if(!tools.tset||typeof tools.tset!=="object")tools.tset={thr:7};
@@ -1124,9 +1189,9 @@ const tnRec=v=>{const t=tools.tset.thr;return t>0&&v&&(v.ten>=t||v.akt>=t)};
 const fmtTs=ts=>{const d=new Date(ts);return`${WD[d.getDay()].slice(0,2)}, ${d.getDate()}. ${MON[d.getMonth()]} · ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 let TN=null,tnHide=false,tnDays=30,tnFoc=null;
 const tnSlider=(k,n,desc,lo,hi,v,c)=>`<div class="tnsl"><div class="tnl"><b>${n}</b><output id="tno_${k}" style="--rc:${c||"var(--pri)"}">${v}</output></div><p>${desc}</p><div class="range"><input type="range" min="0" max="10" step="1" value="${v}" data-tn="${k}" aria-label="${n}" style="width:100%;--p:${v*10}%;--rc:${c||"var(--pri)"}"></div><div class="scale"><span>${lo}</span><span>${hi}</span></div></div>`;
-function tensionSheet(step){TN={step:step||0,v:{ten:5,unr:5,akt:5,rei:5},q:{},id:null};tnHide=false;openSheet(`<div id="tnBody"></div>`);tnDraw()}
+function tensionSheet(step,forEntry){TN={step:step||0,v:{ten:f&&forEntry&&f.ten!=null?f.ten:5,unr:5,akt:5,rei:5},q:{},id:null,entry:!!forEntry};tnHide=false;openSheet(`<div id="tnBody"></div>`);tnDraw()}
 function tnDraw(){const B=$("#tnBody");if(!B)return;const S=TN;let h=`<div class="tnhead"><h3>${S.step===3?"Mein Verlauf":"Tension Check"}</h3><button class="btn link" id="tnX" style="flex:0 0 auto">${S.step===2||S.step===3?"Fertig":"Abbrechen"}</button></div>`;
-  if(S.step===0){h+=`<p class="tnstep">1 von 3 · Wahrnehmen</p><p class="mute small" style="margin:-4px 0 12px">Was ist gerade in mir los? Einfach schieben – 0 heißt gar nicht, 10 sehr stark.</p>${TNS.map(([k,n,d,lo,hi,c])=>tnSlider(k,n,d,lo,hi,S.v[k],c)).join("")}<div class="lbnav"><button class="btn pri" id="tnN">Weiter</button></div><button class="btn link" id="tnH" style="width:100%;margin-top:6px">Verlauf ansehen</button>`}
+  if(S.step===0){h+=`<p class="tnstep">1 von 3 · Wahrnehmen</p><p class="mute small" style="margin:-4px 0 12px">Was ist gerade in mir los? Einfach schieben – 0 heißt gar nicht, 10 sehr stark.</p>${TNS.map(([k,n,d,lo,hi,c])=>tnSlider(k,n,d,lo,hi,S.v[k],c)).join("")}${S.entry?`<div class="lbnav"><button class="btn pri" id="tnE">In den Eintrag übernehmen</button></div>`:`<div class="lbnav"><button class="btn pri" id="tnN">Weiter</button></div><button class="btn link" id="tnH" style="width:100%;margin-top:6px">Verlauf ansehen</button>`}`}
   else if(S.step===1){h+=`<p class="tnstep">2 von 3 · Verstehen</p><p class="mute small" style="margin:-4px 0 12px">Ein paar Worte reichen. Alles ist freiwillig.</p>${TNQ.map(([k,q])=>`<div class="tnq"><span class="q" style="margin-top:0">${q}</span><textarea rows="2" data-tq="${k}">${esc(S.q[k]||"")}</textarea></div>`).join("")}<div class="lbnav"><button class="btn" id="tnB">Zurück</button><button class="btn pri" id="tnN">Zusammenfassung</button></div>`}
   else if(S.step===2){const e=tools.tension.find(x=>x.id===S.id);const v=e.v;
     h+=`<p class="tnstep">3 von 3 · Überblick · ${fmtTs(e.ts)}</p><div class="tnsum">${TNS.map(([k,n,,, ,c])=>`<div class="tnrow" style="--c:${c}"><span>${n}</span><span class="tr"><i style="width:${v[k]*10}%"></i></span><b>${v[k]}</b></div>`).join("")}</div>`;
@@ -1135,11 +1200,12 @@ function tnDraw(){const B=$("#tnBody");if(!B)return;const S=TN;let h=`<div class
     h+=`<p class="mute small" style="text-align:center">Gespeichert. Du kannst das Fenster einfach schließen.</p><button class="btn" id="tnH" style="width:100%">Verlauf ansehen</button>`}
   else h+=tnHist();
   B.innerHTML=h;sheet.scrollTop=0;
-  $("#tnX").onclick=()=>{closeSheet();TN=null;if(curView==="werkzeuge")drawTools();if(curView==="auswertung")render()};
+  $("#tnX").onclick=()=>{closeSheet();TN=null;tenLinkDraw();if(curView==="werkzeuge")drawTools();if(curView==="auswertung")render()};
   B.querySelectorAll("[data-tn]").forEach(r=>r.oninput=()=>{const v=+r.value,k=r.dataset.tn;S.v[k]=v;r.style.setProperty("--p",v*10+"%");const o=$("#tno_"+k);o.textContent=v});
   B.querySelectorAll("[data-tq]").forEach(t=>t.oninput=()=>{S.q[t.dataset.tq]=t.value});
   const N=$("#tnN");if(N)N.onclick=()=>{if(S.step===1){const q={};for(const [k] of TNQ){const t=(S.q[k]||"").trim();if(t)q[k]=t.slice(0,500)}S.id=uid();tools.tension.push({id:S.id,ts:new Date().toISOString(),v:{...S.v},q});saveTools()}S.step++;tnDraw()};
   const Bk=$("#tnB");if(Bk)Bk.onclick=()=>{S.step--;tnDraw()};
+  const En=$("#tnE");if(En)En.onclick=()=>{tools.tension.push({id:uid(),ts:new Date().toISOString(),v:{...S.v},q:{}});saveTools();closeSheet();TN=null;if(f){f.ten=S.v.ten;setTen(S.v.ten);tenLinkDraw()}toast("Gespeichert und übernommen")};
   const H=$("#tnH");if(H)H.onclick=()=>{S.step=3;tnDraw()};
   const L=$("#tnLb");if(L)L.onclick=()=>letbeSheet(S.id);
   const No=$("#tnNo");if(No)No.onclick=()=>{tnHide=true;tnDraw()};
@@ -1249,40 +1315,45 @@ function parseDump(t){const out=[];let bin=null;
   if(out.filter(x=>x.b==="now").length>3)out.filter(x=>x.b==="now").slice(3).forEach(x=>x.b="later");
   return out}
 /* Kopf leeren */
-const DBIN={now:["Jetzt","#1fb8dc","heute dran · höchstens 3"],later:["Später","#3a86e6","wichtig, aber nicht heute"],drop:["Loslassen","#9a9cc0","darf weg"]};
-function dumpSheet(){openSheet(zHead("Kopf leeren","Alles aufschreiben, was im Kopf herumschwirrt. Claude sortiert es dir in Jetzt, Später und Loslassen.")+`<div class="zform" style="margin:0 0 14px"><textarea id="dmT" rows="4" placeholder="Einfach drauflos – egal wie ungeordnet"></textarea><div class="cbr"><button class="btn pri cbtn" id="dmCl">${CLSVG}Mit Claude sortieren</button><button class="btn" id="dmAdd">Selbst sortieren</button></div></div><button class="btn link plink" id="dmIn">Ergebnis aus Claude einfügen</button>${pasteBox("dmBox","In Claude auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="dmList"></div>`);zBindClose();
-  const dmPaste=()=>pasteOpen("dmBox",t=>{const it=parseDump(t);if(!it.length){toast("Darin habe ich nichts gefunden");return false}const room=3-tools.dump.filter(x=>x.b==="now").length;let n=0;it.forEach(x=>{if(x.b==="now"){if(n<room)n++;else x.b="later"}});tools.dump.push(...it);saveTools();toast(`${it.length} Gedanken übernommen`);dumpDraw()});
+const DBIN={now:["Jetzt · A","#1fb8dc"],later:["Später · B","#3a86e6"],drop:["Loslassen","#9a9cc0"]};
+const toTodo=(t,p)=>tools.todo.push({id:uid(),t:String(t).slice(0,160),p,done:false,ts:new Date().toISOString()});
+/* einmalig: alte Jetzt/Später-Gedanken ins To-do */
+if(tools.dump.some(x=>x.b==="now"||x.b==="later")){for(const x of tools.dump)if(x.b==="now"||x.b==="later")toTodo(x.t,x.b==="now"?"A":"B");tools.dump=tools.dump.filter(x=>x.b!=="now"&&x.b!=="later");saveTools()}
+function dumpSheet(){openSheet(zHead("Kopf leeren","Alles aufschreiben, was im Kopf herumschwirrt. Claude sortiert es dir – Jetzt und Später landen im To-do.")+`<div class="zform" style="margin:0 0 14px"><textarea id="dmT" rows="4" placeholder="Einfach drauflos – egal wie ungeordnet"></textarea><div class="cbr"><button class="btn pri cbtn" id="dmCl">${CLSVG}Mit Claude sortieren</button><button class="btn" id="dmAdd">Selbst sortieren</button></div></div><button class="btn link plink" id="dmIn">Ergebnis aus Claude einfügen</button>${pasteBox("dmBox","In Claude auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="dmList"></div>`);zBindClose();
+  const dmPaste=()=>pasteOpen("dmBox",t=>{const it=parseDump(t);if(!it.length){toast("Darin habe ich nichts gefunden");return false}let a=0;for(const x of it){if(x.b==="now"||x.b==="later"){toTodo(x.t,x.b==="now"?"A":"B");a++}else tools.dump.push(x)}saveTools();toast(a?`${a} Aufgaben ins To-do übernommen`:`${it.length} Gedanken übernommen`);dumpDraw()});
   $("#dmCl").onclick=()=>{const t=$("#dmT").value.trim();if(!t)return toast("Schreib erst auf, was dir im Kopf herumgeht");toClaude(t,CL_DUMP);$("#dmT").value="";toast("Kopiert – in Claude einfügen und „Entwirren“");setTimeout(dmPaste,600)};
   $("#dmIn").onclick=dmPaste;
   $("#dmAdd").onclick=()=>{const parts=$("#dmT").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return toast("Schreib einfach los, egal wie ungeordnet");for(const t of parts)tools.dump.push({id:uid(),t:t.slice(0,200),b:null,ts:new Date().toISOString()});saveTools();$("#dmT").value="";dumpDraw()};dumpDraw()}
-function dumpDraw(){const L=$("#dmList");if(!L)return;const open=tools.dump.filter(x=>!x.b);let h="";
+function dumpDraw(){const L=$("#dmList");if(!L)return;const open=tools.dump.filter(x=>!x.b),dr=tools.dump.filter(x=>x.b==="drop").length;let h="";
   if(open.length)h+=`<div class="zgroup"><span class="zgl">Noch einsortieren · ${open.length}</span>${open.map(x=>`<div class="dmi"><span>${esc(x.t)}</span><div class="dmb">${Object.entries(DBIN).map(([k,[l,c]])=>`<button style="--c:${c}" data-dm="${esc(x.id)}" data-b="${k}">${l}</button>`).join("")}</div></div>`).join("")}</div>`;
-  for(const [k,[l,c,sub]] of Object.entries(DBIN)){const it=tools.dump.filter(x=>x.b===k);if(!it.length)continue;
-    h+=`<div class="tdg" style="--c:${c}"><div class="tdh dmh"><span>${l}</span><em>${sub}</em></div>${it.map(x=>`<div class="tdi${k==="drop"?" done":""}"><span>${esc(x.t)}</span>${k==="now"?`<button class="btn link dma" data-da="${esc(x.id)}">in To-do A</button>`:""}<button class="tdx" data-dx="${esc(x.id)}" aria-label="entfernen">×</button></div>`).join("")}</div>`}
-  const dr=tools.dump.filter(x=>x.b==="drop").length;if(dr)h+=`<button class="btn link" id="dmClean" style="width:100%">Losgelassenes entfernen (${dr})</button>`;
-  L.innerHTML=h||`<p class="mute small zempty">Der Kopf ist gerade leer.</p>`;
-  L.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const x=tools.dump.find(y=>y.id===b.dataset.dm);if(!x)return;if(b.dataset.b==="now"&&tools.dump.filter(y=>y.b==="now").length>=3)return toast("Jetzt hat schon 3 – vielleicht Später?");x.b=b.dataset.b;saveTools();dumpDraw()});
-  L.querySelectorAll("[data-dx]").forEach(b=>b.onclick=()=>{tools.dump=tools.dump.filter(y=>y.id!==b.dataset.dx);saveTools();dumpDraw()});
-  L.querySelectorAll("[data-da]").forEach(b=>b.onclick=()=>{const x=tools.dump.find(y=>y.id===b.dataset.da);if(!x)return;tools.todo.push({id:uid(),t:x.t,p:"A",done:false,ts:new Date().toISOString()});tools.dump=tools.dump.filter(y=>y.id!==x.id);saveTools();toast("In To-do A übernommen");dumpDraw()});
+  h+=`<p class="mute small zempty">${open.length?"Jetzt und Später landen direkt in deinem To-do.":"Alles einsortiert. Jetzt und Später stehen in deinem To-do."}</p>`;
+  if(dr)h+=`<button class="btn link" id="dmClean" style="width:100%">Losgelassenes endgültig entfernen (${dr})</button>`;
+  L.innerHTML=h;
+  L.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const x=tools.dump.find(y=>y.id===b.dataset.dm);if(!x)return;const k=b.dataset.b;if(k==="drop")x.b="drop";else{toTodo(x.t,k==="now"?"A":"B");tools.dump=tools.dump.filter(y=>y.id!==x.id);toast(k==="now"?"In To-do A":"In To-do B")}saveTools();dumpDraw()});
   const cl=$("#dmClean");if(cl)cl.onclick=()=>{tools.dump=tools.dump.filter(y=>y.b!=="drop");saveTools();dumpDraw()}}
 /* Kleine Schritte */
-let stDel=null;
-function stepsSheet(){openSheet(zHead("Kleine Schritte","Aufgabe eintippen – Claude zerlegt sie in kleine Schritte zum Abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="stT" placeholder="z. B. Retoure von Paket" style="margin-top:0"><div class="cbr"><button class="btn pri cbtn" id="stCl">${CLSVG}Mit Claude zerlegen</button><button class="btn" id="stAdd">Selbst Schritte anlegen</button></div></div><button class="btn link plink" id="stIn">Schritte aus Claude einfügen</button>${pasteBox("stBox","In Claude bei der Aufgabe auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="stList"></div>`);zBindClose();
+let stDel=null,stOpt={};
+/* einmalig: Schritte ohne To-do bekommen eine Aufgabe */
+if(tools.steps.some(T=>!T.todo)){for(const T of tools.steps)if(!T.todo){const id=uid();tools.todo.push({id,t:T.t,p:"B",done:!!(T.s.length&&T.s.every(z=>z.done)),ts:T.ts||new Date().toISOString()});T.todo=id}saveTools()}
+function stepsSheet(o){stOpt=o||{};openSheet(zHead("Kleine Schritte","Aufgabe eintippen – Claude zerlegt sie in kleine Schritte zum Abhaken.")+`<div class="zform" style="margin:0 0 14px"><input type="text" id="stT" placeholder="z. B. Retoure von Paket" style="margin-top:0"><div class="cbr"><button class="btn pri cbtn" id="stCl">${CLSVG}Mit Claude zerlegen</button><button class="btn" id="stAdd">Selbst Schritte anlegen</button></div></div><button class="btn link plink" id="stIn">Schritte aus Claude einfügen</button>${pasteBox("stBox","In Claude bei der Aufgabe auf <b>„Für Flowly kopieren“</b> tippen, dann hier einfügen.")}<div id="stList"></div>`);zBindClose();
   let pend="";
-  const stPaste=()=>pasteOpen("stBox",t=>{const r=parseSteps(t);if(!r.steps.length){toast("Darin habe ich keine Schritte gefunden");return false}tools.steps.unshift({id:uid(),t:(r.title||pend||"Aufgabe").slice(0,120),s:r.steps,ts:new Date().toISOString()});pend="";saveTools();toast(`${r.steps.length} Schritte übernommen`);stepsDraw()});
+  const stPaste=()=>pasteOpen("stBox",t=>{const r=parseSteps(t);if(!r.steps.length){toast("Darin habe ich keine Schritte gefunden");return false}tools.steps.unshift({id:uid(),t:(r.title||pend||"Aufgabe").slice(0,120),s:r.steps,ts:new Date().toISOString()});pend="";stLink();saveTools();toast(`${r.steps.length} Schritte übernommen`);stepsDraw()});
   $("#stCl").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");pend=t;toClaude(t,CL_STEPS);$("#stT").value="";toast("Kopiert – in Claude einfügen und „Zerlegen“");setTimeout(stPaste,600)};
   $("#stIn").onclick=stPaste;
+  if(stOpt.text&&!tools.steps.some(T=>T.todo===stOpt.todo))$("#stT").value=stOpt.text;
+  if(tools.steps.some(T=>T.todo===stOpt.todo)){$("#sheet .zform").style.display="none";$("#stIn").style.display="none"}
   $("#stT").addEventListener("keydown",e=>{if(e.key==="Enter")$("#stCl").click()});
-  $("#stAdd").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");const id=uid();tools.steps.unshift({id,t:t.slice(0,120),s:[],ts:new Date().toISOString()});saveTools();$("#stT").value="";stepsDraw();const i=$(`#sti-${id}`);if(i)i.focus()};stepsDraw()}
-function stepsDraw(){const L=$("#stList");if(!L)return;
-  L.innerHTML=tools.steps.length?tools.steps.map(T=>{const n=T.s.length,d=T.s.filter(x=>x.done).length,rest=T.s.filter(x=>!x.done).reduce((a,x)=>a+(x.m||0),0),ni=T.s.findIndex(x=>!x.done);
+  $("#stAdd").onclick=()=>{const t=$("#stT").value.trim();if(!t)return toast("Bitte eine Aufgabe eintragen");const id=uid();tools.steps.unshift({id,t:t.slice(0,120),s:[],ts:new Date().toISOString()});stLink();saveTools();$("#stT").value="";stepsDraw();const i=$(`#sti-${id}`);if(i)i.focus()};stepsDraw()}
+const stLink=()=>{const T=tools.steps[0];if(T&&stOpt.todo&&!T.todo)T.todo=stOpt.todo;if(!T.todo){const id=uid();tools.todo.push({id,t:T.t,p:"B",done:false,ts:new Date().toISOString()});T.todo=id}};
+function stepsDraw(){const L=$("#stList");if(!L)return;const SL=stOpt.todo?tools.steps.filter(T=>T.todo===stOpt.todo):tools.steps;
+  L.innerHTML=SL.length?SL.map(T=>{const n=T.s.length,d=T.s.filter(x=>x.done).length,rest=T.s.filter(x=>!x.done).reduce((a,x)=>a+(x.m||0),0),ni=T.s.findIndex(x=>!x.done);
     return`<div class="sttask"><div class="sth"><b>${esc(T.t)}</b><button class="btn link" data-sd="${esc(T.id)}" style="padding:0;min-height:0;font-size:13px${stDel===T.id?";color:#c4677e":""}">${stDel===T.id?"Wirklich löschen?":"Löschen"}</button></div>
     <div class="stm">${n?(d===n?`Alle ${n} Schritte erledigt`:`${d} von ${n} erledigt${rest?` · noch ca. ${rest} Min`:""}`):"Noch keine Schritte – womit fängst du an?"}</div>
     ${n?`<div class="stbar"><i style="width:${n?d/n*100:0}%"></i></div>`:""}
     ${T.s.map((x,i)=>`<div class="tdi${x.done?" done":""}${i===ni?" now":""}"><button class="tdc" data-sc="${esc(T.id)}|${i}" aria-pressed="${!!x.done}" aria-label="${x.done?"wieder öffnen":"erledigt"}"></button><span>${esc(x.t)}</span>${x.m?`<small>${x.m} Min</small>`:""}<button class="tdx" data-sx="${esc(T.id)}|${i}" aria-label="Schritt löschen">×</button></div>`).join("")}
-    <div class="stadd"><input type="text" id="sti-${esc(T.id)}" data-si="${esc(T.id)}" placeholder="${n?"Nächster kleiner Schritt":"Erster, ganz leichter Schritt"}"><input type="number" class="min" inputmode="numeric" min="1" max="120" placeholder="Min" data-sm="${esc(T.id)}"><button class="btn" data-sa="${esc(T.id)}">+</button></div></div>`}).join(""):`<p class="mute small zempty">Noch keine Aufgabe zerlegt.</p>`;
+    <div class="stadd"><input type="text" id="sti-${esc(T.id)}" data-si="${esc(T.id)}" placeholder="${n?"Nächster kleiner Schritt":"Erster, ganz leichter Schritt"}"><input type="number" class="min" inputmode="numeric" min="1" max="120" placeholder="Min" data-sm="${esc(T.id)}"><button class="btn" data-sa="${esc(T.id)}">+</button></div></div>`}).join(""):`<p class="mute small zempty">${stOpt.todo?"Noch keine Schritte. Claude zerlegt die Aufgabe für dich.":"Noch keine Aufgabe zerlegt."}</p>`;
   const get=id=>tools.steps.find(x=>x.id===id);
-  L.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.sc.split("|"),T=get(id);if(!T)return;T.s[+i].done=!T.s[+i].done;saveTools();if(T.s.length&&T.s.every(x=>x.done))toast("Alle Schritte geschafft");stepsDraw()});
+  L.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.sc.split("|"),T=get(id);if(!T)return;T.s[+i].done=!T.s[+i].done;const td=tools.todo.find(y=>y.id===T.todo),all=T.s.length&&T.s.every(x=>x.done);if(td)td.done=!!all;saveTools();if(all)toast("Alle Schritte geschafft – im To-do abgehakt");stepsDraw()});
   L.querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.sx.split("|"),T=get(id);if(!T)return;T.s.splice(+i,1);saveTools();stepsDraw()});
   L.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{const id=b.dataset.sd;if(stDel!==id){stDel=id;stepsDraw();setTimeout(()=>{if(stDel===id){stDel=null;stepsDraw()}},4000);return}stDel=null;tools.steps=tools.steps.filter(x=>x.id!==id);saveTools();stepsDraw()});
   const add=id=>{const T=get(id),i=L.querySelector(`[data-si="${id}"]`),m=L.querySelector(`[data-sm="${id}"]`);const t=i.value.trim();if(!T||!t)return;T.s.push({t:t.slice(0,160),m:Math.max(0,Math.min(120,parseInt(m.value,10)||0))||null,done:false});saveTools();stepsDraw();const n=$(`#sti-${id}`);if(n)n.focus()};
@@ -1294,7 +1365,7 @@ const ftNew=(m,mode)=>({mode:mode||"focus",min:m,total:m*60000,rem:m*60000,endAt
 if(!RUN.ft)RUN.ft=ftNew(25);
 const ftRem=()=>RUN.ft.endAt?Math.max(0,RUN.ft.endAt-Date.now()):RUN.ft.rem;
 let fkMsg="";
-function focusSheet(){openSheet(zHead("Fokus-Timer","Eine Sache aufschreiben, Start drücken. Bis der Ring leer ist, zählt nur diese.")+`<div id="fkSet"><input type="text" id="fkT" placeholder="Woran arbeite ich jetzt?" style="width:100%"><div class="fkdur" id="fkDur">${[5,15,25,45].map(m=>`<button data-fm="${m}">${m} Min</button>`).join("")}</div></div>
+function focusSheet(preset){if(preset&&!RUN.ft.endAt){RUN.ft.task=preset;saveRun()}openSheet(zHead("Fokus-Timer","Eine Sache aufschreiben, Start drücken. Bis der Ring leer ist, zählt nur diese.")+`<div id="fkSet"><input type="text" id="fkT" placeholder="Woran arbeite ich jetzt?" style="width:100%"><div class="fkdur" id="fkDur">${[5,15,25,45].map(m=>`<button data-fm="${m}">${m} Min</button>`).join("")}</div></div>
   <p class="fklab" id="fkLab" style="margin-top:16px"></p><p class="fktask" id="fkTk"></p>
   <div class="fkring" id="fkRing"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fc6e4"/><stop offset=".55" stop-color="#3a86e6"/><stop offset="1" stop-color="#5a5fd0"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="fkArc" cx="100" cy="100" r="88" style="stroke-dasharray:${FKC}"/></svg><div class="fknum"><b id="fkNum" role="timer">25:00</b><span id="fkMode"></span></div></div>
   <p class="fkmsg" id="fkMsg" aria-live="polite"></p>
@@ -1307,7 +1378,7 @@ function focusSheet(){openSheet(zHead("Fokus-Timer","Eine Sache aufschreiben, St
   const park=()=>{const t=$("#fkP").value.trim();if(!t)return;tools.dump.push({id:uid(),t:t.slice(0,200),b:null,ts:new Date().toISOString()});saveTools();$("#fkP").value="";toast("Geparkt unter „Kopf leeren“")};
   $("#fkPA").onclick=park;$("#fkP").addEventListener("keydown",e=>{if(e.key==="Enter")park()});fkDraw()}
 function fkDraw(){const F=RUN.ft,r=ftRem(),run=!!F.endAt,brk=F.mode==="break";
-  const tile=$("#fkTileS");if(tile){tile.textContent=run?`${brk?"Pause":"läuft"} · ${mmss(r)}`:"nur diese eine Sache";$("#fkTile").classList.toggle("live",run)}
+  const tile=$("#fkTileS");if(tile){tile.textContent=run?`Fokus ${brk?"Pause":"läuft"} · ${mmss(r)}`:"Kopf leeren · A·B·C · Schritte · Fokus";$("#fkTile").classList.toggle("live",run)}
   if(!$("#fkRing"))return;
   $("#fkNum").textContent=mmss(r);$("#fkArc").style.strokeDashoffset=FKC*(1-r/F.total);$("#fkRing").classList.toggle("brk",brk);
   $("#fkMode").textContent=brk?"Pause":"Fokus";$("#fkLab").textContent=brk?"Jetzt":run?"Jetzt nur das":"Gleich dran";
@@ -1538,9 +1609,10 @@ function drawList(){
   if(home){const te=entries.filter(e=>dLocal(new Date(e.ts))===tk),ti=te.filter(e=>e.int!=null);
     const av=ti.length?ti.reduce((a,e)=>a+e.int,0)/ti.length:null,C=2*Math.PI*43;
     top+=`<div class="hello"><canvas class="hrib" aria-hidden="true"></canvas><div class="htx"><h2>${hr<11?"Guten Morgen":hr<18?"Hallo":"Guten Abend"}</h2><p>${WD[t.getDay()]}, <span class="nw">${t.getDate()}. ${MON[t.getMonth()]}</span>${cycDay(t)?`<span class="nw zt">Zyklustag ${cycDay(t)}</span>`:""}</p><p class="hcnt"><b>${te.length}</b> ${te.length===1?"Eintrag":"Einträge"} heute</p></div><div class="ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="hrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4f0e1"/></linearGradient><radialGradient id="hrd" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6f6ee"/><stop offset="1" stop-color="#bfe4d0"/></radialGradient></defs><circle cx="50" cy="50" r="31" class="rdisc"/><circle cx="50" cy="50" r="43" class="rbg"/><circle cx="50" cy="50" r="43" class="rfg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-(av||0)/10)).toFixed(1)}"/></svg><div><b>${av!=null?av.toFixed(1).replace(".0","").replace(".",","):"–"}</b><span>Ø Stärke</span></div></div></div>
-    <div class="quick"><button class="qn" id="qNew"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Gefühl eintragen</button><button id="qDay"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Tages-Check</button><button class="qs" id="qStop"><span class="qi">${OCTSVG}</span>Stopp-Übung</button></div>`}
+    <div class="quick"><button class="qn" id="qNew"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Gefühl eintragen</button><button id="qDay"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Tages-Check</button></div>`}
   if(!q&&cyc.on&&!cyc.starts.includes(dLocal(t))&&(!cycDay(t)||cycDay(t)>=cycLen()-5))top+=`<div class="note row" style="justify-content:space-between"><span>Hat deine Periode heute begonnen?</span><button class="btn link" id="perToday" style="min-height:36px;padding:0">Ja, heute</button></div>`;
   if(!q&&(entries.length||hasDay(days[dLocal(t)]))){const td=days[dLocal(t)];top+=hasDay(td)?`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between"><b>Tages-Check heute</b><span class="small" style="color:var(--pri)">ändern</span></div><div class="dgrid">${td.sleep!=null?`<span>Schlaf <b>${SLEEP[td.sleep]}</b></span>`:""}${enAvg(td)!=null?`<span>Energie ${enMini(td)} <b>${enTxt(td)}</b></span>`:""}${td.stress!=null?`<span>Druck ${mini(td.stress,"#e07b39")}</span>`:""}${td.mask!=null?`<span>Maskieren ${mini(td.mask,"#8e6bb0")}</span>`:""}${td.reg!=null?`<span>Regulation ${mini(td.reg,"#3a7a96")}</span>`:""}${Array.isArray(td.grat)&&td.grat.some(x=>x.trim())?`<span>Dankbar <b>${td.grat.filter(x=>x.trim()).length}/3</b></span>`:""}</div>${td[EN[slotNow()][0]]==null?`<p class="small mute" style="margin:8px 0 0">Wie ist deine Energie jetzt am ${["Morgen","Mittag","Abend"][slotNow()]}?</p>`:td.reg==null&&slotNow()===2?`<p class="small mute" style="margin:8px 0 0">Wie gut konntest du dich heute regulieren?</p>`:""}</button>`:`<button class="card daycard" id="dayOpen"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Tages-Check</b><br><span class="small mute">Schlaf, Energie, Druck, Regulation · 30 Sekunden</span></span><span class="btn pri" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Los</span></div></button>`;if(home&&!hasDay(td))top=top.replace(/<button class="card daycard" id="dayOpen">[\s\S]*$/,"")}
+  if(!q)top+=`<button class="nowbtn" id="nowBtn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3-4 5-4 8 0s5 4 8 0"/><path d="M4 9c3-4 5-4 8 0s5 4 8 0" opacity=".55"/></svg></i><span><b>Mir geht's gerade nicht gut</b><span>Ein Tipp – ich zeige dir, was jetzt hilft.</span></span></button>`;
   if(home){const g=impulsToday();top+=`<button class="card impuls" id="impOpen" data-top="${g.top||""}"><span class="lbl">${g.own?"Aus meiner Therapie":g.k==="satz"?"Mein Satz für heute":g.k==="denk"?"Denkfehler des Tages":"Wer spricht gerade?"}</span>${g.k==="satz"?`<b class="isatz">${esc(g.b)}</b>`:`<b>${esc(g.t)}</b>${g.a?`<p class="ia">„${esc(g.a)}“</p><p class="ib">→ ${esc(g.b)}</p>`:g.b?`<p class="ib">${esc(g.b)}</p>`:""}`}</button>`;
     const gt=days[tk]&&days[tk].grat;if(hr>=17&&!(gt&&gt.some(x=>x)))top+=`<button class="card gratcta" id="gratHome"><span><b>Dankbarkeit</b><br><span class="small mute">Wofür bist du heute dankbar?</span></span><span class="btn" style="flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px">Eintragen</span></button>`}
   if(demo)top+=`<div class="note">Du siehst Beispieldaten. Entfernen kannst du sie unter Export → Daten verwalten.</div>`;
@@ -1556,8 +1628,8 @@ function drawList(){
   $("#list").classList.toggle("lite",home);
   const sb=$("#srchBtn");if(sb)sb.onclick=()=>{searchOpen=!(searchOpen||!!$("#q").value);if(!searchOpen)$("#q").value="";drawList();if(searchOpen)$("#q").focus()};
   const as=$("#allShow");if(as)as.onclick=()=>{showAll=!showAll;drawList()};
-  const qn=$("#qNew");if(qn){qn.onclick=()=>{location.hash="neu"};$("#qDay").onclick=()=>dayCheck();$("#qStop").onclick=()=>stopFlow();$("#impOpen").onclick=e=>{const t=e.currentTarget.dataset.top;if(t)openTopic(t);else location.hash="werkzeuge"}}
-  const gh=$("#gratHome");if(gh)gh.onclick=()=>gratSheet();
+  const qn=$("#qNew");if(qn){qn.onclick=()=>{location.hash="neu"};$("#qDay").onclick=()=>dayCheck();$("#impOpen").onclick=e=>{const t=e.currentTarget.dataset.top;if(t)openTopic(t);else location.hash="werkzeuge"}}
+  const gh=$("#gratHome");if(gh)gh.onclick=()=>gratSheet();const nb=$("#nowBtn");if(nb)nb.onclick=nowSheet;
   const de=$("#demoEmpty");if(de)de.onclick=loadDemo;
   const pt=$("#perToday");if(pt)pt.onclick=periodToday;
   const dop=$("#dayOpen");if(dop)dop.onclick=()=>dayCheck();
@@ -1678,7 +1750,7 @@ function drawWeek(){
   $("#wTitle").textContent=`KW ${isoWeek(wk)}${sod(new Date())>=wk&&sod(new Date())<end?" · diese Woche":""}`;
   $("#wRange").textContent=`${fmtDate(wk)} – ${fmtDate(addDays(wk,6))}`;
   $("#wNext").disabled=end>new Date();$("#wNext").style.opacity=end>new Date()?.35:1;
-  let h=`<div class="kpis"><div class="kpi"><b>${a.n}</b><span>Einträge</span></div><div class="kpi"><b>${a.n?fmt1(a.avg):"–"}</b><span>Ø Intensität</span></div><div class="kpi"><b>${a.avgTen!=null?fmt1(a.avgTen):a.emo[0]?esc(a.emo[0].label.split(" ").pop()):"–"}</b><span>${a.avgTen!=null?"Ø Anspannung":"häufigstes Gefühl"}</span></div></div>`;
+  let h=`<button class="sesbtn" id="sesOpen"><span><b>Für meine nächste Stunde</b><span>Die Woche auf einen Blick – zum Zeigen in der Therapie</span></span><span aria-hidden="true">›</span></button><div class="kpis"><div class="kpi"><b>${a.n}</b><span>Einträge</span></div><div class="kpi"><b>${a.n?fmt1(a.avg):"–"}</b><span>Ø Intensität</span></div><div class="kpi"><b>${a.avgTen!=null?fmt1(a.avgTen):a.emo[0]?esc(a.emo[0].label.split(" ").pop()):"–"}</b><span>${a.avgTen!=null?"Ø Anspannung":"häufigstes Gefühl"}</span></div></div>`;
   // Zeitleiste
   const axis=[6,12,18,24];
   h+=`<div class="card"><h3>Wann tauchten welche Gefühle auf?</h3><div class="tl">`;
@@ -1694,7 +1766,7 @@ function drawWeek(){
   {const ks=[...Array(7)].map((_,i)=>dLocal(addDays(wk,i)));if(ks.some(k=>hasDay(days[k]))){
     h+=fold(`<div class="card"><h3>Tagesform dieser Woche</h3><div class="tf"><span></span><span>Schlaf</span><span>Energie</span><span>Druck</span><span>Regulation</span>${ks.map(k=>{const d=days[k]||{},dd=parseDay(k);return`<button class="tfd" data-day="${k}">${WD[dd.getDay()].slice(0,2)}</button><span>${d.sleep!=null?SLEEP[d.sleep]:"–"}</span><span>${enAvg(d)!=null?`${enMini(d)} <span class="small">${enDrop(d)!=null?(enDrop(d)>0?"−":"+")+Math.abs(enDrop(d)):""}</span>`:"–"}</span><span>${mini(d.stress,"#e07b39")}</span><span>${mini(d.reg,"#3a7a96")}</span>`}).join("")}</div><p class="mute small" style="margin:10px 0 0">Energie: morgens, mittags, abends. Die Zahl zeigt, wie viel sie bis abends gefallen ist. Tippe auf einen Tag, um seinen Check nachzutragen.</p></div>`)}
   }
-  $("#week").innerHTML=h;
+  $("#week").innerHTML=h;const so=$("#sesOpen");if(so)so.onclick=sesSheet;
 }
 $("#wPrev").onclick=()=>{wk=addDays(wk,-7);drawWeek()};
 $("#wNext").onclick=()=>{if(addDays(wk,7)<=new Date()){wk=addDays(wk,7);drawWeek()}};
