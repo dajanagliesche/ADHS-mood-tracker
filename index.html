@@ -701,7 +701,7 @@ html.still .wcard{animation:none}
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Zeit &amp; Struktur</h3><span class="small mute" id="zInfo"></span></div>
-    <div class="ztiles"><button class="ztile" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button><button class="ztile" data-tool="plan"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Tagesplan</b><span>den Tag einteilen</span></button><button class="ztile" data-tool="todo"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do A·B·C</b><span>Wichtiges zuerst</span></button><button class="ztile" data-tool="log"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span><b>Mein Tag</b><span>wo bleibt meine Zeit?</span></button></div>
+    <div class="ztiles"><button class="ztile" data-tool="zf"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg></span><b>Zeitfresser</b><span>erkennen &amp; abbauen</span></button><button class="ztile" data-tool="todo"><span class="zic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg></span><b>To-do A·B·C</b><span>Wichtiges zuerst</span></button></div>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0 0 12px">Fokus &amp; Anfangen</h3><span class="small mute" id="fkInfo"></span></div>
@@ -767,7 +767,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · a</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · b</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1110,38 +1110,6 @@ function todoDraw(){const L=$("#tdList");if(!L)return;
   L.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{tools.todo=tools.todo.filter(y=>y.id!==b.dataset.tx);saveTools();todoDraw()});
   const cl=$("#tdClean");if(cl)cl.onclick=()=>{tools.todo=tools.todo.filter(y=>!y.done);saveTools();todoDraw()};
   $("#tdAdd").onclick=()=>{const t=$("#tdT").value.trim();if(!t)return;tools.todo.push({id:uid(),t,p:tdP,done:false,ts:new Date().toISOString()});saveTools();$("#tdT").value="";todoDraw();$("#tdT").focus()}}
-/* Tagesplan */
-let tpDay=null;
-function planSheet(){tpDay=tpDay||dLocal(new Date());openSheet(zHead("Tagesplan","Im Halbstunden-Takt. Nicht jede Zeile muss voll sein. Essen mitplanen.")+`<div id="tpNav"></div><div id="tpA"></div><div class="tpl" id="tpList"></div>`);zBindClose();planDraw()}
-function planDraw(){const L=$("#tpList");if(!L)return;const P=tools.plan[tpDay]||{},now=new Date(),isT=tpDay===dLocal(now),nm=now.getHours()*60+now.getMinutes();
-  $("#tpNav").innerHTML=dayNav(tpDay);$("#tpNav").querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{tpDay=dLocal(addDays(parseDay(tpDay),+b.dataset.dn));planDraw()});
-  const A=tools.todo.filter(x=>!x.done&&x.p==="A");$("#tpA").innerHTML=A.length?`<div class="tpa"><span>A-Aufgaben einplanen: erst Zeile antippen, dann Aufgabe.</span><div class="chips">${A.map(x=>`<button type="button" class="chip" data-ta="${esc(x.id)}">${esc(x.t)}</button>`).join("")}</div></div>`:"";
-  let h="";for(let m=7*60;m<=21*60+30;m+=30){const k=`${pad(Math.floor(m/60))}:${pad(m%60)}`,v=P[k]||"",cur=isT&&nm>=m&&nm<m+30;
-    h+=`<label class="tps${v?" on":""}${cur?" now":""}${m%60?" half":""}"><span class="tt">${m%60?"":k}</span><input type="text" data-s="${k}" value="${esc(v)}" placeholder="${m%60?"":"+"}" aria-label="${k} Uhr"></label>`}
-  L.innerHTML=h;let lastIn=null;
-  L.querySelectorAll("input[data-s]").forEach(i=>{i.addEventListener("focus",()=>{lastIn=i});i.addEventListener("change",()=>{const P2=tools.plan[tpDay]=tools.plan[tpDay]||{},v=i.value.trim();if(v)P2[i.dataset.s]=v;else delete P2[i.dataset.s];if(!Object.keys(P2).length)delete tools.plan[tpDay];saveTools();i.closest(".tps").classList.toggle("on",!!v)})});
-  $("#tpA").querySelectorAll("[data-ta]").forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const x=tools.todo.find(y=>y.id===b.dataset.ta);const tgt=lastIn||[...L.querySelectorAll("input[data-s]")].find(i=>!i.value);if(x&&tgt){tgt.value=x.t;tgt.dispatchEvent(new Event("change"));toast(`Um ${tgt.dataset.s} eingeplant`)}}});
-  if(isT){const n=L.querySelector(".now");if(n)setTimeout(()=>n.scrollIntoView({block:"center"}),60)}}
-/* Mein Tag (Zeiterfassung) */
-let lgDay=null,lgPart=null;
-function logSheet(){lgDay=lgDay||dLocal(new Date());if(lgPart==null){const h=new Date().getHours();lgPart=h<9?0:h<12?1:h<14?2:h<18?3:4}
-  openSheet(zHead("Mein Tag","Was habe ich gemacht? Mit ungefährer Zeit. Kurz auf die Uhr schauen hilft.")+`<div id="lgNav"></div><div id="lgSum"></div><div id="lgList"></div>
-  <div class="zform"><span class="q" style="margin-top:0">Neue Tätigkeit</span><div class="chips" id="lgParts"></div><input type="text" id="lgT" placeholder="Tätigkeit, z. B. E-Mails beantworten" style="margin-top:10px">
-  <div class="row" style="gap:8px;margin-top:8px"><input type="number" id="lgD" inputmode="numeric" min="1" max="600" placeholder="Dauer (Min.)" style="flex:1 1 120px"><input type="text" id="lgC" list="lgCats" placeholder="Kategorie" style="flex:1 1 140px"></div><datalist id="lgCats"></datalist>
-  <button class="btn pri" id="lgAdd" style="width:100%;margin-top:10px">Hinzufügen</button></div>`);zBindClose();logDraw()}
-function logDraw(){const L=$("#lgList");if(!L)return;const E=tools.log[lgDay]||[];
-  $("#lgNav").innerHTML=dayNav(lgDay);$("#lgNav").querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{lgDay=dLocal(addDays(parseDay(lgDay),+b.dataset.dn));logDraw()});
-  const cats=[...new Set(Object.values(tools.log).flat().map(x=>x.c).filter(Boolean))];$("#lgCats").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
-  const CC=["#1fb8dc","#3a86e6","#7a72d8","#e07b39","#d9a23a","#56a98d","#c4677e","#8e94b8"],ci=c=>CC[Math.max(0,cats.indexOf(c))%CC.length];
-  const sum={};E.forEach(x=>{if(x.d)sum[x.c||"Ohne Kategorie"]=(sum[x.c||"Ohne Kategorie"]||0)+x.d});const tot=Object.values(sum).reduce((a,b)=>a+b,0);
-  const hm=m=>m>=60?`${Math.floor(m/60)} h ${m%60?m%60+" min":""}`.trim():`${m} min`;
-  $("#lgSum").innerHTML=tot?`<div class="lgsum"><div class="row" style="justify-content:space-between"><b>Erfasst</b><span>${hm(tot)}</span></div><div class="stack-bar" style="margin-top:8px">${Object.entries(sum).map(([c,m])=>`<span style="width:${m/tot*100}%;background:${c==="Ohne Kategorie"?"#c9cde3":ci(c)}"></span>`).join("")}</div><div class="legend">${Object.entries(sum).sort((a,b)=>b[1]-a[1]).map(([c,m])=>`<span><i style="background:${c==="Ohne Kategorie"?"#c9cde3":ci(c)}"></i>${esc(c)} ${hm(m)}</span>`).join("")}</div></div>`:"";
-  L.innerHTML=E.length?DAYPARTS.map((p,pi)=>{const it=E.filter(x=>x.p===pi);return it.length?`<div class="lgp"><span class="zgl">${p}</span>${it.map(x=>`<div class="lgi"><span class="lgdot" style="background:${x.c?ci(x.c):"#c9cde3"}"></span><span class="lgt">${esc(x.t)}${x.c?`<small>${esc(x.c)}</small>`:""}</span><span class="lgm">${x.d?hm(x.d):""}</span><button class="tdx" data-lx="${esc(x.id)}" aria-label="löschen">×</button></div>`).join("")}</div>`:""}).join(""):`<p class="mute small zempty">Für diesen Tag ist noch nichts notiert.</p>`;
-  L.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{tools.log[lgDay]=(tools.log[lgDay]||[]).filter(y=>y.id!==b.dataset.lx);if(!tools.log[lgDay].length)delete tools.log[lgDay];saveTools();logDraw()});
-  $("#lgParts").innerHTML=DAYPARTS.map((p,i)=>`<button type="button" class="chip" data-lp="${i}" aria-pressed="${i===lgPart}">${p}</button>`).join("");
-  $("#lgParts").querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{lgPart=+b.dataset.lp;logDraw()});
-  $("#lgAdd").onclick=()=>{const t=$("#lgT").value.trim();if(!t)return toast("Bitte eine Tätigkeit eintragen");const d=Math.max(0,Math.min(600,parseInt($("#lgD").value,10)||0));
-    (tools.log[lgDay]=tools.log[lgDay]||[]).push({id:uid(),p:lgPart,t,d:d||null,c:$("#lgC").value.trim()});saveTools();$("#lgT").value="";$("#lgD").value="";logDraw()}}
 
 
 /* ---------- Tension Check ---------- */
@@ -1354,10 +1322,10 @@ function fkLoop(){if(fkInt)return;fkInt=setInterval(()=>{if(RUN.ft.endAt&&ftRem(
 if(RUN.ft.endAt)fkLoop();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RUN.ft.endAt){fkLoop();if(RUN.ft.endAt&&ftRem()<=0){fkFinish();fkDraw()}}});
 function drawFokusInfo(){const el=$("#fkInfo");if(el){const o=tools.dump.filter(x=>!x.b).length;el.textContent=o?`${o} Gedanke${o>1?"n":""} zum Sortieren`:""}fkDraw()}
-function openTool(t){({zf:zfSheet,todo:todoSheet,plan:planSheet,log:logSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet,tension:()=>tensionSheet(0),tensionHist:()=>{tensionSheet(0);TN.step=3;tnDraw()},letbe:()=>letbeSheet(null)})[t]?.()}
+function openTool(t){({zf:zfSheet,todo:todoSheet,dump:dumpSheet,steps:stepsSheet,focus:focusSheet,tension:()=>tensionSheet(0),tensionHist:()=>{tensionSheet(0);TN.step=3;tnDraw()},letbe:()=>letbeSheet(null)})[t]?.()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){e.preventDefault();openTool(b.dataset.tool)}});
-function drawZeitInfo(){const el=$("#zInfo");if(!el)return;const o=tools.todo.filter(x=>!x.done).length,p=Object.keys(tools.plan[dLocal(new Date())]||{}).length;
-  el.textContent=[o?`${o} offene Aufgabe${o>1?"n":""}`:"",p?`heute ${p} Zeile${p>1?"n":""} geplant`:""].filter(Boolean).join(" · ")}
+function drawZeitInfo(){const el=$("#zInfo");if(!el)return;const o=tools.todo.filter(x=>!x.done).length;
+  el.textContent=o?`${o} offene Aufgabe${o>1?"n":""}`:""}
 $("#tGrat").onclick=()=>gratSheet();
 $("#stopBig").onclick=stopFlow;$("#calmStop").onclick=stopFlow;
 $("#tBreathe").onclick=breathe;$("#tSense").onclick=senses;$("#tAdd").onclick=()=>cardEdit(null);
@@ -1452,8 +1420,8 @@ const WTABS=[
  {id:"zeit",n:"Zeit & Struktur",sub:"Zeitfresser · Wichtiges zuerst · Tagesplan",items:[
   {id:"zfwiss",q:"Zeitfresser erkennen",html:()=>`<p>Zeitfresser sind Momente, in denen Zeit <b>ungewollt</b> verloren geht. Typische Bereiche:</p><div class="zcats">${ZFCATS.map((c,i)=>`<span style="--c:${ZFC[i]}">${c}</span>`).join("")}</div><p>Für die wichtigsten Zeitfresser je eine <b>Gegenmaßnahme</b> finden und sie eine Woche lang so oft wie möglich ausprobieren.</p><div class="zpair demo"><span class="zf">Zeitfresser</span><span class="zarr">→</span><span class="zg">Meine Gegenmaßnahme</span></div><button class="btn pri zopen" data-tool="zf">Meine Zeitfresser öffnen</button><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
   {id:"zabc",q:"Wichtiges zuerst",html:()=>`<p>Jede Aufgabe bekommt einen Buchstaben, je nachdem, wie wichtig sie ist.</p><div class="zabcv"><div style="--c:#1fb8dc"><b>A</b><span>zuerst</span></div><div style="--c:#3a86e6"><b>B</b><span>danach</span></div><div style="--c:#7a72d8"><b>C</b><span>zuletzt</span></div></div><p>Erledigtes durchstreichen. So siehst du, wie die Liste kürzer wird.</p><button class="btn pri zopen" data-tool="todo">To-do-Liste öffnen</button><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
-  {id:"zplan",q:"Den Tag planen",html:()=>`<div class="zmini">${[["8:00","Frühstück"],["8:30",""],["9:00","Aufgabe A"],["9:30","Aufgabe A"],["10:00",""],["12:30","Mittagessen"]].map(([t,x])=>`<div class="${x?"on":""}"><span>${t}</span><i>${x}</i></div>`).join("")}</div><ul class="help"><li>Im Halbstunden-Takt planen. Nicht jede Zeile muss voll sein.</li><li>Aufgaben von der To-do-Liste direkt einplanen.</li><li>Alltägliches mitplanen, zum Beispiel Essen.</li></ul><button class="btn pri zopen" data-tool="plan">Tagesplan öffnen</button><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
-  {id:"zlog",q:"Wo bleibt meine Zeit?",html:()=>`<p>Einen Tag lang aufschreiben, was du tust, mit ungefährer Zeit. Kurz auf die Uhr schauen hilft, denn Schätzen allein ist oft zu ungenau.</p><ul class="help"><li>Kurze, ähnliche Dinge als Block zusammenfassen, z.&nbsp;B. mehrere Telefonate.</li><li>Geht es nicht genau, reicht auch eine Liste nach Tageszeit.</li><li>Danach jedem Eintrag eine Kategorie geben.</li></ul><button class="btn pri zopen" data-tool="log">Mein Tag öffnen</button><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`}]},
+  {id:"zplan",q:"Den Tag planen",html:()=>`<div class="zmini">${[["8:00","Frühstück"],["8:30",""],["9:00","Aufgabe A"],["9:30","Aufgabe A"],["10:00",""],["12:30","Mittagessen"]].map(([t,x])=>`<div class="${x?"on":""}"><span>${t}</span><i>${x}</i></div>`).join("")}</div><ul class="help"><li>Im Halbstunden-Takt planen. Nicht jede Zeile muss voll sein.</li><li>Aufgaben von der To-do-Liste direkt einplanen.</li><li>Alltägliches mitplanen, zum Beispiel Essen.</li></ul><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
+  {id:"zlog",q:"Wo bleibt meine Zeit?",html:()=>`<p>Einen Tag lang aufschreiben, was du tust, mit ungefährer Zeit. Kurz auf die Uhr schauen hilft, denn Schätzen allein ist oft zu ungenau.</p><ul class="help"><li>Kurze, ähnliche Dinge als Block zusammenfassen, z.&nbsp;B. mehrere Telefonate.</li><li>Geht es nicht genau, reicht auch eine Liste nach Tageszeit.</li><li>Danach jedem Eintrag eine Kategorie geben.</li></ul><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`}]},
  {id:"saetze",n:"Meine Sätze",sub:"Acht Sätze für mich",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
 let wTab=null;
 function synBind(el){
