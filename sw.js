@@ -1,7 +1,7 @@
 /* Gefühlstagebuch – Service Worker
    Speichert nur die App-Dateien (Code, Logo, Schriften) für den Offline-Start.
    Deine Einträge liegen im Gerätespeicher der App und werden hier weder gelesen noch verschickt. */
-const VERSION = "gt-2026-12-22b";
+const VERSION = "gt-2026-12-22d";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
