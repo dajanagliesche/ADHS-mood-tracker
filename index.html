@@ -432,6 +432,17 @@ details.sub>summary::-webkit-details-marker{display:none}details.sub>summary::af
 .wdots{display:flex;gap:7px;justify-content:center;margin:18px 0 12px}.wdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:width .25s}.wdots i.on{background:#1fc6e4;width:22px;border-radius:4px}
 .wnav{display:flex;gap:10px;margin-bottom:8px}.wnav .btn{flex:1;min-height:52px;border-radius:16px}.wnav .btn:disabled{opacity:.4}
 html.still .wcard{animation:none}
+/* Mitte & Loslassen */
+.mk{color:var(--mute);font-weight:400;font-size:.85em;margin-left:1px}
+.msvg{display:block;width:100%;height:auto;margin:0 0 10px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px;text-align:center}.m3 b{display:block;font-size:13px;color:var(--c);line-height:1.2}.m3 span{display:block;font-size:12px;color:var(--mute);line-height:1.3;margin-top:3px}
+.mkey{padding:12px 14px;border-radius:16px;background:#fff6e8;border:1px solid #f3d6a4;text-align:center;font-size:15px;margin:0 0 12px}.mkey b{display:block;margin-top:2px}.mkey small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.mbox{padding:12px 14px;border-radius:16px;background:var(--bg);border-left:4px solid var(--c);margin:0 0 10px}.mbox h4{margin:0 0 6px;font-size:15.5px;color:var(--c)}.mbox h4 small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:1px}.mbox ul{margin:0;padding-left:18px;font-size:14.5px}.mbox li{margin:3px 0}.mbox p{margin:8px 0 0;font-size:14px}.mbox p b{color:var(--c)}
+.mquote{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.2;font-weight:600;text-align:center;color:#2a5fa8;margin:16px 4px 4px}.mquote small{display:block;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.mfill{margin:4px 0 6px}.mfill label{display:block;font-size:13px;font-weight:700;color:var(--c);margin:10px 0 4px}.mfill textarea,.mfill input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card);color:var(--ink);resize:vertical}
+.mfill textarea{min-height:46px}.mfill .mhint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.mhand{display:flex;align-items:center;gap:10px;background:#e6f6fb;border-radius:18px;padding:10px 14px 10px 6px;margin:0 0 10px}.mhand>div:first-child{flex:0 0 46%}.mhand .msvg{margin:0}.mhand p{margin:0 0 6px;font-size:13.5px;line-height:1.35}.mhand p:last-child{margin:0}.mhand .m0{color:var(--mute)}.mhand .m1{color:#1fa6c9;font-weight:700}
+.mh3{font-size:16px;margin:16px 0 8px;color:var(--c)}
 .wbar{width:4px;align-self:stretch;border-radius:3px;flex:none;margin:2px 4px 2px 0}
 
 /* Zeit & Struktur */
@@ -777,7 +788,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 20.12.2026 · d</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 22.12.2026 · a</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1444,6 +1455,60 @@ const BRAIN=`<svg id="brain" class="bx" viewBox="0 0 360 270" role="img" aria-la
 <g id="xOut" class="out"><rect x="20" y="236" width="82" height="26" rx="13"/><text x="61" y="253" text-anchor="middle">Reaktion</text></g>
 <g id="bxDots"></g>
 </svg>`;
+const MC={mid:"#1fa6c9",hi:"#e07b39",lo:"#5a5fd0",old:"#8a93a6"};
+const mk='<span class="mk">*</span>';
+const MSRC='<p class="zsrc">Eigene Karte nach der Therapiestunde vom 22.12. · * von Claude ergänzt</p>';
+function mWave(){const W=340,H=190,T=52,B=138,pts=[];
+  const c=x=>x<120?95:x<150?95-25*(x-120)/30:x<215?70:x<250?70+62*(x-215)/35:132;
+  for(let x=0;x<=W;x+=2){pts.push(`${x},${(c(x)+27*Math.sin(x/17)).toFixed(1)}`)}
+  const d="M"+pts.join(" L");
+  const ln=(id,col)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  return `<svg class="msvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Welle, die in der Mitte schwankt, dann nach oben und nach unten verschoben ist">
+  <defs><clipPath id="mcT"><rect x="0" y="0" width="${W}" height="${T}"/></clipPath><clipPath id="mcM"><rect x="0" y="${T}" width="${W}" height="${B-T}"/></clipPath><clipPath id="mcB"><rect x="0" y="${B}" width="${W}" height="${H-B}"/></clipPath></defs>
+  <rect x="0" y="0" width="${W}" height="${T}" rx="12" fill="#fdeee3"/><rect x="0" y="${T}" width="${W}" height="${B-T}" fill="#e6f6fb"/><rect x="0" y="${B}" width="${W}" height="${H-B}" rx="12" fill="#ebebfa"/>
+  <line x1="0" x2="${W}" y1="${T}" y2="${T}" stroke="#9fcfdf" stroke-dasharray="4 4"/><line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="#9fcfdf" stroke-dasharray="4 4"/>
+  <text x="8" y="15" font-size="10.5" font-weight="700" fill="${MC.hi}">ZU HOCH <tspan font-weight="400">aufgedreht, drüber</tspan></text>
+  <text x="8" y="${T+14}" font-size="10.5" font-weight="700" fill="${MC.mid}">MEINE MITTE</text>
+  <text x="8" y="${H-7}" font-size="10.5" font-weight="700" fill="${MC.lo}">ZU TIEF <tspan font-weight="400">gedrückt, nichts geht mehr</tspan></text>
+  ${ln("mcT",MC.hi)}${ln("mcM",MC.mid)}${ln("mcB",MC.lo)}</svg>`}
+function mBall(x,y,r,col,t){const L=t.split("|");return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`+L.map((l,i)=>`<text x="${x}" y="${y+3+(i-(L.length-1)/2)*8.5}" font-size="7.6" font-weight="700" fill="#fff" text-anchor="middle">${l}</text>`).join("")}
+function mKorb(){const bk=x=>`<path d="M${x} 92 L${x+16} 176 L${x+134} 176 L${x+150} 92" fill="none" stroke="#221f45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ar=(x1,y1,x2,y2,col)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.6" marker-end="url(#ma${col.slice(1)})"/>`;
+  const mrk=col=>`<marker id="ma${col.slice(1)}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+  return `<svg class="msvg" viewBox="0 0 340 186" style="margin-bottom:4px" role="img" aria-label="Links ein überlaufender Korb mit vielen Bällen, rechts ein leererer Korb">
+  <defs>${mrk(MC.mid)}${mrk(MC.hi)}${mrk(MC.old)}</defs>
+  <text x="80" y="11" font-size="11" font-weight="700" fill="${MC.hi}" text-anchor="middle">Voll: Es läuft über</text>
+  <text x="262" y="11" font-size="11" font-weight="700" fill="${MC.mid}" text-anchor="middle">Leerer: wieder Platz</text>
+  ${bk(5)}${mBall(42,152,19,MC.old,"Altes")}${mBall(83,154,19,MC.hi,"Gefühl")}${mBall(124,148,19,MC.hi,"Gefühl")}
+  ${mBall(31,114,19,MC.mid,"Projekt")}${mBall(71,118,19,MC.lo,"Was wäre|wenn?")}${mBall(116,108,19,MC.lo,"Sorge")}
+  ${mBall(52,79,19,MC.mid,"Projekt")}${mBall(94,74,19,MC.old,"Altes")}${mBall(74,40,19,MC.mid,"noch ein|Projekt")}
+  <text x="150" y="30" font-size="9" font-weight="700" fill="${MC.mid}" text-anchor="middle">und noch eins</text>${ar(140,36,102,48,MC.mid)}
+  ${bk(187)}${mBall(242,156,19,MC.mid,"Projekt")}${mBall(284,156,19,MC.hi,"Gefühl")}
+  ${ar(218,124,204,50,MC.mid)}${ar(262,124,262,50,MC.hi)}${ar(306,124,320,50,MC.old)}
+</svg>`}
+function mUnruhe(){const pts=[];for(let x=0;x<=320;x+=4){const y=150-118*Math.exp(-Math.pow((x-120)/52,2));pts.push(`${x+10},${y.toFixed(1)}`)}
+  return `<svg class="msvg" viewBox="0 0 340 196" role="img" aria-label="Unruhe als Welle: sie steigt, erreicht einen Höhepunkt und fällt wieder">
+  <path d="M${pts.join(" L")} L330,152 L10,152 Z" fill="#e6f6fb"/><path d="M${pts.join(" L")}" fill="none" stroke="${MC.mid}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="130" cy="32" r="6" fill="${MC.hi}"/><line x1="136" y1="32" x2="172" y2="34" stroke="${MC.hi}" stroke-width="1.5"/>
+  <text x="176" y="30" font-size="10.5" font-weight="700" fill="${MC.hi}">Hier will ich ein neues</text><text x="176" y="43" font-size="10.5" font-weight="700" fill="${MC.hi}">Projekt starten.</text><text x="176" y="58" font-size="10.5" fill="${MC.hi}">Genau hier kurz nichts tun.</text>
+  <text x="4" y="172" font-size="11" font-weight="700" fill="${MC.mid}">1. Merken</text><text x="4" y="186" font-size="9.5" fill="#6a6e96">„Da ist Unruhe.“</text>
+  <text x="170" y="172" font-size="11" font-weight="700" fill="${MC.mid}" text-anchor="middle">2. Bleiben</text><text x="170" y="186" font-size="9.5" fill="#6a6e96" text-anchor="middle">3 Min., Füße spüren, ausatmen</text>
+  <text x="336" y="172" font-size="11" font-weight="700" fill="${MC.mid}" text-anchor="end">3. Entscheiden</text><text x="336" y="186" font-size="9.5" fill="#6a6e96" text-anchor="end">erst, wenn es ruhiger ist</text></svg>`}
+const mStone=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 6 L-12 -8 L-2 -16 L10 -12 L15 2 L8 12 L-6 13 Z" fill="#9aa1b4"/><path d="M-2 -16 L10 -12 L15 2 L3 -1 Z" fill="#c9cede"/><path d="M-14 6 L-6 13 L8 12 L3 -1 Z" fill="#767d93"/></g>`;
+function mHand(){return `<svg class="msvg" viewBox="20 20 170 100" role="img" aria-label="Eine geöffnete Hand, auf der ein Stein liegt">
+    <path d="M40 104 C36 90 40 80 52 76 L74 70 C82 56 92 44 100 40 C108 36 112 44 106 52 C100 60 96 66 98 72 L150 66 C164 64 168 76 156 78 L120 82 L166 84 C178 86 176 98 162 98 L116 100 C92 104 66 108 40 104 Z" fill="#f6d5b5" stroke="#e7b48a" stroke-width="2" stroke-linejoin="round"/>
+  ${mStone(124,58,1.6)}
+</svg>`}
+function mTree(){const tree=(x,s)=>`<g transform="translate(${x} 150) scale(${s})"><rect x="-6" y="-34" width="12" height="34" fill="#8a6a58"/><circle cx="0" cy="-58" r="26" fill="#3a9fb8"/><circle cx="-18" cy="-44" r="18" fill="#3a9fb8"/><circle cx="18" cy="-44" r="18" fill="#3a9fb8"/><circle cx="0" cy="-82" r="16" fill="#3a9fb8"/></g>`;
+  return `<svg class="msvg" viewBox="0 0 340 186" role="img" aria-label="Ein Keimling, ein kleiner Baum und ein großer Baum, daneben jeweils der gleich große Stein">
+  <rect x="0" y="0" width="340" height="186" rx="18" fill="#fdf1e8"/><line x1="16" x2="324" y1="150" y2="150" stroke="#e8c3a8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 150 a10 9 0 0 1 20 0 z" fill="#8a6a58"/><path d="M54 141 V120" stroke="#3aa6a0" stroke-width="3"/><path d="M54 124 C46 116 38 118 36 121 C42 127 50 127 54 124 Z M54 122 C62 114 70 116 72 119 C66 125 58 125 54 122 Z" fill="#5cc2bb"/>${mStone(80,141,.75)}
+  ${tree(150,.85)}${mStone(186,141,.75)}
+  ${tree(262,1.55)}${mStone(304,141,.75)}
+  <text x="62" y="172" font-size="10.5" fill="#8a6a58" text-anchor="middle">früher</text><text x="160" y="172" font-size="10.5" fill="#8a6a58" text-anchor="middle">mit der Zeit</text><text x="272" y="172" font-size="10.5" fill="#8a6a58" text-anchor="middle">später</text></svg>`}
+function mFill(el){if(!tools.korb||typeof tools.korb!=="object")tools.korb={};if(!tools.ruhig||typeof tools.ruhig!=="object")tools.ruhig={};
+  el.querySelectorAll("[data-korb]").forEach(t=>{t.value=tools.korb[t.dataset.korb]||"";t.oninput=()=>{const v=t.value.slice(0,1000);if(v.trim())tools.korb[t.dataset.korb]=v;else delete tools.korb[t.dataset.korb];saveTools()}});
+  const r=el.querySelector("#mRuhig");if(r){const k=dLocal(weekStart(new Date()));r.value=tools.ruhig[k]||"";r.oninput=()=>{const v=r.value.slice(0,200);if(v.trim())tools.ruhig[k]=v;else delete tools.ruhig[k];saveTools()}}}
 const WTABS=[
  {id:"hirn",n:"Mein ADHS-Gehirn",sub:"Dopamin · Noradrenalin · Synapse · Reiz",items:[
   {id:"synapse",q:"Was ist an der Synapse anders?",html:()=>`<div class="seg3" id="synMode"><button type="button" data-m="typ" aria-pressed="true">Typisch</button><button type="button" data-m="adhs" aria-pressed="false">Mit ADHS</button><button type="button" data-m="med" aria-pressed="false">Mit Medikament</button></div><canvas id="syn" class="syn" height="240"></canvas><div class="smeter"><span>Signal kommt an</span><div><i id="synFill"></i></div><b id="synLvl">–</b></div><div class="slegend"><span><i style="background:#e8a33d"></i>Botenstoff</span><span><i style="background:#8a99a6;border-radius:3px"></i>Rückholpumpe</span><span><i style="background:#56a98d"></i>Empfänger</span></div><p class="wp" id="synCap"></p><p class="small mute" style="margin:0">Vereinfachtes Modell. Die Forschung zeigt bei ADHS eine veränderte Regulation von Dopamin und Noradrenalin, nicht einfach „zu wenig“.</p>`,bind:el=>synBind(el)},
@@ -1477,6 +1542,28 @@ const WTABS=[
   {id:"zabc",q:"Wichtiges zuerst",html:()=>`<p>Jede Aufgabe bekommt einen Buchstaben, je nachdem, wie wichtig sie ist.</p><div class="zabcv"><div style="--c:#1fb8dc"><b>A</b><span>zuerst</span></div><div style="--c:#3a86e6"><b>B</b><span>danach</span></div><div style="--c:#7a72d8"><b>C</b><span>zuletzt</span></div></div><p>Erledigtes durchstreichen. So siehst du, wie die Liste kürzer wird.</p><button class="btn pri zopen" data-tool="todo">To-do-Liste öffnen</button><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
   {id:"zplan",q:"Den Tag planen",html:()=>`<div class="zmini">${[["8:00","Frühstück"],["8:30",""],["9:00","Aufgabe A"],["9:30","Aufgabe A"],["10:00",""],["12:30","Mittagessen"]].map(([t,x])=>`<div class="${x?"on":""}"><span>${t}</span><i>${x}</i></div>`).join("")}</div><ul class="help"><li>Im Halbstunden-Takt planen. Nicht jede Zeile muss voll sein.</li><li>Aufgaben von der To-do-Liste direkt einplanen.</li><li>Alltägliches mitplanen, zum Beispiel Essen.</li></ul><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`},
   {id:"zlog",q:"Wo bleibt meine Zeit?",html:()=>`<p>Einen Tag lang aufschreiben, was du tust, mit ungefährer Zeit. Kurz auf die Uhr schauen hilft, denn Schätzen allein ist oft zu ungenau.</p><ul class="help"><li>Kurze, ähnliche Dinge als Block zusammenfassen, z.&nbsp;B. mehrere Telefonate.</li><li>Geht es nicht genau, reicht auch eine Liste nach Tageszeit.</li><li>Danach jedem Eintrag eine Kategorie geben.</li></ul><p class="zsrc">Aus den Therapie-Arbeitsblättern</p>`}]},
+ {id:"mitte",n:"Mitte & Loslassen",sub:"Meine Mitte · Mein Korb · Loslassen",items:[
+  {id:"mitte",q:"In meiner Mitte bleiben",html:()=>`<p class="wp">Warum mich dasselbe mal kaltlässt und mal umhaut.</p>${mWave()}<div class="m3"><div style="--c:${MC.mid}"><b>Start in der Mitte</b><span>Ich schwanke, aber ich bleibe drin.</span></div><div style="--c:${MC.hi}"><b>Start weit oben</b><span>Eine Kleinigkeit reicht und ich bin drüber.</span></div><div style="--c:${MC.lo}"><b>Start weit unten</b><span>Eine Kleinigkeit reicht und ich rutsche ab.</span></div></div>
+   <div class="mkey">Die Schwankung ist überall gleich groß.<b>Entscheidend ist, wo ich gerade stehe.</b></div>
+   <div class="mbox" style="--c:${MC.mid}"><h4>Stress von außen${mk}</h4><ul><li>volle Tage, zu wenig Pausen</li><li>Konflikte, Anspannung anderer</li><li>Termine und Anfragen</li></ul><p><b>Hilft:</b> Pause einplanen, Nein sagen, kurz rausgehen${mk}</p></div>
+   <div class="mbox" style="--c:${MC.hi}"><h4>Stress von innen</h4><ul><li>„Was könnte alles passieren?“</li><li>aus Angst alles kontrollieren wollen</li><li>Gefühle mit Projekten zudecken</li></ul><p><b>Hilft:</b> fragen „Ist das <u>jetzt</u> dran?“ und das Gefühl kurz da sein lassen${mk}</p></div>
+   <p class="mquote"><small>Satz zum Mitnehmen</small>„Probleme werden gelöst, wenn sie dran sind.“</p>${MSRC}`},
+  {id:"korb",q:"Mein Korb",html:()=>`<p class="wp">Erst leeren, dann (vielleicht) etwas Neues.</p>${mKorb()}<div class="m3"><div style="--c:${MC.mid}"><b>Abarbeiten</b><span>eins nach dem anderen</span></div><div style="--c:${MC.hi}"><b>Fühlen</b><span>statt zudecken</span></div><div style="--c:${MC.old}"><b>Loslassen</b><span>was ich nicht mehr brauche</span></div></div>
+   <div class="mbox" style="--c:${MC.mid}"><h4>Bevor ein neuer Ball reinkommt${mk}</h4><ol style="margin:0;padding-left:20px;font-size:14.5px"><li style="margin:3px 0">Steht das wirklich an, oder will ich gerade <b>etwas nicht fühlen</b>?</li><li style="margin:3px 0">Welcher Ball kommt dafür <b>zuerst raus</b>?</li><li style="margin:3px 0">Hat es Zeit? Dann aufschreiben und <b>morgen</b> noch mal schauen.</li></ol></div>
+   <div class="mkey" style="text-align:left"><b style="margin:0 0 4px">Wenn der Korb mal leer ist</b>Das fühlt sich erst ungewohnt an. Ich muss ihn <b style="display:inline">nicht sofort wieder füllen</b>. Ich darf die Leere aushalten.</div>
+   <div class="mfill"><label style="--c:${MC.mid}" for="mkAb">Das arbeite ich ab:</label><textarea id="mkAb" data-korb="ab" rows="2"></textarea><label style="--c:${MC.hi}" for="mkFu">Das darf ich fühlen:</label><textarea id="mkFu" data-korb="fu" rows="2"></textarea><label style="--c:${MC.old}" for="mkLo">Das lasse ich los:</label><textarea id="mkLo" data-korb="lo" rows="2"></textarea><p class="mhint">Bleibt nur auf diesem Gerät.</p></div>
+   <p class="mquote">„Erst leeren. Dann schauen. Nicht gleich nachfüllen.“${mk}</p>${MSRC}`,bind:mFill},
+  {id:"lkoerper",q:"Loslassen mit dem Körper",html:()=>`<p class="wp">Mal mit Schwung, mal ganz ruhig.</p>
+   <div class="mbox" style="--c:${MC.hi}"><h4>Mit Schwung<small>Kick, Fallen, Vertrauen</small></h4><ul><li>Tuch-Yoga: nach hinten sinken</li><li>Trampolinpark: fallen lassen</li><li>rückwärts ins Wasser fallen${mk}</li><li>Bouldern: Abspringen üben${mk}</li><li>Musik an und ausschütteln${mk}</li></ul><p><b>Gut, wenn</b> ich Energie loswerden muss. Danach etwas Ruhiges.${mk}</p></div>
+   <div class="mbox" style="--c:${MC.lo}"><h4>In Ruhe<small>Ungewohnt, aber es tut mir gut</small></h4><ul><li>Floating oder Salzbecken</li><li>Muskeln anspannen, loslassen (PMR)</li><li>Yin Yoga: lange liegen bleiben${mk}</li><li>langsam gehen, ohne Handy${mk}</li><li>hinlegen, lange ausatmen${mk}</li></ul><p><b>Gut, wenn</b> ich schon drüber bin oder sofort etwas Neues starten will.${mk}</p></div>
+   <div class="mkey"><b style="margin:0">Vertraut heißt nicht, dass mein Körper es gerade braucht.</b><small>Vom Leistungssport kenne ich das Extreme. Manchmal brauche ich genau das Gegenteil.</small></div>
+   <h3 class="mh3" style="--c:${MC.mid}">Innere Unruhe aushalten: Sie ist eine Welle${mk}</h3>${mUnruhe()}
+   <div class="mfill"><label style="--c:${MC.mid}" for="mRuhig">Mein ruhiger Termin diese Woche:</label><input id="mRuhig" type="text" maxlength="200" autocomplete="off"></div>${MSRC}`,bind:mFill},
+  {id:"lbilder",q:"Zwei Bilder vom Loslassen",html:()=>`<p class="wp">Loslassen heißt nicht, alles aufzugeben.</p>
+   <h3 class="mh3" style="--c:${MC.mid}">1. Die Hand öffnen</h3><div class="mhand"><div>${mHand()}</div><div><p class="m0">Nicht: auf den Boden knallen.</p><p class="m1">Sondern: Hand drehen, öffnen.</p><p>Der Stein darf da sein. Ich klammere nicht mehr.</p></div></div><p class="wp" style="text-align:center;color:${MC.mid}">Ich gebe die Kontrolle ab, aber <b>nicht alles auf</b>.</p>
+   <h3 class="mh3" style="--c:${MC.hi}">2. Der Stein bleibt gleich, ich wachse</h3>${mTree()}<p class="wp" style="text-align:center;color:${MC.hi}">Manches lege ich nicht ab, weil es zu mir gehört. Es wird nicht kleiner, aber es <b>zieht mich weniger runter</b>.</p>
+   <div class="mkey" style="text-align:left"><b style="margin:0 0 4px">Stärker werden ist keine Aufgabe${mk}</b>An manchen Tagen ist der Stein wieder schwer. Das ist kein Rückschritt. Dann darf mir jemand tragen helfen.</div>
+   <p class="zsrc">Bilder von meiner Freundin und aus dem Alltag, nicht aus der Therapiestunde · * von Claude ergänzt</p>`}]},
  {id:"saetze",n:"Meine Sätze",sub:"Acht Sätze für mich",items:[{id:"saetze",q:"Meine Sätze",flat:1,html:()=>wqs(SAETZE)}]}];
 let wTab=null;
 function synBind(el){
@@ -1550,13 +1637,13 @@ function brainBind(el){
   el.querySelectorAll("#brMode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run++;reset();el.querySelectorAll("#brMode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
   el.querySelector("#brPlay").onclick=play;reset();
 }
-const WTITLE={zfwiss:"Zeitfresser erkennen",zabc:"Wichtiges zuerst",zplan:"Den Tag planen",zlog:"Wo bleibt meine Zeit?",synapse:"Die Synapse",reiz:"Reiz und Reaktion",botenstoffe:"Dopamin & Noradrenalin",impulse:"Der schnelle Impuls",zeit:"Zeit gewinnen",drang:"Starker Drang",emo:"Wenn es emotional wird",zwiebel:"Die Gefühlszwiebel",akzeptanz:"Gefühle annehmen",denk:"Sich das Leben schwer denken",sgfv:"Situation sortieren",anteile:"Innere Anteile",reihe:"Meine eigene Sicht",bus:"Der Bus",druck:"Druck rausnehmen",needs:"Basic Needs",trigger:"Meine Trigger",abc:"ABC Gesund",saetze:"Meine Sätze"};
+const WTITLE={zfwiss:"Zeitfresser erkennen",zabc:"Wichtiges zuerst",zplan:"Den Tag planen",zlog:"Wo bleibt meine Zeit?",synapse:"Die Synapse",reiz:"Reiz und Reaktion",botenstoffe:"Dopamin & Noradrenalin",impulse:"Der schnelle Impuls",zeit:"Zeit gewinnen",drang:"Starker Drang",emo:"Wenn es emotional wird",zwiebel:"Die Gefühlszwiebel",akzeptanz:"Gefühle annehmen",denk:"Sich das Leben schwer denken",sgfv:"Situation sortieren",anteile:"Innere Anteile",reihe:"Meine eigene Sicht",bus:"Der Bus",druck:"Druck rausnehmen",needs:"Basic Needs",trigger:"Meine Trigger",abc:"ABC Gesund",saetze:"Meine Sätze",mitte:"In meiner Mitte bleiben",korb:"Mein Korb",lkoerper:"Loslassen mit dem Körper",lbilder:"Zwei Bilder vom Loslassen"};
 const WICON={hirn:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 5 3 3 0 0 0 5 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 5 3 3 0 0 1-5 1"/>',imp:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',gef:'<path d="M3 12c3-6 6 6 9 0s6 6 9 0"/>',ged:'<path d="M4 5h16v10H9l-5 4z"/>',ich:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',vor:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',saetze:'<path d="M6 4h12v16l-6-4-6 4z"/>'};
-let wIdx=0;const WBAR=["#5a5fd0","#4c6fdc","#3a86e6","#2f9be4","#22b0e2","#1fc0e0","#2bcbe4","#3fd2e8"];
+let wIdx=0;const WBAR=["#5a5fd0","#4c6fdc","#3a86e6","#2f9be4","#22b0e2","#1fc0e0","#2bcbe4","#3fd2e8","#5ad8ec"];
 function drawWissen(openId){const box=$("#wBox");
   if(openId){const T=WTABS.find(t=>t.items.some(i=>i.id===openId));if(T){wTab=T.id;wIdx=T.items.findIndex(i=>i.id===openId)}}
   const T=WTABS.find(t=>t.id===wTab);
-  if(!T){box.innerHTML=`<div class="wlist">${WTABS.map((t,k)=>`<button class="wrow" data-t="${t.id}"><span class="wbar" aria-hidden="true" style="background:linear-gradient(180deg,${WBAR[k]},${WBAR[Math.min(k+1,7)]})"></span><span class="wtx"><b>${t.n}</b><small>${t.sub}</small></span><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>`;
+  if(!T){box.innerHTML=`<div class="wlist">${WTABS.map((t,k)=>`<button class="wrow" data-t="${t.id}"><span class="wbar" aria-hidden="true" style="background:linear-gradient(180deg,${WBAR[k]},${WBAR[Math.min(k+1,WBAR.length-1)]})"></span><span class="wtx"><b>${t.n}</b><small>${t.sub}</small></span><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>`;
     box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=b.dataset.t;wIdx=0;drawWissen();scrollTo(0,0)});return}
   const n=T.items.length;wIdx=Math.max(0,Math.min(wIdx,n-1));const it=T.items[wIdx];
   box.innerHTML=`<button class="wback" id="wBack">‹ Alle Themen</button>
@@ -1946,6 +2033,7 @@ $("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.
     if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
     if(d.tools&&typeof d.tools==="object"){const ci=new Set(tools.cards.map(x=>x.id)),si=new Set(tools.stops.map(x=>x.ts));for(const c of d.tools.cards||[])if(c&&c.id&&!ci.has(c.id))tools.cards.push({id:c.id,t:String(c.t||""),x:String(c.x||""),ts:c.ts});for(const x of d.tools.stops||[])if(x&&x.ts&&!si.has(x.ts))tools.stops.push(x);
       for(const f of ["zf","todo","dump","steps","tc","tension","letbe"]){if(!Array.isArray(tools[f]))tools[f]=[];const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
+      for(const f of ["korb","ruhig"])if(d.tools[f]&&typeof d.tools[f]==="object"){if(!tools[f]||typeof tools[f]!=="object")tools[f]={};for(const [k,v] of Object.entries(d.tools[f]))if(typeof v==="string"&&!tools[f][k])tools[f][k]=v}
       for(const f of ["plan","log"])if(d.tools[f]&&typeof d.tools[f]==="object")for(const [k,v] of Object.entries(d.tools[f]))if(/^\d{4}-\d\d-\d\d$/.test(k)&&!tools[f][k])tools[f][k]=v;
       saveTools()}
     if(Array.isArray(d.customTrig))for(const t of d.customTrig)if(typeof t==="string"&&!customTrig.includes(t))customTrig.push(t);
