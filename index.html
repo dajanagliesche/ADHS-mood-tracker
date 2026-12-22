@@ -77,7 +77,7 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more>summary::after{content:"+";font-size:22px;line-height:1;color:var(--pri);font-weight:400}
 details.more[open]>summary::after{content:"–"}
 details.more[open]>summary{margin-bottom:12px;border-style:solid;border-color:var(--line)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.4fr) minmax(0,.9fr);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
 @media (max-width:360px){nav a{font-size:9.5px!important;letter-spacing:-.01em}}
 nav a{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:10.5px;font-weight:600}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -710,13 +710,12 @@ html.still .wcard{animation:none}
   </form>
 </section>
 
-<section data-v="woche">
-  <div class="weeknav"><button id="wPrev" aria-label="Vorherige Woche">‹</button><div><b id="wTitle"></b><br><span class="mute small" id="wRange"></span></div><button id="wNext" aria-label="Nächste Woche">›</button></div>
-  <div id="week"></div>
-</section>
-
 <section data-v="auswertung">
   <div class="seltabs chips" id="period"></div>
+  <div id="weekWrap">
+  <div class="weeknav"><button id="wPrev" aria-label="Vorherige Woche">‹</button><div><b id="wTitle"></b><br><span class="mute small" id="wRange"></span></div><button id="wNext" aria-label="Nächste Woche">›</button></div>
+  <div id="week"></div>
+  </div>
   <div id="stats"></div>
 </section>
 
@@ -788,7 +787,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 22.12.2026 · e</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 22.12.2026 · f</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -797,10 +796,9 @@ html.still .wcard{animation:none}
 <div id="splash" hidden role="img" aria-label="Flowly – Your Mind, Your Flow."><canvas id="spR" aria-hidden="true"></canvas><h1 class="spWord"><span style="--i:0;left:36%;top:22%">F</span><span style="--i:1;left:64%;top:33%">L</span><span style="--i:2;left:40%;top:46%">O</span><span style="--i:3;left:60%;top:58%">W</span><span style="--i:4;left:38%;top:70%">L</span><span style="--i:5;left:57%;top:81%">Y</span></h1><p class="spCap">Your Mind, Your Flow.</p><p class="spHint">Tippen, um zurückzukehren</p><div class="spBar"><i></i></div></div>
 <nav id="nav">
   <a href="#liste" data-n="liste"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span style="white-space:nowrap">Mood Tracker</span></a>
-  <a href="#woche" data-n="woche"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Woche</a>
-  <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
   <a href="#auswertung" data-n="auswertung"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Auswertung</a>
-  <a href="#wissen" data-n="wissen"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>Wissen</a>
+  <a href="#neu" data-n="neu" class="plus" aria-label="Neuer Eintrag"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></a>
+  <a href="#wissen" data-n="wissen"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span style="white-space:nowrap">Therapy to go</span></a>
   <a href="#werkzeuge" data-n="werkzeuge"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3M4 13h16"/></svg>Tools</a>
 </nav>
 
@@ -1841,9 +1839,10 @@ $("#wNext").onclick=()=>{if(addDays(wk,7)<=new Date()){wk=addDays(wk,7);drawWeek
 document.addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b)dayCheck(b.dataset.day)});
 const fold=c=>c.replace(/^<div class="card"><h3>([\s\S]*?)<\/h3>([\s\S]*)<\/div>$/,(m,t,b)=>`<details class="more fold"><summary><span>${t}</span></summary><div class="card">${b}</div></details>`);
 /* ---------- Auswertung ---------- */
-const PER=[["30","30 Tage"],["90","90 Tage"],["all","Alles"]];let per="30",statsOpen=false;
+const PER=[["woche","Woche"],["30","30 Tage"],["90","90 Tage"],["all","Alles"]];let per="woche",statsOpen=false;
 function drawStats(){
   $("#period").innerHTML=PER.map(([k,n])=>`<button class="chip" data-p="${k}" aria-pressed="${per===k}">${n}</button>`).join("");
+  $("#weekWrap").style.display=per==="woche"?"":"none";if(per==="woche"){$("#stats").innerHTML="";drawWeek();return}
   const from=per==="all"?new Date(0):addDays(sod(new Date()),-(+per-1));
   const a=analyse(inRange(from,addDays(sod(new Date()),1)));
   if(!a.n){$("#stats").innerHTML=`<div class="card empty"><p class="mute">Für diesen Zeitraum gibt es noch keine Einträge.</p></div>`;return}
@@ -2071,10 +2070,10 @@ function loadDemo(){
 $("#demoBtn").onclick=async()=>{if(entries.some(e=>e.demo)){entries=entries.filter(e=>!e.demo);for(const k in days)if(days[k].demo)delete days[k];saveDays();if(cyc.demo){cyc={on:false,starts:[]};saveCyc()}persist();toast("Beispieldaten entfernt");render()}else loadDemo()};
 
 /* ---------- Navigation ---------- */
-const TITLES={werkzeuge:["Tools",""],wissen:["Wissen",""],liste:["Flowly","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],woche:["Woche","Muster im Wochenverlauf"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
+const TITLES={werkzeuge:["Tools",""],wissen:["Therapy to go",""],liste:["Flowly","Privat · nur auf diesem Gerät"],neu:["Neuer Eintrag","Nur ausfüllen, was gerade passt"],auswertung:["Auswertung","Gefühle und mögliche Auslöser"],export:["Export & Daten","PDF oder CSV für die Therapie"]};
 let curView="";
 function route(){
-  let v=location.hash.slice(1);if(!TITLES[v])v="liste";
+  let v=location.hash.slice(1);if(v==="woche"){per="woche";v="auswertung";history.replaceState(null,"","#auswertung")}if(!TITLES[v])v="liste";
   if(v==="neu"&&(curView!=="neu"||pendingEdit)){startForm(pendingEdit);pendingEdit=null}
   curView=v;
   document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
@@ -2084,7 +2083,7 @@ function route(){
   const sec=document.querySelector("section.on");if(sec){sec.classList.remove("fly");void sec.offsetWidth;sec.classList.add("fly");clearTimeout(route.ft);route.ft=setTimeout(()=>sec.classList.remove("fly"),1400)}
 }
 function render(){
-  if(curView==="liste")drawList();else if(curView==="woche")drawWeek();else if(curView==="auswertung")drawStats();else if(curView==="werkzeuge")drawTools();else if(curView==="wissen")drawWissen();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
+  if(curView==="liste")drawList();else if(curView==="auswertung")drawStats();else if(curView==="werkzeuge")drawTools();else if(curView==="wissen")drawWissen();else if(curView==="export"){exInit();drawCyc();drawBk();drawInstall();$("#demoBtn").textContent=entries.some(e=>e.demo)?"Beispieldaten entfernen":"Beispieldaten laden"}
 }
 function drawInstall(){const el=$("#installNote");if(!el)return;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   el.innerHTML=standalone()?`<p class="hint" style="margin-top:10px">Läuft als App vom Home-Bildschirm. Funktioniert auch offline.</p>`:ios&&location.protocol==="https:"&&window.top===window?`<p class="hint" style="margin-top:10px"><b>Als App installieren:</b> In Safari unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p>`:""}
