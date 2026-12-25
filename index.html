@@ -443,6 +443,29 @@ html.still .wcard{animation:none}
 .mfill textarea{min-height:46px}.mfill .mhint{font-size:12px;color:var(--mute);margin:6px 0 0}
 .mhand{display:flex;align-items:center;gap:10px;background:#e6f6fb;border-radius:18px;padding:10px 14px 10px 6px;margin:0 0 10px}.mhand>div:first-child{flex:0 0 46%}.mhand .msvg{margin:0}.mhand p{margin:0 0 6px;font-size:13.5px;line-height:1.35}.mhand p:last-child{margin:0}.mhand .m0{color:var(--mute)}.mhand .m1{color:#1fa6c9;font-weight:700}
 .mh3{font-size:16px;margin:16px 0 8px;color:var(--c)}
+/* Selbstwert stärken */
+.wlead{margin:0 0 12px;padding:13px 16px;border-radius:18px;background:#221f45;color:#eef0ff;font-size:15px;line-height:1.4;text-align:center}.wlead small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a7abd6;margin-bottom:4px}
+.swg{padding:14px 16px;border-radius:16px;background:#eef4fb;border-left:4px solid #2a5fa8;font-size:15.5px;line-height:1.45;margin:0 0 16px}
+.swh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--pri);margin:18px 0 8px}
+.swin{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);margin:0 0 8px}
+textarea.swin{min-height:64px;resize:vertical}
+.swrow{display:flex;align-items:center;gap:8px}.swrow .swin{flex:1}.swrow .n{width:26px;height:26px;border-radius:50%;background:#2a5fa8;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;margin-bottom:8px}
+.swq{font-weight:600;font-size:15.5px;margin:0 0 8px}
+.swhint{font-size:13px;color:var(--mute);margin:0 0 8px}
+.swlist{margin:6px 0 0}.swit{padding:10px 0;border-top:1px solid var(--line)}.swit .d{font-size:12px;color:var(--mute)}.swit p{margin:2px 0 0;white-space:pre-wrap;font-size:14.5px}.swit .a{display:flex;gap:4px;margin-top:4px}.swit .a button{border:0;background:none;color:var(--pri);font:inherit;font-size:13.5px;font-weight:600;padding:4px 6px 4px 0;cursor:pointer}.swit .a button.del{color:var(--mute)}
+.swdz{border:1px solid var(--line);border-radius:16px;margin:0 0 10px;background:var(--card)}.swdz>button.hd{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:13px 14px;cursor:pointer;font-weight:600;font-size:15px}.swdz>button.hd .ch{margin-left:auto;color:var(--mute);transition:transform .2s}.swdz.open>button.hd .ch{transform:rotate(90deg)}
+.swdz .bd{padding:0 14px 12px}.swdz .bd .swh{margin-top:6px}
+.swkinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.swkinds button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font:inherit;font-size:13.5px;color:var(--mute);cursor:pointer}.swkinds button[aria-pressed=true]{background:#2a5fa8;border-color:#2a5fa8;color:#fff}
+.swk{display:inline-block;font-size:11.5px;font-weight:700;color:#2a5fa8;background:#eef4fb;border-radius:99px;padding:2px 8px;margin-left:6px}
+.swadd{display:flex;gap:8px;align-items:flex-start}.swadd .swin{flex:1}.swadd .btn{flex:none;min-height:44px}
+input[type=date].swin{max-width:180px}
+.swpair .h{color:var(--mute);font-style:italic;font-size:14px;margin:2px 0 0}.swpair .n{font-weight:600;color:#2a5fa8;font-size:15px;margin:2px 0 0;white-space:pre-wrap}
+.swlab{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:4px 0 4px}
+.swmp .t{font-weight:700;font-size:15px;margin:2px 0 6px}.swmp .q{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin:8px 0 2px}.swmp .q+p{margin:0}
+.swmp .ok{display:inline-block;font-size:12px;font-weight:700;color:#2a5fa8;background:#eef4fb;border-radius:99px;padding:3px 9px;margin-top:8px}
+select.swin{appearance:auto}
+.swppl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.swppl button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}.swppl button[aria-pressed=true]{background:#2a5fa8;border-color:#2a5fa8;color:#fff}
+.swtoday{padding:12px 14px;border-radius:14px;background:#eef4fb;color:#2a5fa8;font-weight:600;font-size:15px;margin:4px 0 6px}
 .wbar{width:4px;align-self:stretch;border-radius:3px;flex:none;margin:2px 4px 2px 0}
 
 /* Zeit & Struktur */
@@ -787,7 +810,7 @@ html.still .wcard{animation:none}
     <div class="row"><button class="btn" id="demoBtn"></button><button class="btn warn" id="wipe">Alle Einträge löschen</button></div>
   </div>
   <p class="mute small" style="text-align:center">Diese App unterstützt deine Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine Therapie.</p>
-  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 22.12.2026 · f</p>
+  <p class="mute" style="text-align:center;font-size:12px;margin-top:4px">Version 25.12.2026 · e</p>
 </section>
 
 <footer class="foot"><div class="fbadge"><img src="logo-mark-lg.png" alt="Dajana Logo"><svg viewBox="0 0 200 200" aria-label="Flowly – Your Mind, Your Flow."><defs><path id="fTop" d="M 37,100 A 63,63 0 0 1 163,100"/><path id="fBot" d="M 26,100 A 74,74 0 0 0 174,100"/></defs><text class="ft1"><textPath href="#fTop" startOffset="50%" text-anchor="middle">Flowly</textPath></text><text class="ft2"><textPath href="#fBot" startOffset="50%" text-anchor="middle">Your Mind, Your Flow.</textPath></text></svg></div>© <span id="cy">2026</span> Dajana Gliesche</footer>
@@ -1507,6 +1530,111 @@ function mTree(){const tree=(x,s)=>`<g transform="translate(${x} 150) scale(${s}
 function mFill(el){if(!tools.korb||typeof tools.korb!=="object")tools.korb={};if(!tools.ruhig||typeof tools.ruhig!=="object")tools.ruhig={};
   el.querySelectorAll("[data-korb]").forEach(t=>{t.value=tools.korb[t.dataset.korb]||"";t.oninput=()=>{const v=t.value.slice(0,1000);if(v.trim())tools.korb[t.dataset.korb]=v;else delete tools.korb[t.dataset.korb];saveTools()}});
   const r=el.querySelector("#mRuhig");if(r){const k=dLocal(weekStart(new Date()));r.value=tools.ruhig[k]||"";r.oninput=()=>{const v=r.value.slice(0,200);if(v.trim())tools.ruhig[k]=v;else delete tools.ruhig[k];saveTools()}}}
+const SWLEAD="Du bist okay, auch wenn etwas schiefgeht oder jemand enttäuscht von dir ist.";
+function swData(){if(!tools.sw||typeof tools.sw!=="object")tools.sw={};const w=tools.sw;if(!Array.isArray(w.werte))w.werte=["","",""];if(!w.wlog||typeof w.wlog!=="object")w.wlog={};return w}
+const swDate=k=>{const d=parseDay(k);return `${WD[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`};
+function swWerteBind(el){const w=swData();
+  el.querySelectorAll("[data-wert]").forEach(i=>{const k=+i.dataset.wert;i.value=w.werte[k]||"";i.oninput=()=>{w.werte[k]=i.value.slice(0,80);saveTools();drawQ()}});
+  const tk=dLocal(new Date());let edit=null;
+  const drawQ=()=>{const box=el.querySelector("#swAbend"),has=w.werte.some(x=>x&&x.trim()),eve=new Date().getHours()>=17;
+    if(!has){box.innerHTML=`<p class="swhint">Sobald du Werte eingetragen hast, kommt hier abends eine Frage.</p>`;return}
+    const list=Object.keys(w.wlog).filter(k=>w.wlog[k]).sort().reverse();
+    let h=eve||w.wlog[tk]?`<p class="swq">Wo habe ich heute danach gelebt?</p><textarea class="swin" id="swToday" maxlength="1000" placeholder="Ein kleiner Moment reicht."></textarea>`:`<p class="swhint">Ab 17 Uhr fragt die App hier: „Wo habe ich heute danach gelebt?“</p>`;
+    const old=list.filter(k=>k!==tk);
+    if(old.length)h+=`<div class="swh">Frühere Abende</div><div class="swlist">${old.map(k=>edit===k?`<div class="swit"><span class="d">${swDate(k)}</span><textarea class="swin" data-ed="${k}" maxlength="1000" style="margin-top:4px">${esc(w.wlog[k])}</textarea><div class="a"><button data-ok="${k}">Fertig</button></div></div>`:`<div class="swit"><span class="d">${swDate(k)}</span><p>${esc(w.wlog[k])}</p><div class="a"><button data-e="${k}">Bearbeiten</button><button class="del" data-x="${k}">Löschen</button></div></div>`).join("")}</div>`;
+    box.innerHTML=h;
+    const t=box.querySelector("#swToday");if(t){t.value=w.wlog[tk]||"";t.oninput=()=>{const v=t.value.slice(0,1000);if(v.trim())w.wlog[tk]=v;else delete w.wlog[tk];saveTools()}}
+    box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{edit=b.dataset.e;drawQ();const ta=box.querySelector("[data-ed]");if(ta)ta.focus()});
+    box.querySelectorAll("[data-ed]").forEach(ta=>ta.oninput=()=>{const v=ta.value.slice(0,1000);if(v.trim())w.wlog[ta.dataset.ed]=v;else delete w.wlog[ta.dataset.ed];saveTools()});
+    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{edit=null;drawQ()});
+    box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(await ask("Diese Notiz löschen?","Löschen")){delete w.wlog[b.dataset.x];saveTools();drawQ()}})};
+  drawQ()}
+const SWKIND=["Kompliment","Guter Moment","Erlebnis"];
+function swArch(){const w=swData();if(!Array.isArray(w.arch))w.arch=[];return w.arch}
+function swAddEv(did,ev){const A=swArch(),d=A.find(x=>x.id===did);if(!d)return false;if(!Array.isArray(d.ev))d.ev=[];d.ev.push({id:uid(),d:ev.d||dLocal(new Date()),k:ev.k||"",x:String(ev.x||"").slice(0,1000)});saveTools();return true}
+function swArchBind(el){const A=swArch();let open=null,edD=null,edE=null,kind="";const box=el.querySelector("#swArch");
+  const draw=()=>{const tk=dLocal(new Date());
+    box.innerHTML=A.length?A.slice().reverse().map(d=>{const o=open===d.id,ev=(d.ev||[]).slice().sort((a,b)=>a.d<b.d?1:-1);
+      return `<div class="swdz${o?" open":""}"><button class="hd" data-o="${d.id}"><span>„${esc(d.t)}“</span><span class="ch" aria-hidden="true">›</span></button>${o?`<div class="bd">
+      ${edD===d.id?`<textarea class="swin" data-edd="${d.id}" maxlength="300">${esc(d.t)}</textarea><div class="swit" style="border:0;padding:0"><div class="a"><button data-okd>Fertig</button></div></div>`:`<div class="swit" style="border:0;padding:0 0 4px"><div class="a"><button data-ed="${d.id}">Zweifel bearbeiten</button><button class="del" data-xd="${d.id}">Zweifel löschen</button></div></div>`}
+      <div class="swh">Gegenbeweis festhalten</div>
+      <div class="swkinds">${SWKIND.map(k=>`<button type="button" data-k="${k}" aria-pressed="${kind===k}">${k}</button>`).join("")}</div>
+      <textarea class="swin" id="swEvX" maxlength="1000" placeholder="Was ist passiert, wer hat was gesagt?"></textarea>
+      <div class="swadd"><input class="swin" type="date" id="swEvD" value="${tk}" max="${tk}" aria-label="Datum"><button class="btn pri" id="swEvAdd">Festhalten</button></div>
+      ${ev.length?`<div class="swh">Meine Gegenbeweise</div><div class="swlist">${ev.map(e=>edE===e.id?`<div class="swit"><input class="swin" type="date" data-eed="${e.id}" value="${e.d}" max="${tk}" style="margin-top:4px"><div class="swkinds">${SWKIND.map(k=>`<button type="button" data-ek="${e.id}" data-kv="${k}" aria-pressed="${e.k===k}">${k}</button>`).join("")}</div><textarea class="swin" data-eex="${e.id}" maxlength="1000">${esc(e.x)}</textarea><div class="a"><button data-oke>Fertig</button></div></div>`:`<div class="swit"><span class="d">${swDate(e.d)}${e.k?`<span class="swk">${esc(e.k)}</span>`:""}</span><p>${esc(e.x)}</p><div class="a"><button data-ee="${e.id}">Bearbeiten</button><button class="del" data-xe="${e.id}">Löschen</button></div></div>`).join("")}</div>`:""}
+      </div>`:""}</div>`}).join(""):`<p class="swhint">Noch kein Selbstzweifel eingetragen.</p>`;
+    const cur=A.find(x=>x.id===open);
+    box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{open=open===b.dataset.o?null:b.dataset.o;edD=edE=null;kind="";draw()});
+    box.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{edD=b.dataset.ed;draw()});
+    box.querySelectorAll("[data-edd]").forEach(t=>t.oninput=()=>{const v=t.value.trim();if(v&&cur){cur.t=v.slice(0,300);saveTools()}});
+    box.querySelectorAll("[data-okd]").forEach(b=>b.onclick=()=>{edD=null;draw()});
+    box.querySelectorAll("[data-xd]").forEach(b=>b.onclick=async()=>{if(await ask("Diesen Zweifel mit allen Gegenbeweisen löschen?","Löschen")){const i=A.findIndex(x=>x.id===b.dataset.xd);if(i>=0)A.splice(i,1);open=null;saveTools();draw()}});
+    box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=kind===b.dataset.k?"":b.dataset.k;box.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===kind)))});
+    const add=box.querySelector("#swEvAdd");if(add)add.onclick=()=>{const x=box.querySelector("#swEvX").value.trim();if(!x)return toast("Schreib kurz auf, was passiert ist");const dd=box.querySelector("#swEvD").value||tk;swAddEv(open,{d:dd>tk?tk:dd,k:kind,x});kind="";toast("Festgehalten");draw()};
+    const evOf=id=>cur&&(cur.ev||[]).find(e=>e.id===id);
+    box.querySelectorAll("[data-ee]").forEach(b=>b.onclick=()=>{edE=b.dataset.ee;draw()});
+    box.querySelectorAll("[data-eed]").forEach(i=>i.onchange=()=>{const e=evOf(i.dataset.eed);if(e&&i.value){e.d=i.value;saveTools()}});
+    box.querySelectorAll("[data-ek]").forEach(b=>b.onclick=()=>{const e=evOf(b.dataset.ek);if(!e)return;e.k=e.k===b.dataset.kv?"":b.dataset.kv;saveTools();box.querySelectorAll(`[data-ek="${e.id}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.kv===e.k)))});
+    box.querySelectorAll("[data-eex]").forEach(t=>t.oninput=()=>{const e=evOf(t.dataset.eex),v=t.value.trim();if(e&&v){e.x=v.slice(0,1000);saveTools()}});
+    box.querySelectorAll("[data-oke]").forEach(b=>b.onclick=()=>{edE=null;draw()});
+    box.querySelectorAll("[data-xe]").forEach(b=>b.onclick=async()=>{if(await ask("Diesen Gegenbeweis löschen?","Löschen")){if(cur)cur.ev=(cur.ev||[]).filter(e=>e.id!==b.dataset.xe);saveTools();draw()}})};
+  el.querySelector("#swDzAdd").onclick=()=>{const i=el.querySelector("#swDz"),v=i.value.trim();if(!v)return toast("Schreib einen Selbstzweifel auf");const d={id:uid(),t:v.slice(0,300),ts:new Date().toISOString(),ev:[]};A.push(d);saveTools();i.value="";open=d.id;edD=edE=null;draw()};
+  draw()}
+function swUm(){const w=swData();if(!Array.isArray(w.um))w.um=[];return w.um}
+function swUmBind(el){const U=swUm();let ed=null;const box=el.querySelector("#swUm");
+  const draw=()=>{const L=U.slice().reverse();
+    box.innerHTML=L.length?`<div class="swh">Meine umgeschriebenen Sätze</div><div class="swlist">${L.map(u=>ed===u.id?`<div class="swit"><label class="swlab">Harter Satz</label><textarea class="swin" data-eh="${u.id}" maxlength="300">${esc(u.h)}</textarea><label class="swlab">Wie mit einer Freundin</label><textarea class="swin" data-en="${u.id}" maxlength="600">${esc(u.n)}</textarea><div class="a"><button data-ok>Fertig</button></div></div>`:`<div class="swit swpair"><span class="d">${swDate(dLocal(new Date(u.ts)))}</span><p class="h">„${esc(u.h)}“</p><p class="n">→ ${esc(u.n)}</p><div class="a"><button data-e="${u.id}">Bearbeiten</button><button class="del" data-x="${u.id}">Löschen</button></div></div>`).join("")}</div>`:"";
+    const of=id=>U.find(u=>u.id===id);
+    box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ed=b.dataset.e;draw()});
+    box.querySelectorAll("[data-eh]").forEach(t=>t.oninput=()=>{const u=of(t.dataset.eh),v=t.value.trim();if(u&&v){u.h=v.slice(0,300);saveTools()}});
+    box.querySelectorAll("[data-en]").forEach(t=>t.oninput=()=>{const u=of(t.dataset.en),v=t.value.trim();if(u&&v){u.n=v.slice(0,600);saveTools()}});
+    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{ed=null;draw()});
+    box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(await ask("Diesen Satz löschen?","Löschen")){const i=U.findIndex(u=>u.id===b.dataset.x);if(i>=0)U.splice(i,1);saveTools();draw()}})};
+  el.querySelector("#swUmAdd").onclick=()=>{const h=el.querySelector("#swUmH"),n=el.querySelector("#swUmN"),hv=h.value.trim(),nv=n.value.trim();
+    if(!hv)return toast("Schreib zuerst den harten Satz auf");if(!nv)return toast("Wie würdest du es einer Freundin sagen?");
+    U.push({id:uid(),ts:new Date().toISOString(),h:hv.slice(0,300),n:nv.slice(0,600)});saveTools();h.value="";n.value="";toast("Gespeichert");draw()};
+  draw()}
+function swMut(){const w=swData();if(!Array.isArray(w.mut))w.mut=[];return w.mut}
+function swMutBind(el){const M=swMut();let ed=null,to=null;const box=el.querySelector("#swMut");
+  const draw=()=>{const L=M.slice().reverse(),A=swArch();
+    box.innerHTML=L.length?`<div class="swh">Meine Mutproben</div><div class="swlist">${L.map(m=>{
+      if(ed===m.id)return `<div class="swit"><label class="swlab">Meine Mutprobe</label><textarea class="swin" data-ef="t" data-id="${m.id}" maxlength="300">${esc(m.t)}</textarea><label class="swlab">Vorher: Was befürchte ich?</label><textarea class="swin" data-ef="v" data-id="${m.id}" maxlength="600">${esc(m.v)}</textarea>${m.n!=null?`<label class="swlab">Nachher: Was ist wirklich passiert?</label><textarea class="swin" data-ef="n" data-id="${m.id}" maxlength="1000">${esc(m.n)}</textarea>`:""}<div class="a"><button data-ok>Fertig</button></div></div>`;
+      const inA=m.a&&A.find(d=>d.id===m.a);
+      return `<div class="swit swmp"><span class="d">${swDate(dLocal(new Date(m.ts)))}</span><p class="t">${esc(m.t)}</p><span class="q">Vorher: Was befürchte ich?</span><p>${esc(m.v)}</p>
+      ${m.n==null?`<span class="q">Nachher: Was ist wirklich passiert?</span><textarea class="swin" data-nach="${m.id}" maxlength="1000" style="margin-top:4px"></textarea><button class="btn pri" data-nok="${m.id}" style="width:100%">Festhalten</button>`
+      :`<span class="q">Nachher: Was ist wirklich passiert?</span><p>${esc(m.n)}</p>${inA?`<span class="ok">Im Beweis-Archiv bei „${esc(inA.t)}“</span>`:to===m.id?`<div style="margin-top:10px"><label class="swlab">Zu welchem Selbstzweifel?</label><select class="swin" id="swToSel">${A.slice().reverse().map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join("")}<option value="">Neuer Selbstzweifel …</option></select><input class="swin" id="swToNew" maxlength="300" placeholder="Neuer Selbstzweifel" ${A.length?'style="display:none"':""}><button class="btn pri" id="swToOk" style="width:100%">Übernehmen</button></div>`:`<div class="a"><button data-to="${m.id}">Ins Beweis-Archiv übernehmen</button></div>`}`}
+      <div class="a"><button data-e="${m.id}">Bearbeiten</button><button class="del" data-x="${m.id}">Löschen</button></div></div>`}).join("")}</div>`:"";
+    const of=id=>M.find(m=>m.id===id);
+    box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ed=b.dataset.e;to=null;draw()});
+    box.querySelectorAll("[data-ef]").forEach(t=>t.oninput=()=>{const m=of(t.dataset.id),v=t.value.trim(),f=t.dataset.ef;if(m&&(v||f!=="t")){m[f]=t.value.slice(0,f==="n"?1000:f==="v"?600:300);saveTools()}});
+    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{ed=null;draw()});
+    box.querySelectorAll("[data-nok]").forEach(b=>b.onclick=()=>{const m=of(b.dataset.nok),t=box.querySelector(`[data-nach="${m.id}"]`),v=t.value.trim();if(!v)return toast("Was ist wirklich passiert?");m.n=v.slice(0,1000);m.nd=dLocal(new Date());saveTools();toast("Festgehalten");draw()});
+    box.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>{to=b.dataset.to;draw()});
+    const sel=box.querySelector("#swToSel"),nw=box.querySelector("#swToNew");if(sel)sel.onchange=()=>{nw.style.display=sel.value?"none":"";if(!sel.value)nw.focus()};
+    const okb=box.querySelector("#swToOk");if(okb)okb.onclick=()=>{const m=of(to);let did=sel.value;
+      if(!did){const v=nw.value.trim();if(!v)return toast("Schreib den Selbstzweifel auf");const d={id:uid(),t:v.slice(0,300),ts:new Date().toISOString(),ev:[]};swArch().push(d);did=d.id}
+      swAddEv(did,{d:m.nd||dLocal(new Date()),k:"Erlebnis",x:`Mutprobe: ${m.t}\nBefürchtet: ${m.v}\nPassiert: ${m.n}`});m.a=did;to=null;saveTools();toast("Im Beweis-Archiv");draw()};
+    box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(await ask("Diese Mutprobe löschen?","Löschen")){const i=M.findIndex(m=>m.id===b.dataset.x);if(i>=0)M.splice(i,1);saveTools();draw()}})};
+  el.querySelector("#swMutAdd").onclick=()=>{const t=el.querySelector("#swMutT"),v=el.querySelector("#swMutV"),tv=t.value.trim(),vv=v.value.trim();
+    if(!tv)return toast("Was ist deine Mutprobe?");if(!vv)return toast("Was befürchtest du?");
+    M.push({id:uid(),ts:new Date().toISOString(),t:tv.slice(0,300),v:vv.slice(0,600),n:null});saveTools();t.value="";v.value="";toast("Gespeichert");draw()};
+  draw()}
+function swLeute(){const w=swData();if(!Array.isArray(w.leute))w.leute=[];return w.leute}
+function swLeuteBind(el){const P=swLeute(),w=swData();let ed=null;const box=el.querySelector("#swLeute");
+  const draw=()=>{const tk=dLocal(new Date()),cur=w.heute&&w.heute.d===tk?w.heute.id:null,cp=P.find(p=>p.id===cur);
+    box.innerHTML=P.length?`<p class="swq" style="margin-top:14px">Bei wem melde ich mich heute?</p><div class="swppl">${P.map(p=>`<button type="button" data-pick="${p.id}" aria-pressed="${p.id===cur}">${esc(p.n)}</button>`).join("")}</div>${cp?`<div class="swtoday">Heute melde ich mich bei ${esc(cp.n)}.</div>`:`<p class="swhint">Tippe einen Namen an, wenn du magst.</p>`}
+      <div class="swh">Menschen, die mir guttun</div><div class="swlist">${P.map(p=>ed===p.id?`<div class="swit"><label class="swlab">Name</label><input class="swin" data-en="${p.id}" maxlength="60" value="${esc(p.n)}"><label class="swlab">Warum tut mir das gut? <span class="opt">optional</span></label><textarea class="swin" data-ex="${p.id}" maxlength="300">${esc(p.x||"")}</textarea><div class="a"><button data-ok>Fertig</button></div></div>`:`<div class="swit"><p style="font-weight:600;margin:0">${esc(p.n)}</p>${p.x?`<p class="mute" style="font-size:14px">${esc(p.x)}</p>`:""}<div class="a"><button data-e="${p.id}">Bearbeiten</button><button class="del" data-x="${p.id}">Löschen</button></div></div>`).join("")}</div>`:`<p class="swhint" style="margin-top:8px">Noch niemand eingetragen.</p>`;
+    const of=id=>P.find(p=>p.id===id);
+    box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{if(cur===b.dataset.pick)delete w.heute;else w.heute={d:tk,id:b.dataset.pick};saveTools();draw()});
+    box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ed=b.dataset.e;draw()});
+    box.querySelectorAll("[data-en]").forEach(i=>i.oninput=()=>{const p=of(i.dataset.en),v=i.value.trim();if(p&&v){p.n=v.slice(0,60);saveTools()}});
+    box.querySelectorAll("[data-ex]").forEach(t=>t.oninput=()=>{const p=of(t.dataset.ex);if(p){p.x=t.value.slice(0,300);saveTools()}});
+    box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{ed=null;draw()});
+    box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(await ask("Diesen Menschen aus der Liste löschen?","Löschen")){const i=P.findIndex(p=>p.id===b.dataset.x);if(i>=0)P.splice(i,1);if(w.heute&&w.heute.id===b.dataset.x)delete w.heute;saveTools();draw()}})};
+  el.querySelector("#swLeuteAdd").onclick=()=>{const n=el.querySelector("#swLeuteN"),x=el.querySelector("#swLeuteX"),nv=n.value.trim();if(!nv)return toast("Schreib einen Namen auf");
+    P.push({id:uid(),n:nv.slice(0,60),x:x.value.trim().slice(0,300)});saveTools();n.value="";x.value="";draw()};
+  draw()}
+function swHas(){const w=tools.sw;if(!w||typeof w!=="object")return false;return (Array.isArray(w.werte)&&w.werte.some(x=>x&&x.trim()))||(w.wlog&&Object.keys(w.wlog).length>0)||(Array.isArray(w.arch)&&w.arch.length>0)||(Array.isArray(w.um)&&w.um.length>0)||(Array.isArray(w.mut)&&w.mut.length>0)||(Array.isArray(w.leute)&&w.leute.length>0)}
 const WTABS=[
  {id:"imp",n:"Impulse",sub:"Zeit gewinnen · Drang aufhalten",items:[
   {id:"impulse",q:"Warum ist ein Impuls so schnell?",html:()=>`<p class="wp">Die gedankliche Steuerung fehlt während der Handlung. Sie ist lernbar, braucht aber viele bewusste Wiederholungen. Anfangs laut aussprechen.</p><div class="wflow"><span>Stopp</span><i>›</i><span>Denken</span><i>›</i><span>Prüfen</span><i>›</i><span>Tun</span></div><button class="btn" data-stop style="width:100%">Stopp-Übung starten</button>`},
@@ -1526,6 +1654,12 @@ const WTABS=[
   {id:"bus",q:"Was, wenn ich falsch abgebogen bin?",html:()=>`<p class="wp">Es gibt viele Busse und viele Richtungen. Ich kann aussteigen und einen anderen nehmen.</p>`+wqs(["Meinen Wert nehme ich in jeden Bus mit.","Ein falscher Weg heißt nicht, dass ich falsch bin.","Wichtig sind die Menschen in meinem Bus."])},
   {id:"druck",q:"Wie nehme ich Druck raus?",html:()=>wqs(DRUCK)},
   {id:"anerk",q:"Mir selbst Anerkennung geben",html:()=>`<p class="wp">Unabhängiger werden von Anerkennung von außen.</p><p class="mquote" style="margin:4px 4px 14px"><small>Satz zum Mitnehmen</small>„Eigenlob stinkt nicht.“</p><div class="dcard"><div class="x" style="margin-top:0">Statt auf Anerkennung von außen zu warten</div><div class="y">→ gebe ich sie mir selbst.</div></div><h3 class="mh3" style="--c:#2a5fa8">Was mir dabei hilft${mk}</h3>`+wst([["Zuerst selbst hinschauen"+mk,"Was ist mir gelungen? Bevor ich auf die Reaktion der anderen warte."],["Es mir sagen"+mk,"„Das habe ich gut gemacht.“ Ruhig auch laut."],["Wert und Reaktion trennen"+mk,"Wie andere reagieren, ist eine Information, kein Urteil über meinen Wert."]])+wqs(["Ich weiß selbst, was ich geleistet habe."+mk])+`<p class="zsrc">Eigene Notiz nach der Therapiestunde vom 22.12. · * von Claude ergänzt</p>`}]},
+ {id:"sws",n:"Selbstwert stärken",sub:"Nach „Psychologie to go!“, in eigenen Worten",lead:SWLEAD,items:[
+  {id:"swwerte",q:"Werte statt Leistung",html:()=>`<div class="swg">„Frag dich, wofür du stehen willst, nicht, was du kannst. Das nimmt auch dem Vergleichen die Kraft.“</div><div class="swh">Übung · Meine Top-3-Werte</div>${[0,1,2].map(k=>`<div class="swrow"><span class="n">${k+1}</span><input class="swin" data-wert="${k}" maxlength="80" autocomplete="off" aria-label="Wert ${k+1}"></div>`).join("")}<div id="swAbend" style="margin-top:10px"></div><p class="zsrc">Nach „Psychologie to go!“, in eigenen Worten · bleibt nur auf diesem Gerät</p>`,bind:swWerteBind},
+  {id:"swzweifel",q:"Selbstzweifel sind eine These, keine Wahrheit",html:()=>`<div class="swg">„Nur weil du etwas schon lange über dich glaubst, muss es nicht stimmen. Teste es und halte Gegenbeweise sofort fest, bevor dein Kopf sie umdeutet. Komplimente darfst du glauben.“</div><div class="swh">Übung · Beweis-Archiv</div><div class="swadd"><input class="swin" id="swDz" maxlength="300" autocomplete="off" placeholder="Ein Selbstzweifel"><button class="btn pri" id="swDzAdd">Hinzufügen</button></div><div id="swArch" style="margin-top:6px"></div><p class="zsrc">Nach „Psychologie to go!“, in eigenen Worten · bleibt nur auf diesem Gerät</p>`,bind:swArchBind},
+  {id:"swglaub",q:"Glaubwürdig statt schöngeredet",html:()=>`<div class="swg">„‚Ich bin liebenswert‘ kann nach hinten losgehen, wenn du es dir nicht abnimmst. Besser ist ein Satz, den du wirklich glauben kannst, zum Beispiel: ‚Es gibt Menschen, die mich mögen.‘“</div><div class="swh">Übung · Wie mit einer Freundin</div><label class="swlab" for="swUmH">Ein harter Satz über mich</label><textarea class="swin" id="swUmH" maxlength="300"></textarea><label class="swlab" for="swUmN">So würde ich es einer Freundin sagen</label><textarea class="swin" id="swUmN" maxlength="600"></textarea><button class="btn pri" id="swUmAdd" style="width:100%">Speichern</button><div id="swUm" style="margin-top:6px"></div><p class="zsrc">Nach „Psychologie to go!“, in eigenen Worten · bleibt nur auf diesem Gerät</p>`,bind:swUmBind},
+  {id:"swmut",q:"Erst machen, dann sicher fühlen",html:()=>`<div class="swg">„Warte nicht, bis du dich sicher genug fühlst. Selbstwert wächst durch Erfahrung, auch durch kleines Scheitern. Ein Fehler ändert nichts an deinem Wert.“</div><div class="swh">Übung · Mini-Mutprobe</div><label class="swlab" for="swMutT">Meine Mutprobe</label><textarea class="swin" id="swMutT" maxlength="300"></textarea><label class="swlab" for="swMutV">Vorher: Was befürchte ich?</label><textarea class="swin" id="swMutV" maxlength="600"></textarea><button class="btn pri" id="swMutAdd" style="width:100%">Speichern</button><div id="swMut" style="margin-top:6px"></div><p class="zsrc">Nach „Psychologie to go!“, in eigenen Worten · bleibt nur auf diesem Gerät</p>`,bind:swMutBind},
+  {id:"swleute",q:"Nicht zurückziehen",html:()=>`<div class="swg">„Gute Beziehungen stärken den Selbstwert. Und manchmal liegt es am Umfeld, nicht an dir.“</div><div class="swh">Übung · Menschen, die mir guttun</div><label class="swlab" for="swLeuteN">Name</label><input class="swin" id="swLeuteN" maxlength="60" autocomplete="off"><label class="swlab" for="swLeuteX">Warum tut mir das gut? <span class="opt">optional</span></label><textarea class="swin" id="swLeuteX" maxlength="300"></textarea><button class="btn pri" id="swLeuteAdd" style="width:100%">Hinzufügen</button><div id="swLeute"></div><p class="zsrc">Nach „Psychologie to go!“, in eigenen Worten · bleibt nur auf diesem Gerät</p>`,bind:swLeuteBind}]},
  {id:"vor",n:"Vorbeugen",sub:"Basic Needs · Trigger · ABC Gesund",items:[
   {id:"needs",q:"Bin ich gut versorgt?",html:()=>`<div class="needs" id="needs">${["gegessen","getrunken","bewegt","geschlafen","Pause gehabt"].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><p class="wp" id="needsRes" style="margin:0">Ein Nein? Erst das lösen, dann reden oder entscheiden.</p>`,
    bind:el=>{const bs=[...el.querySelectorAll("#needs button")];bs.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));el.querySelector("#needsRes").textContent=bs.every(x=>x.getAttribute("aria-pressed")==="true")?"Alles da. Gut vorbereitet.":"Ein Nein? Erst das lösen, dann reden oder entscheiden."})}},
@@ -1632,7 +1766,7 @@ function brainBind(el){
   el.querySelectorAll("#brMode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run++;reset();el.querySelectorAll("#brMode button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
   el.querySelector("#brPlay").onclick=play;reset();
 }
-const WTITLE={zfwiss:"Zeitfresser erkennen",zabc:"Wichtiges zuerst",zplan:"Den Tag planen",zlog:"Wo bleibt meine Zeit?",synapse:"Die Synapse",reiz:"Reiz und Reaktion",botenstoffe:"Dopamin & Noradrenalin",impulse:"Der schnelle Impuls",zeit:"Zeit gewinnen",drang:"Starker Drang",emo:"Wenn es emotional wird",zwiebel:"Die Gefühlszwiebel",akzeptanz:"Gefühle annehmen",denk:"Sich das Leben schwer denken",sgfv:"Situation sortieren",anteile:"Innere Anteile",reihe:"Meine eigene Sicht",bus:"Der Bus",druck:"Druck rausnehmen",needs:"Basic Needs",trigger:"Meine Trigger",abc:"ABC Gesund",saetze:"Meine Sätze",anerk:"Mir selbst Anerkennung geben",mitte:"In meiner Mitte bleiben",korb:"Mein Korb",lkoerper:"Loslassen mit dem Körper",lbilder:"Zwei Bilder vom Loslassen"};
+const WTITLE={zfwiss:"Zeitfresser erkennen",zabc:"Wichtiges zuerst",zplan:"Den Tag planen",zlog:"Wo bleibt meine Zeit?",synapse:"Die Synapse",reiz:"Reiz und Reaktion",botenstoffe:"Dopamin & Noradrenalin",impulse:"Der schnelle Impuls",zeit:"Zeit gewinnen",drang:"Starker Drang",emo:"Wenn es emotional wird",zwiebel:"Die Gefühlszwiebel",akzeptanz:"Gefühle annehmen",denk:"Sich das Leben schwer denken",sgfv:"Situation sortieren",anteile:"Innere Anteile",reihe:"Meine eigene Sicht",bus:"Der Bus",druck:"Druck rausnehmen",needs:"Basic Needs",trigger:"Meine Trigger",abc:"ABC Gesund",saetze:"Meine Sätze",swwerte:"Werte statt Leistung",swzweifel:"Selbstzweifel sind eine These, keine Wahrheit",swglaub:"Glaubwürdig statt schöngeredet",swmut:"Erst machen, dann sicher fühlen",swleute:"Nicht zurückziehen",anerk:"Mir selbst Anerkennung geben",mitte:"In meiner Mitte bleiben",korb:"Mein Korb",lkoerper:"Loslassen mit dem Körper",lbilder:"Zwei Bilder vom Loslassen"};
 const WICON={hirn:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 5 3 3 0 0 0 5 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 5 3 3 0 0 1-5 1"/>',imp:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',gef:'<path d="M3 12c3-6 6 6 9 0s6 6 9 0"/>',ged:'<path d="M4 5h16v10H9l-5 4z"/>',ich:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',vor:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',saetze:'<path d="M6 4h12v16l-6-4-6 4z"/>'};
 let wIdx=0;const WBAR=["#5a5fd0","#4c6fdc","#3a86e6","#2f9be4","#22b0e2","#1fc0e0","#2bcbe4","#3fd2e8","#5ad8ec"];
 function drawWissen(openId){const box=$("#wBox");
@@ -1641,7 +1775,7 @@ function drawWissen(openId){const box=$("#wBox");
   if(!T){box.innerHTML=`<div class="wlist">${WTABS.map((t,k)=>`<button class="wrow" data-t="${t.id}"><span class="wbar" aria-hidden="true" style="background:linear-gradient(180deg,${WBAR[k]},${WBAR[Math.min(k+1,WBAR.length-1)]})"></span><span class="wtx"><b>${t.n}</b><small>${t.sub}</small></span><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>`;
     box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{wTab=b.dataset.t;wIdx=0;drawWissen();scrollTo(0,0)});return}
   const n=T.items.length;wIdx=Math.max(0,Math.min(wIdx,n-1));const it=T.items[wIdx];
-  box.innerHTML=`<button class="wback" id="wBack">‹ Alle Themen</button>
+  box.innerHTML=`<button class="wback" id="wBack">‹ Alle Themen</button>${T.lead?`<div class="wlead"><small>Leitsatz</small>${esc(T.lead)}</div>`:""}
   <article class="wcard" id="wi-${it.id}"><span class="wtp">${esc(T.n)}${n>1?` · ${wIdx+1} von ${n}`:""}</span><h2>${esc(WTITLE[it.id]||it.q)}</h2><div class="wbody">${it.html()}</div></article>
   ${n>1?`<div class="wdots" aria-hidden="true">${T.items.map((_,i)=>`<i class="${i===wIdx?"on":""}"></i>`).join("")}</div>
   <div class="wnav"><button class="btn" id="wPrevB"${wIdx===0?" disabled":""}>‹ Zurück</button><button class="btn pri" id="wNextB">${wIdx===n-1?"Fertig":"Weiter ›"}</button></div>`:""}`;
@@ -2016,7 +2150,7 @@ function drawCyc(){
 $("#cycOn").addEventListener("change",e=>{cyc.on=e.target.checked;saveCyc();drawCyc()});
 
 /* ---------- Sicherung ---------- */
-$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!tools.dump.length&&!tools.steps.length&&!tools.tc.length&&!tools.tension.length&&!tools.letbe.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length)return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
+$("#bkSave").onclick=()=>{if(!entries.length&&!Object.keys(days).length&&!tools.cards.length&&!tools.zf.length&&!tools.todo.length&&!tools.dump.length&&!tools.steps.length&&!tools.tc.length&&!tools.tension.length&&!tools.letbe.length&&!Object.keys(tools.plan).length&&!Object.keys(tools.log).length&&!swHas())return toast("Noch keine Einträge");deliver(`Gefuehlstagebuch_Sicherung_${stamp()}.json`,"application/json",JSON.stringify({app:"gefuehlstagebuch",v:3,exported:new Date().toISOString(),customTrig,cycle:cyc,days,tools,entries},null,1)).then(ok=>{if(ok){save(BKEY,new Date().toISOString());drawBk()}})};
 const BKEY="gefuehlstagebuch.lastBackup";
 const standalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 function drawBk(){const l=load(BKEY,null),el=$("#bkInfo");if(!el)return;const days_=l?Math.floor((Date.now()-new Date(l))/864e5):null;
@@ -2029,6 +2163,11 @@ $("#bkLoad").addEventListener("change",async e=>{const file=e.target.files[0];e.
     if(d.cycle&&Array.isArray(d.cycle.starts)){cyc.on=cyc.on||!!d.cycle.on;for(const x of d.cycle.starts)if(/^\d{4}-\d\d-\d\d$/.test(x))cyc.starts.push(x);saveCyc()}
     if(d.tools&&typeof d.tools==="object"){const ci=new Set(tools.cards.map(x=>x.id)),si=new Set(tools.stops.map(x=>x.ts));for(const c of d.tools.cards||[])if(c&&c.id&&!ci.has(c.id))tools.cards.push({id:c.id,t:String(c.t||""),x:String(c.x||""),ts:c.ts});for(const x of d.tools.stops||[])if(x&&x.ts&&!si.has(x.ts))tools.stops.push(x);
       for(const f of ["zf","todo","dump","steps","tc","tension","letbe"]){if(!Array.isArray(tools[f]))tools[f]=[];const have=new Set(tools[f].map(x=>x.id));for(const x of Array.isArray(d.tools[f])?d.tools[f]:[])if(x&&x.id&&!have.has(x.id))tools[f].push(x)}
+      if(d.tools.sw&&typeof d.tools.sw==="object"){const w=swData(),o=d.tools.sw;if(Array.isArray(o.werte)&&!w.werte.some(x=>x&&x.trim()))w.werte=o.werte.slice(0,3).map(x=>String(x||""));if(o.wlog&&typeof o.wlog==="object")for(const [k,v] of Object.entries(o.wlog))if(/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==="string"&&!w.wlog[k])w.wlog[k]=v;
+        if(Array.isArray(o.leute)){const P=swLeute(),ids=new Set(P.map(p=>p.id));for(const q of o.leute)if(q&&q.id&&!ids.has(q.id))P.push({id:q.id,n:String(q.n||""),x:String(q.x||"")})}
+        if(Array.isArray(o.mut)){const M=swMut(),ids=new Set(M.map(m=>m.id));for(const m of o.mut)if(m&&m.id&&!ids.has(m.id))M.push({id:m.id,ts:m.ts,t:String(m.t||""),v:String(m.v||""),n:m.n==null?null:String(m.n),nd:m.nd,a:m.a})}
+        if(Array.isArray(o.um)){const U=swUm(),ids=new Set(U.map(u=>u.id));for(const u of o.um)if(u&&u.id&&!ids.has(u.id))U.push({id:u.id,ts:u.ts,h:String(u.h||""),n:String(u.n||"")})}
+        if(Array.isArray(o.arch)){const A=swArch();for(const d of o.arch){if(!d||!d.id)continue;const have=A.find(x=>x.id===d.id);if(!have)A.push({id:d.id,t:String(d.t||""),ts:d.ts,ev:Array.isArray(d.ev)?d.ev.filter(e=>e&&e.id):[]});else{const ids=new Set((have.ev||[]).map(e=>e.id));have.ev=have.ev||[];for(const e of d.ev||[])if(e&&e.id&&!ids.has(e.id))have.ev.push(e)}}}}
       for(const f of ["korb","ruhig"])if(d.tools[f]&&typeof d.tools[f]==="object"){if(!tools[f]||typeof tools[f]!=="object")tools[f]={};for(const [k,v] of Object.entries(d.tools[f]))if(typeof v==="string"&&!tools[f][k])tools[f][k]=v}
       for(const f of ["plan","log"])if(d.tools[f]&&typeof d.tools[f]==="object")for(const [k,v] of Object.entries(d.tools[f]))if(/^\d{4}-\d\d-\d\d$/.test(k)&&!tools[f][k])tools[f][k]=v;
       saveTools()}
